@@ -7,11 +7,11 @@
   "payload_checksums": "firmware/v0.4.6-payload.sha256",
   "payload_checksums_sha256": "5d5f68a01819b2ad9504929f4217353f0be006dbdd7607af80ce3a9cb2c5a4f1",
   "runtime_location": "/usr/share/mpclearn/mcu",
-  "qualified_hardware": "MPC Live II qualified on the M45 precursor; exact v0.4.6 image not flashed",
-  "image_flash_tested": false,
+  "qualified_hardware": "MPC Live II",
+  "image_flash_tested": true,
   "debug_image_flash_tested": false,
-  "status": "release-preparation",
-  "release_artifacts_current_for_source": false,
+  "status": "release-candidate",
+  "release_artifacts_current_for_source": true,
   "product_candidate": "52194b9768d802113fa71ca4515ddbcb04baddb8",
   "development_source_base": "52194b9768d802113fa71ca4515ddbcb04baddb8",
   "recipe_source_commit": "958254c84bfde76c044d3bddf49ff11cb4f0bf5e",
@@ -103,5 +103,13 @@
       "payload_sha256": "bc3823ab903fada137a8187289d283e30593c56f7ce2d3282e378587e8bb446c",
       "scope": "Packaging regenerates the session manifest after adding plugin-setup and plugin-bundle.json."
     }
+  },
+  "installed_qualification": {
+    "date": "2026-12-03",
+    "hardware": "MPC Live II",
+    "image_sha256": "e56122d5267fd6d48bb02d2cb52060d73d46464f7313a53c9b79f5e06dfb0e6c",
+    "observations": "Exact installed executable and payload; retained settings, project, controller preferences and SD bundle; native Info, Controllers, Cardinal and Pd editors; owner confirmed physical X-Touch PLAY and clean audio.",
+    "reused_observations": "Sampler and mode round trip retain the prior_qualification attribution through the verified runtime comparison; not repeated on this image.",
+    "limits": "Native Debug image remains untested. Qualification covers this Live II and retained project; it is not general hardware or workload coverage."
   }
 }
