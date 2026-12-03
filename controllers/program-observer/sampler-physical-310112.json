@@ -1,0 +1,197 @@
+{
+  "constants": {
+    "SAMPLER_PHYSICAL": 1,
+    "SAMPLER_HARDWARE_VPTR": 115879960,
+    "SAMPLER_BANNER_VPTR": 116568780,
+    "SAMPLER_BANNER_SHOW": 60015380,
+    "SAMPLER_BANNER_IMAGE_CTOR": 11016352,
+    "SAMPLER_BANNER_IMAGE_DTOR": 11017140,
+    "SAMPLER_BANNER_TRACKING_DTOR": 60021644
+  },
+  "functions": [
+    {
+      "start": "0x3643dbc",
+      "length": 25352,
+      "sha256": "a282445afdf2ca289df394da01465835b830bdc28c6287da42957a43d86025d6"
+    },
+    {
+      "start": "0x364a0c4",
+      "length": 2608,
+      "sha256": "34067af124617f0ac7c787b85155e661508fd8b4ef50ae120a79c2575cbb285b"
+    },
+    {
+      "start": "0x393d7bc",
+      "length": 956,
+      "sha256": "236139bc7b036f2a85dc4e34876bc5a8f201101352748fed3e586850583d9029"
+    },
+    {
+      "start": "0x393bab4",
+      "length": 488,
+      "sha256": "0d38304e0713fa310ed70c5ec5e0911732dbaab2d4b0be8f9b4b7388cacceb0d"
+    },
+    {
+      "start": "0x393c314",
+      "length": 536,
+      "sha256": "5a6e2d3633546aad7e10372856141ed6c5ca40f49da9dd9c97dedd22619b9d37"
+    },
+    {
+      "start": "0x393aa14",
+      "length": 556,
+      "sha256": "5fd5c2ebff6f319fb50fd37700684a5017b4055ac3dc34986a5db15419fc6e5c"
+    },
+    {
+      "start": "0x393a3c4",
+      "length": 320,
+      "sha256": "4405b3e5c9b74e7baedd99d116f4e71b0236fa2a091d86f6eb610b2fa879e443"
+    },
+    {
+      "start": "0x3938c8c",
+      "length": 88,
+      "sha256": "c9f34b88dba3957a244f6c6f083d7991022bcc42db735f517d94020445a15dd4"
+    },
+    {
+      "start": "0x393bd60",
+      "length": 528,
+      "sha256": "45a601ebec8ff54ee8fbab9abf712df5b8cd5a2248d6cf61fa3963b5595e726c"
+    },
+    {
+      "start": "0x393bf70",
+      "length": 436,
+      "sha256": "0bc81436142cfa8e89f2f553a82b742de590ceb70564112d6be97ab607a2b552"
+    },
+    {
+      "start": "0x393c1f4",
+      "length": 288,
+      "sha256": "166e7b0a541aeea86acf2802d9b60014cb48579288961b5ef8d12661da3a1310"
+    },
+    {
+      "start": "0x3631f1c",
+      "length": 564,
+      "sha256": "64a7830fe7287a89498a79356fe6978056ea121cfb9587961d0ba4ec2fb087ba"
+    },
+    {
+      "start": "0x393db78",
+      "length": 48956,
+      "sha256": "58ebeb895e37734425e91429c8f57cff4781ac8799349a76f049950d7bca6210"
+    },
+    {
+      "start": "0xa818a0",
+      "length": 32,
+      "sha256": "139894ad73dd259ff9de070afc7e1613eea232320979c2b9d28fed7191c12c41"
+    },
+    {
+      "start": "0xa81a94",
+      "length": 640,
+      "sha256": "860b52213ea7ecb28c8c88f4678cd5c7dd3331d7fd8145c072c2270c418bcba1"
+    },
+    {
+      "start": "0x98fcec",
+      "length": 580,
+      "sha256": "f86cdfbc0830393b31c4f7a72d8dec59c59944fcb09d733d95ed828f1ce169d8"
+    },
+    {
+      "start": "0x940b10",
+      "length": 624,
+      "sha256": "b8d59b534de9f643bda6e0c7f0c476a6317edf14c65b3390be014ccd9b6fbb14"
+    },
+    {
+      "start": "0x393b158",
+      "length": 448,
+      "sha256": "dd8ce32bb647f015791c571030ed30ef7420a159f657d13d600ff857ef21ed0d"
+    },
+    {
+      "start": "0x10570a4",
+      "length": 816,
+      "sha256": "66b856919254f0d0073ad6c9b1f8c6c430f66f67138cd5a0e0086a6b2d5d38eb"
+    },
+    {
+      "start": "0x10575e4",
+      "length": 3104,
+      "sha256": "45ca6c471ea4356e46a4777e10c9ae5af3f4d7786ea0422d8ccf6da2f7984908"
+    },
+    {
+      "start": "0x1075a7c",
+      "length": 13196,
+      "sha256": "87cd56196033e64b3beaaab3193aeff85ad597abeae4b34a7845b11eb88a7716"
+    },
+    {
+      "start": "0xe7e804",
+      "length": 584,
+      "sha256": "b97cdeeaf8931d580f1feeb992b239cdb844343c17ac4d49ade98a95153ffb2a"
+    },
+    {
+      "start": "0x1054bd8",
+      "length": 188,
+      "sha256": "520f8a6136531ed699b02cf2d2bbadb84eb5dfb2cf3565c240c43af13c970b74"
+    },
+    {
+      "start": "0x2a57fe0",
+      "length": 36,
+      "sha256": "9d968d8fe0fc9a710c6a1af1e44837bf7d1935dbcbfaf4f043909d973222d322"
+    },
+    {
+      "start": "0x2a57a60",
+      "length": 1408,
+      "sha256": "9357e7a9c9d948fe7655400d8f0410e43690c4389ea15e0a7fa87e346d42e99e"
+    },
+    {
+      "start": "0x227eb2c",
+      "length": 80,
+      "sha256": "6fbe9bbd83eda9a8bb62f866896f208268694e99ecdb24b68a199a41542abbd2"
+    },
+    {
+      "start": "0x22a8ebc",
+      "length": 6284,
+      "sha256": "c6aa4ce3edf49ac5ad35b40e33b651313f1cb1460a4d295254980959e790fcf6"
+    },
+    {
+      "start": "0x22ab864",
+      "length": 1660,
+      "sha256": "c28ab1d2cc08668932b4ba43a0fcefaa6fd4eac94ac3feb8863773941c78e670"
+    },
+    {
+      "start": "0x1058b14",
+      "length": 1112,
+      "sha256": "d1bf2afaa7f6aa91190d3fb0f04d513f744ddef0a65fa3767651f4544c28ce5b"
+    }
+  ],
+  "words": [
+    {
+      "address": "0x6e83018",
+      "bytes": "50612b021c6e2b02"
+    },
+    {
+      "address": "0x6f2b2cc",
+      "bytes": "b4ba9303acbc9303"
+    },
+    {
+      "address": "0x6e0d428",
+      "bytes": "8cdb9303ecdb9303a0db9303"
+    },
+    {
+      "address": "0x6dfce10",
+      "bytes": "8040e804470100004cd3df06d4ffe904bc3ee704d4ffe904000000000200000003000000002c000000000000030000000a000000010000000c000000030000000000000000000800e3c0050040000000"
+    }
+  ],
+  "sites": [
+    {
+      "id": 370,
+      "old": "0x22879dc",
+      "address": "0x22a8ebc",
+      "bytes": "c0c790e55bf07ff5",
+      "unwind": [
+        "0x22a8ebc",
+        "0x22aa748"
+      ],
+      "after": true,
+      "name": "Acvx physical semantic input before property update"
+    }
+  ],
+  "stock_sha256": "06cf5baa640c4550c2a831ce2828a852247d20a9bb385c55146e5b2baaef086f",
+  "scope": "Exact MPC 3.10.1.12 sampler coordinates for the existing command owner; native device and audio qualification is separate.",
+  "provenance": [
+    "Acvx physical input hook0x22a8ebc retains connection in r12 and packet registers; raw Controls remains engine+0x1fc, model at Controls+0x28, Shift at+0xd84 and Erase state at+0x3a20.",
+    "ACVB descriptor remains row13 at0x6dfce10 (table0x6dfca00, stride0x50), vendor0x147 and MPC Live Mk II identity. Row fields+0x34/+0x38 change from0/0x31 to1/0xc; CE does not consume them.",
+    "TMI constructor publishes BannerOverlay at+0x38d0 at0x36477cc; constructor/destructor/callback identity preserves native banner ownership."
+  ]
+}

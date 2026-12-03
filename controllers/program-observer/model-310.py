@@ -12,14 +12,17 @@ import struct
 import sys
 
 
-def prepare(path, output, mirror_sites=None, command=False):
+def prepare(path, output, mirror_sites=None, command=False, firmware="3.10"):
+    if firmware not in ("3.10", "3.10.1.12"):
+        raise SystemExit("unsupported explicit model firmware profile")
+    suffix = "310112" if firmware == "3.10.1.12" else "310"
     here = Path(__file__).resolve().parent
     sys.path.insert(0, str(here.parents[1] / 'scripts'))
     from firmware_reanchor import ELF
     elf = ELF(path)
-    pin = json.loads((here.parents[1] / 'firmware/mpc-3.10.json').read_text())['executable']
+    pin = json.loads((here.parents[1] / f'firmware/mpc-{firmware}.json').read_text())['executable']
     if command:
-        ce = json.loads((here.parents[1] / 'firmware/mpc-ce-3.10.json').read_text())
+        ce = json.loads((here.parents[1] / f'firmware/mpc-ce-{firmware}.json').read_text())
         pin = {'size': ce['size'], 'sha256': ce['output_sha256']}
         for slot in ce['slots']:
             offset = slot['offset']
@@ -28,25 +31,34 @@ def prepare(path, output, mirror_sites=None, command=False):
                 raise SystemExit('3.10 CE patch slot mismatch')
     if len(elf.raw) != pin['size'] or hashlib.sha256(elf.raw).hexdigest() != pin['sha256']:
         raise SystemExit('wrong exact 3.10 CE ELF' if command else 'wrong stock 3.10 ELF for offline model component')
-    spec = json.loads((here / 'model-310-coordinates.json').read_text())
+    spec = json.loads((here / f'model-{suffix}-coordinates.json').read_text())
+    rvas = spec.get('base_rvas', {})
+    def rva(value):
+        if firmware == '3.10':
+            return value
+        key = hex(value)
+        if key not in rvas:
+            raise SystemExit('missing exact coordinate witness: ' + key)
+        return int(rvas[key], 16)
     if mirror_sites is not None:
-        extension = json.loads((here / 'mirror-310-coordinates.json').read_text())
+        extension = json.loads((here / f'mirror-{suffix}-coordinates.json').read_text())
         spec['sites'] += extension['sites']
         spec['functions'] += extension['functions']
         spec['constants'].update(extension['constants'])
         # Traced shared command foundations supply fields/guards only here.
         # Their pending hooks are not selected by the finite mirror profile.
-        command_extension = json.loads((here / 'command-310-coordinates.json').read_text())
+        command_extension = json.loads((here / f'command-{suffix}-coordinates.json').read_text())
         spec['functions'] += command_extension['functions']
         spec['constants'].update(command_extension['constants'])
+        rvas.update(command_extension.get('base_rvas', {}))
         if command:
             spec['sites'] += extension['pending_command_sites'] + command_extension['sites']
         by_old = {int(site['old'], 16): site for site in spec['sites']}
         spec['sites'] = [by_old[a] for a, _ in mirror_sites]
     if command and os.environ.get('MPCLEARN_SAMPLER_PROBE') in (None, '1', '2', '3'):
-        probe = json.loads((here / 'sampler-probe-310.json').read_text())
+        probe = json.loads((here / f'sampler-probe-{suffix}.json').read_text())
         if os.environ.get('MPCLEARN_SAMPLER_PROBE') in (None, '3'):
-            backend = json.loads((here / 'sampler-backend-probe-310.json').read_text())
+            backend = json.loads((here / f'sampler-backend-probe-{suffix}.json').read_text())
             probe['functions'] += backend['functions']
             probe['constants'].update(backend['constants'])
             probe['words'] += backend['words']
@@ -55,11 +67,11 @@ def prepare(path, output, mirror_sites=None, command=False):
         if os.environ.get('MPCLEARN_SAMPLER_PROBE') in (None, '2', '3'):
             spec['constants']['SAMPLER_CALLS'] = 1
         if os.environ.get('MPCLEARN_SAMPLER_PROBE') is None:
-            lifecycle = json.loads((here / 'sampler-lifecycle-310.json').read_text())
+            lifecycle = json.loads((here / f'sampler-lifecycle-{suffix}.json').read_text())
             spec['sites'] += lifecycle['sites']
             spec['functions'] += lifecycle['functions']
             spec['constants'].update(lifecycle['constants'])
-            physical = json.loads((here / 'sampler-physical-310.json').read_text())
+            physical = json.loads((here / f'sampler-physical-{suffix}.json').read_text())
             spec['sites'] += physical['sites']
             spec['functions'] += physical['functions']
             spec['constants'].update(physical['constants'])
@@ -70,7 +82,7 @@ def prepare(path, output, mirror_sites=None, command=False):
     if os.environ.get('MPCLEARN_MIDI_PROBE') and (not command or os.environ['MPCLEARN_MIDI_PROBE'] != '1'):
         raise SystemExit('MIDI probe requires exact CE 3.10 command preparation and flag=1')
     if command:
-        for profile_name in ('drum-midi-probe-310.json', 'midi-mute-310.json'):
+        for profile_name in (f'drum-midi-probe-{suffix}.json', f'midi-mute-{suffix}.json'):
             probe = json.loads((here / profile_name).read_text())
             spec['sites'] += probe['sites']
             spec['functions'] += probe['functions']
@@ -102,15 +114,15 @@ def prepare(path, output, mirror_sites=None, command=False):
         # This exact float literal aliases a conditional BL opcode into a meter
         # patch. Its unique VFP load, bounded branch table and complete local
         # control flow were traced independently; the full fold is guarded.
-        if elf.at(0x3fbcadc,4).hex() != '52769f3b' or elf.at(0x3fbc8bc,4).hex() != '868a9fed':
+        if elf.at(rva(0x3fbcadc),4).hex() != '52769f3b' or elf.at(rva(0x3fbc8bc),4).hex() != '868a9fed':
             raise SystemExit('qualified input literal changed')
-        if struct.unpack('<3I',elf.at(0x3fbca84,12)) != (0xe595319c,0xe353000a,0x908ff103):
+        if struct.unpack('<3I',elf.at(rva(0x3fbca84),12)) != (0xe595319c,0xe353000a,0x908ff103):
             raise SystemExit('qualified literal pool switch changed')
-        for a in range(0x3fbca90,0x3fbcac0,4):
+        for a in range(rva(0x3fbca90),rva(0x3fbcac0),4):
             w = struct.unpack('<I',elf.at(a,4))[0]
             if w >> 24 != 0xea:
                 raise SystemExit('literal pool boundary is no longer an unconditional branch table')
-        data_words.add(0x3fbcadc)
+        data_words.add(rva(0x3fbcadc))
     interiors = {a + 4 for a, _ in sites}
     text = elf.at(elf.text_start, elf.text_end - elf.text_start)
     for offset, (w,) in enumerate(struct.iter_unpack('<I', text[:len(text)//4*4])):
@@ -127,6 +139,7 @@ def prepare(path, output, mirror_sites=None, command=False):
                                     ('7Project', 0x6d501c4, 0x2917658),
                                     ('9TrackPool', 0x6cb7528, 0x11eab68),
                                     ('5Track', 0x6d51624, 0x29cd4a4)):
+        vptr, destructor = rva(vptr), rva(destructor)
         if not any(a + 8 == vptr and slots[0] == destructor for a, slots in elf.vtables.get((name, 0), [])):
             raise SystemExit(f'3.10 primary owner RTTI changed: {name}')
     # The selected queue must call the shared Program body, not its repeated
@@ -145,19 +158,21 @@ def prepare(path, output, mirror_sites=None, command=False):
                       (0x27a5f6c, 0x268d4f8), (0x28d4220, 0x27a7940),
                       (0x27a7958, 0x27a75ac), (0x27a75ec, 0x27a6958),
                       (0x27a69d0, 0x268db64)):
-        call(a, target)
+        call(rva(a), rva(target))
     if command:
         # Direct typed dispatch and caller relationships replace the old embedded
         # firmware assertions; complete reviewed native bodies are guarded above.
         for v in (0x6dafc00,0x6dd3d3c,0x6dd47a0,0x6dd9cb0):
-            if struct.unpack('<4I',elf.at(v+0x14,16)) != (0x3847f50,0x384840c,0x38484e4,0x38481fc):
+            if struct.unpack('<4I',elf.at(rva(v)+0x14,16)) != tuple(rva(a) for a in (0x3847f50,0x384840c,0x38484e4,0x38481fc)):
                 raise SystemExit('3.10 focus virtual dispatch changed')
-        for a, expected in ((0x6dd74b4+0xd4,(0x30df6ac,0x30df364)),(0x6dd7808+0xc4,(0x149e904,)),(0x6d19b94+0x20,(0x1ad5284,0x1ad2568)),(0x6d04ee8+0x10,(0x155e700,))):
+        for base, offset, expected in ((0x6dd74b4,0xd4,(0x30df6ac,0x30df364)),(0x6dd7808,0xc4,(0x149e904,)),(0x6d19b94,0x20,(0x1ad5284,0x1ad2568)),(0x6d04ee8,0x10,(0x155e700,))):
+            a = rva(base) + offset
+            expected = tuple(rva(value) for value in expected)
             if struct.unpack('<'+'I'*len(expected),elf.at(a,4*len(expected))) != expected:
                 raise SystemExit('3.10 typed input/duplicate dispatch changed')
-        if elf.at(0x155e700,12).hex() != '403090e5840dd3e51eff2fe1':
+        if elf.at(rva(0x155e700),12).hex() != '403090e5840dd3e51eff2fe1':
             raise SystemExit('3.10 physical modifier getter changed')
-        if elf.at(0x35a3a38,24).hex() != '003095e50c20d4e5d810d4e10500a0e1203093e533ff2fe1':
+        if elf.at(rva(0x35a3a38),24).hex() != '003095e50c20d4e5d810d4e10500a0e1203093e533ff2fe1':
             raise SystemExit('3.10 panel callback argument shape changed')
     if mirror_sites is not None:
         for witness in extension['calls'] + command_extension['calls']:
@@ -195,7 +210,7 @@ def prepare(path, output, mirror_sites=None, command=False):
         f'#define MPC_EXECUTABLE_SIZE {pin["size"]}\n'
         f'#define MPC_EXECUTABLE_SHA256 "{pin["sha256"]}"\n'
         '#define MPC_EXECUTABLE_BUILD_ID_BYTES {' + ','.join(hex(x) for x in bytes.fromhex(spec['build_id'])) + '}\n')
-    print(f'PASS exact 3.10 {"CE command" if command else "stock offline mirror" if mirror_sites is not None else "stock offline model"} coordinates: {len(sites)} hooks')
+    print(f'PASS exact {firmware} {"CE command" if command else "stock offline mirror" if mirror_sites is not None else "stock offline model"} coordinates: {len(sites)} hooks')
     print('PASS primary owner RTTI, Program zero-offset base chains, constructor calls and no direct ARM branch into patch interiors')
     return sites, [(int(f['start'], 16), f['length']) for f in spec['functions']], {
         int(s['address'], 16): int(s['old'], 16) for s in spec['sites']}, data_words

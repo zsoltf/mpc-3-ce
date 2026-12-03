@@ -7,8 +7,9 @@ trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 profile_flags=
 case "${MPCLEARN_FIRMWARE:-3.9.1}" in
  3.9.1) ;;
- 3.10)
+ 3.10|3.10.1.12)
   grep -Fqx '#define MODEL_FIRMWARE_310 1' package/mirror-input/model-build-profile.h
+  if [ "${MPCLEARN_FIRMWARE}" = 3.10.1.12 ];then grep -Fqx '#define MODEL_FIRMWARE_310112 1' package/mirror-input/model-build-profile.h;fi
   profile_flags='-Ipackage/native-preferences -Ipackage/mirror-input -include package/mirror-input/model-build-profile.h';;
  *) echo 'Unsupported explicit firmware profile' >&2;exit 2;;
 esac

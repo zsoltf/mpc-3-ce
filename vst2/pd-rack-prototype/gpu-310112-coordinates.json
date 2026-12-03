@@ -1,0 +1,229 @@
+{
+  "stock_sha256": "06cf5baa640c4550c2a831ce2828a852247d20a9bb385c55146e5b2baaef086f",
+  "provenance": "Exact 3.10.1.12 Gen1: existing native hook phases, displaced instructions, typed owners and consumed fields traced in paired native callers, constructors and retirement paths; complete exact guard bytes retained. TMI span and panel/shortcut members follow the new allocation and matching stores/reads.",
+  "ranges": [
+    {
+      "address": "0x3643dbc",
+      "length": 25352,
+      "sha256": "a282445afdf2ca289df394da01465835b830bdc28c6287da42957a43d86025d6",
+      "name": "TMI constructor member ownership",
+      "old_address": "0x332b5b4"
+    },
+    {
+      "address": "0x364a0c4",
+      "length": 2876,
+      "sha256": "faf8e138285d51b662439e865b0dd4c729255f05d58dadf585748640c5ddbc59",
+      "name": "TMI child destruction and destructor thunks",
+      "old_address": "0x33316f8"
+    },
+    {
+      "address": "0x38ce370",
+      "length": 228,
+      "sha256": "b85c4eb66635c28cefc319948cbe3485825eef169f972509392e984cc74d930b",
+      "name": "Akai overlay container constructor",
+      "old_address": "0x35b4e28"
+    },
+    {
+      "address": "0x2da61c8",
+      "length": 2076,
+      "sha256": "79d12f3d7c3c6abc9584d026df13d5ff3abcb65d80be61c1798c52e18fef4647",
+      "name": "Akai overlay stack show hide",
+      "old_address": "0x35d88a0"
+    },
+    {
+      "address": "0x3992f0c",
+      "length": 3492,
+      "sha256": "8cb952a2ed3c6f83adf66648bbcbb6ef67e3b822f3b06418d3982d4bb85b9f88",
+      "name": "Function panel bounds and animation",
+      "old_address": "0x3678414"
+    },
+    {
+      "address": "0x3991a7c",
+      "length": 5264,
+      "sha256": "8eb355e06ab03eecec5307d5011f9b12af690b7bbdc3ebc21f344a1c5903e187",
+      "name": "Function panel drag",
+      "old_address": "0x3676f84"
+    },
+    {
+      "address": "0x38f15c8",
+      "length": 932,
+      "sha256": "9c60cbe849087dab09dd8251022f9f84994b3b62a8a26fa7ae52d7cdd813d814",
+      "name": "Akai keyboard provider",
+      "old_address": "0x35d8120"
+    },
+    {
+      "address": "0xc64330",
+      "length": 1580,
+      "sha256": "6f7e38f96f7e712663e7de1db6a58f0fa14c52161735dd14d61b50962b15d640",
+      "name": "DRM atomic submit enclosing function",
+      "old_address": "0xc356e8"
+    },
+    {
+      "address": "0xc550f8",
+      "length": 248,
+      "sha256": "7051103f02de973e323f68335ff7d022e01a6838b57241661888417fc115cf52",
+      "name": "true DRM flip callback",
+      "old_address": "0xc264b0"
+    },
+    {
+      "address": "0xc920a0",
+      "length": 960,
+      "sha256": "8a05ec25d1bb4f5219298c960285264be6c338ebaa09f3272665b85207bb97fa",
+      "name": "DrmScreen association constructor",
+      "old_address": "0xc63458"
+    },
+    {
+      "address": "0xb67f40",
+      "length": 224,
+      "sha256": "53bf1fcd3b22260e93040bc8439c142302d6739e60c72a6fc32fae77fea96399",
+      "name": "Modal active count and singleton",
+      "old_address": "0xb392f8"
+    },
+    {
+      "address": "0xbf1ec4",
+      "length": 304,
+      "sha256": "f49aed7890cc212590a2ee23d6aebc390f0465aaec0c0d49e62893d940cb6629",
+      "name": "Modal item publication",
+      "old_address": "0xbc327c"
+    },
+    {
+      "address": "0xc5fbe8",
+      "length": 344,
+      "sha256": "bb4d64e4cc861f7591975b43fc0b33d61121815650326c2a055109031beedcd3",
+      "name": "Modal deleted-component cancellation",
+      "old_address": "0xc30fa0"
+    },
+    {
+      "address": "0x3994ba8",
+      "length": 508,
+      "sha256": "2a2856d7ec63e22707df339102cb0216ef926868443ff6132b015415a2b57044",
+      "name": "Shortcut panel constructor",
+      "old_address": "0x3679fe0"
+    },
+    {
+      "address": "0x3993b00",
+      "length": 296,
+      "sha256": "f3a669896522c564a9faac4b733f4b4e10e5afd500b2652b7061914622764a3f",
+      "name": "Shared panel constructor",
+      "old_address": "0x3678f3c"
+    },
+    {
+      "address": "0x3647bfc",
+      "length": 80,
+      "sha256": "7caece3567f0a0c5cbf3dbd93475f8926fbdf1f856d6a2e869061cb13c77862a",
+      "name": "TMI shortcut ownership",
+      "old_address": "0x332f2b4"
+    },
+    {
+      "address": "0x3647f84",
+      "length": 32,
+      "sha256": "4eb118fcc303470c373dbfd6e2ec97e2be467aacbedba04a7fae84c7c62fa19c",
+      "name": "TMI shortcut parent",
+      "old_address": "0x332f628"
+    },
+    {
+      "address": "0x364b084",
+      "length": 48,
+      "sha256": "a2c22ec56ff2f0deb42fb76b434f2d57c773e0add88e478c9b22727c2c368429",
+      "name": "TMI shortcut layout ordering",
+      "old_address": "0x3332680"
+    },
+    {
+      "address": "0x39901e0",
+      "length": 600,
+      "sha256": "3dfa99692269c60425d4342e42aa5c9a58a8c7c85fbfddd8f4bc1f3a25c5d19c",
+      "name": "Shared panel collapsed callbacks",
+      "old_address": "0x36759c0"
+    }
+  ],
+  "pointers": [
+    {
+      "slot": "0x6e35728",
+      "target": "0x100aa60",
+      "name": "Engine root",
+      "old_slot": "0x68d7bf8"
+    },
+    {
+      "slot": "0x6f01d10",
+      "target": "0x364a0c4",
+      "name": "TMI",
+      "old_slot": "0x699efd0"
+    },
+    {
+      "slot": "0x6f25c7c",
+      "target": "0x38cda70",
+      "name": "Overlay container",
+      "old_slot": "0x69c3090"
+    },
+    {
+      "slot": "0x6f25d24",
+      "target": "0x38cdba8",
+      "name": "Overlay container secondary",
+      "old_slot": "0x69c3138"
+    },
+    {
+      "slot": "0x6f03070",
+      "target": "0x3666648",
+      "name": "Function panel",
+      "old_slot": "0x69a03c4"
+    },
+    {
+      "slot": "0x6de5208",
+      "target": "0xc5b000",
+      "name": "DrmScreen complete destructor",
+      "old_slot": "0x688e7a0"
+    },
+    {
+      "slot": "0x6fec7c8",
+      "target": "0xc550f8",
+      "name": "true page flip callback GOT",
+      "old_slot": "0x6a8a990"
+    },
+    {
+      "slot": "0x6de54a4",
+      "target": "0xb5d98c",
+      "name": "Modal manager primary vptr",
+      "old_slot": "0x688ea3c"
+    },
+    {
+      "slot": "0x6de54b8",
+      "target": "0xb5daec",
+      "name": "Modal manager second vptr",
+      "old_slot": "0x688ea50"
+    },
+    {
+      "slot": "0x6de2974",
+      "target": "0xc5fd40",
+      "name": "Modal item destructor",
+      "old_slot": "0x688bf0c"
+    },
+    {
+      "slot": "0x6f2ecbc",
+      "target": "0x3993cfc",
+      "name": "Shortcut panel vptr",
+      "old_slot": "0x69cc03c"
+    }
+  ],
+  "sites": [
+    {
+      "address": "0xc64600",
+      "bytes": "0430a0e10a20a0e1",
+      "name": "DRM precommit"
+    },
+    {
+      "address": "0xc64610",
+      "bytes": "104f6fe1a442a0e1",
+      "name": "DRM postcommit"
+    },
+    {
+      "address": "0xc55110",
+      "bytes": "28409de50020a0e3",
+      "name": "DRM true event"
+    },
+    {
+      "address": "0x364a0cc",
+      "bytes": "0040a0e1035a80e2",
+      "name": "TMI before child retirement"
+    }
+  ]
+}

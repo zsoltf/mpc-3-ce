@@ -1,0 +1,368 @@
+{
+  "scope": "Exact 3.10.1.12 Gen1 CE midi-mute native profile; existing hook phases, packet and callback ABI, native note semantics and object ownership retained.",
+  "constants": {
+    "MIDI_ENQUEUER_CTOR": 42907176,
+    "MIDI_ENQUEUER_DTOR": 42910464,
+    "MIDI_NOTE_OFF": 42908968,
+    "MIDI_SINK_VPTR": 115310884,
+    "MIDI_TIME_VPTR": 115319344,
+    "MIDI_AUDIO_VPTR": 115772020,
+    "MIDI_ENGINE_VPTR": 115562280,
+    "MIDI_SINK_ENQUEUE": 31690976,
+    "MIDI_CURRENT_ENQUEUER_VPTR": 115998580,
+    "MIDI_DEFAULT_ENQUEUER_VPTR": 115369744,
+    "MIDI_OFF_MAPPER": 42904704
+  },
+  "sites": [
+    {
+      "id": 360,
+      "name": "ON_RETURN",
+      "old": "0x28ad464",
+      "address": "0x28ebc64",
+      "bytes": "b4209fe5a8309fe5",
+      "unwind": [
+        "0x28ebb50",
+        "0x28ebd28"
+      ],
+      "after": 0
+    },
+    {
+      "id": 361,
+      "name": "OFF_RETURN",
+      "old": "0x28ad620",
+      "address": "0x28ebe20",
+      "bytes": "b4209fe5a8309fe5",
+      "unwind": [
+        "0x28ebd28",
+        "0x28ebee4"
+      ],
+      "after": 0
+    },
+    {
+      "id": 362,
+      "name": "ROUTES_REPLACE",
+      "old": "0x1e21420",
+      "address": "0x1e3c588",
+      "bytes": "202084e5e02093e5",
+      "unwind": [
+        "0x1e3c4cc",
+        "0x1e3c950"
+      ],
+      "after": 0
+    },
+    {
+      "id": 363,
+      "name": "ROUTES_CLEAR",
+      "old": "0x1e223f0",
+      "address": "0x1e3d558",
+      "bytes": "e02089e5e42089e5",
+      "unwind": [
+        "0x1e3d440",
+        "0x1e3d5c0"
+      ],
+      "after": 1
+    },
+    {
+      "id": 364,
+      "name": "INSTRUMENT_MAP",
+      "old": "0x2860ddc",
+      "address": "0x289f5dc",
+      "bytes": "04808de2017a87e2",
+      "unwind": [
+        "0x289f544",
+        "0x289f808"
+      ],
+      "after": 0
+    }
+  ],
+  "functions": [
+    {
+      "name": "mpc_juce_filter_constructor",
+      "start": "0x1297650",
+      "length": 2568,
+      "sha256": "c6b9f2fe267f8d9e5284bb849493c9544ed9626100458f62ddfd0566240ce1cb"
+    },
+    {
+      "name": "mpc_juce_filter_destructor",
+      "start": "0x1296bf0",
+      "length": 1448,
+      "sha256": "e98eccad68a032c41d6c1f61d16765e812123485ec17ee29a14eff9e4b45e5ce"
+    },
+    {
+      "name": "editor_destructor",
+      "start": "0x2f37b88",
+      "length": 4800,
+      "sha256": "23cbb59eeae5608eb0fb37a07cf42083a15058b87ac8780498bcf3a5b0e35cf5"
+    },
+    {
+      "name": "editor_deleting_destructor_containing_extent",
+      "start": "0x2f38e48",
+      "length": 1052,
+      "sha256": "256560fc6d77a6183cad65fe0b3e0c5daeb22e88793dbe263274001014edd0de"
+    },
+    {
+      "name": "engine_pre_editor_shutdown",
+      "start": "0x1009f84",
+      "length": 84,
+      "sha256": "3f43b426ba420b61ebe5dbfebb22cc843f725c1a5202f5370e8bfcf8a739f94a"
+    },
+    {
+      "name": "mpc_engine_constructor",
+      "start": "0xffd344",
+      "length": 48704,
+      "sha256": "6dfe7a983c3f903386c665634b5464f1b12955a09a86b5e98868857b47d826ff"
+    },
+    {
+      "name": "mpc_engine_destructor",
+      "start": "0x100aa60",
+      "length": 15648,
+      "sha256": "77774e9e84ba6340ad015ac360522529e30ff801ca3f17333065d54581eebc46"
+    },
+    {
+      "name": "engine_base_midi_constructor",
+      "start": "0x1577ad8",
+      "length": 1012,
+      "sha256": "f94fe77edb69d4e63f4fdf0b92bb11f26ffcedd1a203606e61971d16a9037f67"
+    },
+    {
+      "name": "engine_base_midi_destructor",
+      "start": "0x1577ecc",
+      "length": 388,
+      "sha256": "8be967efe1e6b85c96ae5008caa797f0c8e33bd80529d70394ea4c4b8cc7b0de"
+    },
+    {
+      "name": "engine_base_clock_constructor",
+      "start": "0x1578bc0",
+      "length": 6636,
+      "sha256": "0999f6bf6a4c7e2d7b332a28e33c7c636f533e04b3937a40f95e37f0819a03b7"
+    },
+    {
+      "name": "engine_base_clock_destructor",
+      "start": "0x157a5ac",
+      "length": 4256,
+      "sha256": "b728b5eb634a1c96d56b72045a9bb4d0078a184ca8f0c83908f65350f2a81c34"
+    },
+    {
+      "name": "midi_devices_constructor",
+      "start": "0x1e421ec",
+      "length": 1844,
+      "sha256": "f0966ef387d759603ff1fe0dbde4547141ce7ab26eb23e6a05fd24450037e334"
+    },
+    {
+      "name": "mpc_audio_constructor",
+      "start": "0x1aaa284",
+      "length": 4400,
+      "sha256": "8adafc025f1a25651b2a0c428345c7457ccf99122548a3d31e68ac434eb725fd"
+    },
+    {
+      "name": "mpc_audio_destructor",
+      "start": "0x1aab3b4",
+      "length": 2640,
+      "sha256": "995274fbb52c5ae5691648140515422a934bd65dde22aed7de298212560fa255"
+    },
+    {
+      "name": "sequencer_time_constructor",
+      "start": "0x20302e4",
+      "length": 1696,
+      "sha256": "aa6c79c78505677a9007c78a4fd240e2917d019ffc3d9e69f6cabaf51401fa03"
+    },
+    {
+      "name": "sequencer_time_destructor",
+      "start": "0x202e094",
+      "length": 1584,
+      "sha256": "1db214c87b82a3a6922b8b7d2322b9d9c801cb36de696d1f47e8a3193158dda4"
+    },
+    {
+      "name": "program_factory_constructor",
+      "start": "0x129b37c",
+      "length": 2980,
+      "sha256": "4754f8419a8b610195a116cc14c11726b833ddb15bfeefcd1ffb1bbee7b3eba6"
+    },
+    {
+      "name": "midi_program_factory_create",
+      "start": "0x129c648",
+      "length": 236,
+      "sha256": "c6b9978742e5e2dfbc3c18bd824ac0aed201bcc5e7db837d373daf6f326633bd"
+    },
+    {
+      "name": "midi_program_factory_create_alternate",
+      "start": "0x129c734",
+      "length": 236,
+      "sha256": "937288bf20a55d7a00be2932b09404f5fe08353eb8fdc1952c295fa156a85b42"
+    },
+    {
+      "name": "midi_program_constructor",
+      "start": "0x28ee068",
+      "length": 472,
+      "sha256": "87096df3b2f5cb70fac2a36b6959bdab10eaff7c3d619f3307b953cfe5c1c6f2"
+    },
+    {
+      "name": "default_midi_enqueuer_constructor",
+      "start": "0x28eb628",
+      "length": 28,
+      "sha256": "abee8886bd56868ffe88fac310a1bf88bd2753311cb005dd344d29d449483f96"
+    },
+    {
+      "name": "default_midi_enqueuer_destructors_containing_extent",
+      "start": "0x28ec300",
+      "length": 112,
+      "sha256": "84291930c5f5fbee5469543dcb8ed42a08a5d093221e43c0a09a78e086196cbd"
+    },
+    {
+      "name": "default_off_mapper_containing_extent",
+      "start": "0x28e7548",
+      "length": 14440,
+      "sha256": "212b62dd4396c4c88d24befff8a3ae9ffcda53f7ec9f3892ad72b540be3b2b1d"
+    },
+    {
+      "name": "native_note_off",
+      "start": "0x28ebd28",
+      "length": 444,
+      "sha256": "f95848c214738c02d27324e5c488829ba2a4871b53f6bfbe247196692b76cc53"
+    },
+    {
+      "name": "midi_devices_enqueue",
+      "start": "0x1e390e0",
+      "length": 744,
+      "sha256": "6434c7d74075d449105cd1be7eea5f2f9d75880c6e1aadf5f50e6e81a0b70954"
+    },
+    {
+      "name": "midi_output_route_publish",
+      "start": "0x1e3de0c",
+      "length": 1596,
+      "sha256": "6ba304635fd351037e1c42bcd6398f131ebb2f4dc58e654e62c146b2677440f3"
+    },
+    {
+      "name": "midi_output_route_swap_audio_callback",
+      "start": "0x1e3c4cc",
+      "length": 1156,
+      "sha256": "61a8788aec786970373c253362a52c292fe781b6e9cd025f4d63aab18843fbbc"
+    },
+    {
+      "name": "midi_devices_clear",
+      "start": "0x1e3dbfc",
+      "length": 520,
+      "sha256": "f533982973a268ec13c1c9a2639dc3026bb60efb2ec95c56217d7f01796276e5"
+    },
+    {
+      "name": "midi_devices_clear_audio_callback",
+      "start": "0x1e3d440",
+      "length": 384,
+      "sha256": "88414445f7e1ac42ec04535aeff32338a21c52217e20cb624ccb2c0927305a3e"
+    },
+    {
+      "name": "midi_program_destructor",
+      "start": "0x28ec3c0",
+      "length": 336,
+      "sha256": "0213d18fdf2da8958c856524b3c41c93b69afeaa9db654c8ff93da429e58fa29"
+    },
+    {
+      "name": "program_destructor",
+      "start": "0x290e1fc",
+      "length": 1544,
+      "sha256": "27fc50c645a767439495aecc14b30a894f2ff6749469c57c5a2eac3e6549ef4c"
+    },
+    {
+      "name": "program_holder_destructor",
+      "start": "0x27dec9c",
+      "length": 948,
+      "sha256": "ec579e876eeaf8e80122cae66fcfaeb8065fdbf93c5b814b7e2460d151e73339"
+    },
+    {
+      "name": "program_native_queue_producer",
+      "start": "0x290a164",
+      "length": 628,
+      "sha256": "bf1042ac345fb7333f79c7eda7f0452ea371461285e2b9d845c331af4ce718c1"
+    },
+    {
+      "name": "midi_program_subobject_on_forward_containing_extent",
+      "start": "0x28ec740",
+      "length": 72,
+      "sha256": "750f40504ab5ef05e6d3421bf1b579545159e789d5b8c8e3ea253cbea0c8836a"
+    },
+    {
+      "name": "current_native_on",
+      "start": "0x28ebb50",
+      "length": 472,
+      "sha256": "e2bd68bb07c47aae5ee5d4d8df9fa50206ba11759c5a3008c1e507c2473959f2"
+    },
+    {
+      "name": "port_packet_append",
+      "start": "0x1e4aaec",
+      "length": 512,
+      "sha256": "b180285de102fb76ff127ba9c529591b1975c1d362ccf0c462a30b0152028c58"
+    },
+    {
+      "name": "port_packet_drain_and_stable_timestamp_insert",
+      "start": "0x1e4a890",
+      "length": 604,
+      "sha256": "a2994606161ed75548b5a46473afbfe8bbb56f422ba5abd46a261744e5ccf5fc"
+    },
+    {
+      "name": "midi_device_output_drain",
+      "start": "0x1e3bba8",
+      "length": 224,
+      "sha256": "8dbf87e645bd297fd02684015675db935f621063da9f3472b6be1595c8fc41e1"
+    },
+    {
+      "name": "transport_realtime_fa_filter",
+      "start": "0x809814",
+      "length": 3476,
+      "sha256": "5bfc544bc9bd166805d1a949c3a31b4435d5aa22808600b7af260b26ccc673f6"
+    },
+    {
+      "name": "track_mapper_and_send_to",
+      "start": "0x2a10e78",
+      "length": 2388,
+      "sha256": "2cdd0f0653a26af147123cd93c24103b69ee903891be8fba5814eac47926eb53"
+    },
+    {
+      "name": "drum_event_mapper",
+      "start": "0x28a6780",
+      "length": 1192,
+      "sha256": "bf4282949717b393a252547efc0ca3dc1334151f2276bb77f6f619ee70d9a804"
+    },
+    {
+      "name": "drum_note_mapper",
+      "start": "0x289f544",
+      "length": 708,
+      "sha256": "65201c17b1a451879c23aa6855dbc7476da8c7bbaf3c2652ec3d122d9ca98f29"
+    }
+  ],
+  "words": [
+    {
+      "address": "0x6e35720",
+      "bytes": "00000000a857e30660aa000188e70001f8e70001549f0001849f00013810ff002010ff00d89f000184a400010c8957019414ff00d478ff001069ff008ce80001ccd4e50098e800012410ff003010ff00a8e80001b8e80001"
+    },
+    {
+      "address": "0x6eb38f0",
+      "bytes": "00000000bc3ceb06887bf302d88ef302083cb500083cb500083cb500083cb500083cb500083cb500083cb500b89fbc00c0a7bc00d89abe0044dfbe00a83bb500bc4bbf00a83bb500ac3bb50004a3bb000c84f2021845d802c4d0bb00a83bb5007097b500a83bb5009808bc00b858b500f884f202083cb500b83bb500c03bb500c83bb500b43bb500b43bb500b43bb500ec7bf202a83bb500083cb500a83bb500a83bb500b03bb5003824d8026ca6bb00a83bb50004d9be00402ad802cc23d802a8f4f302e09ef2022084f2022884f2023884f202a0f4f3026c97f202ec88f2029cb3f202e87bf20228a3f202d043f3021084f2026042f302708ef202"
+    },
+    {
+      "address": "0x6e43bf0",
+      "bytes": "00000000283de406f06b290198712901a05a2901e8598d004c6a2901883c290148b58f00383e290144428d00c08c8d00488d8d004cb58f0054b58f003c448d00aca3290174a329017ca329015cb58f0064b58f00883c29016cb58f0038428d00f07429019ca32901703c29018c3c29011c5f8d00783c290174b58f0080b58f00dcda8f0054d78f00b8838d00d43c290114868d0000438d0030438d00cc428d008c4c8d0090438d00843c290160438d00c0438d00f0438d0040428d0084a329018ca3290194a329013ca6290198a32901f087290148428d00d041290154428d0040428d0040428d0040428d00a4888d00d0788d0030428d00f8618d00ecbd8f0060428d00f8878d00b85a8d00d08d8d0038768d00f43c290190b58f00288e8e00a05f8d00a4a32901c4712901"
+    },
+    {
+      "address": "0x6e68a6c",
+      "bytes": "00000000b08ae606b4b3aa010cbeaa01c08aaa01d091aa010c1faa0168beaa01bc8aaa015c8caa014c8caa01"
+    },
+    {
+      "address": "0x6dfa228",
+      "bytes": "000000002075e70694e00202c4e6020264f80202"
+    },
+    {
+      "address": "0x6df811c",
+      "bytes": "00000000ac0be70620cae3019ccee3012029e401e090e301fcdbe301e41fe401"
+    },
+    {
+      "address": "0x6e06708",
+      "bytes": "0000000060fde90600c38e0204c38e0290ac8e0280ac8e02b0ad8e02c0b28e0270b48e0260af8e0210b18e02"
+    },
+    {
+      "address": "0x6e9ff74",
+      "bytes": "6cd28e02c4d68e0290ac8e0280ac8e02"
+    }
+  ],
+  "stock_sha256": "06cf5baa640c4550c2a831ce2828a852247d20a9bb385c55146e5b2baaef086f",
+  "provenance": "Paired hook-owner bodies, same typed dispatch slots, constructor/retirement stores and native MIDI argument/literal witnesses; Engine audio and Audio SequencerTime members use the selected shared model layout."
+}

@@ -6,10 +6,10 @@ from pathlib import Path
 if len(sys.argv)!=4:raise SystemExit('native-preferences-prepare.py /current/CE/MPC /stock/MPC /output/header')
 current_path,stock_path,out=map(Path,sys.argv[1:])
 profile=os.environ.get('MPCLEARN_FIRMWARE','3.9.1')
-if profile=='3.10':
+if profile in ('3.10','3.10.1.12'):
  spec=importlib.util.spec_from_file_location('native_preferences_310',Path(__file__).with_name('native-preferences-310.py'))
  module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
- module.prepare(current_path,stock_path,out)
+ module.prepare(current_path,stock_path,out,firmware=profile)
  raise SystemExit(0)
 if profile!='3.9.1':raise SystemExit('unsupported explicit Native Preferences firmware profile')
 current=current_path.read_bytes();stock=stock_path.read_bytes()

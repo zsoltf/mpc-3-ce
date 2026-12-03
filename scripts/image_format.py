@@ -4,16 +4,19 @@ import hashlib, json, lzma, pathlib, struct, sys
 OFFICIAL_SHA = '4c0f7797a006313fad206f9513eca8b3823e834c9e0941a6b5f088386cb835d6'
 ROOT_SIZE = 441279488
 
-def decode(path, output=None, reference=None, *, mpc_310=False):
+def decode(path, output=None, reference=None, *, mpc_310=False, mpc_310112=False):
     b = pathlib.Path(path).read_bytes()
-    pin = json.loads((pathlib.Path(__file__).resolve().parents[1] / 'firmware/mpc-3.10.json').read_text()) if mpc_310 else None
+    if mpc_310 and mpc_310112:
+        raise ValueError('select exactly one firmware profile')
+    profile = '3.10.1.12' if mpc_310112 else '3.10' if mpc_310 else None
+    pin = json.loads((pathlib.Path(__file__).resolve().parents[1] / ('firmware/mpc-' + profile + '.json')).read_text()) if profile else None
     root_size = pin['rootfs']['size'] if pin else ROOT_SIZE
     # A composed image must name its exact stock reference. Without one this
     # explicit profile admits only the pinned official image and decoded root.
     if pin:
         source = pathlib.Path(reference).read_bytes() if reference else b
-        assert len(source) == pin['image']['size'], 'wrong 3.10 stock image size'
-        assert hashlib.sha256(source).hexdigest() == pin['image']['sha256'], 'wrong 3.10 stock image hash'
+        assert len(source) == pin['image']['size'], 'wrong ' + profile + ' stock image size'
+        assert hashlib.sha256(source).hexdigest() == pin['image']['sha256'], 'wrong ' + profile + ' stock image hash'
     assert b[:4] == b'AZ01' and struct.unpack_from('<III', b, 4) == (1,264,23)
     assert b[16:40].endswith(b'\0')
     pos = 40
@@ -47,7 +50,7 @@ def decode(path, output=None, reference=None, *, mpc_310=False):
     assert dec.eof and not dec.unused_data, 'incomplete or trailing XZ data'
     assert len(root) == root_size, 'wrong root filesystem size'
     if pin and not reference:
-        assert hashlib.sha256(root).hexdigest() == pin['rootfs']['sha256'], 'wrong 3.10 stock root hash'
+        assert hashlib.sha256(root).hexdigest() == pin['rootfs']['sha256'], 'wrong ' + profile + ' stock root hash'
     if reference:
         original = pathlib.Path(reference).read_bytes()
         assert b[:272] == original[:272] and b[280:320] == original[280:320]
@@ -64,6 +67,8 @@ if __name__ == '__main__':
     parser.add_argument('image')
     parser.add_argument('output', nargs='?')
     parser.add_argument('reference', nargs='?')
-    parser.add_argument('--mpc-3.10', dest='mpc_310', action='store_true')
+    profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument('--mpc-3.10', dest='mpc_310', action='store_true')
+    profiles.add_argument('--mpc-3.10.1.12', dest='mpc_310112', action='store_true')
     args = parser.parse_args()
-    print(json.dumps(decode(args.image, args.output, args.reference, mpc_310=args.mpc_310), indent=2))
+    print(json.dumps(decode(args.image, args.output, args.reference, mpc_310=args.mpc_310, mpc_310112=args.mpc_310112), indent=2))

@@ -112,6 +112,11 @@ struct CoreHost { HostAllocate allocate;HostSizedDelete sized_delete;HostSetVisi
 struct PreferencesHost {
  StdStringCtor std_string_ctor;NotImplementedCtor tab_ctor;HostCompleteDestructor tab_dtor;
  TabChild tab_remove;const unsigned char *tab_vtable;
+#ifdef MODEL_FIRMWARE_310112
+ void (*image_from_memory)(void **,const void *,int);
+ void (*release_image_data)(void *);
+ const void *speaker_png;
+#endif
 };
 struct LauncherHost {
  OverlayAdd overlay_add;HostRemoveChild remove_child;HostCompleteDestructor overlay_complete,overlay_deleting;
@@ -531,6 +536,11 @@ static void configure_host(uint32_t bias) {
  preferences.tab_dtor=(HostCompleteDestructor)(uintptr_t)(bias+NP_RVA_PREFERENCES_TAB_DTOR);
  preferences.tab_remove=(TabChild)(uintptr_t)(bias+NP_RVA_PREFERENCES_TAB_REMOVE);
  preferences.tab_vtable=(const unsigned char*)(uintptr_t)(bias+NP_RVA_PREFERENCES_TAB_VTABLE);
+#ifdef MODEL_FIRMWARE_310112
+ preferences.image_from_memory=(decltype(preferences.image_from_memory))(uintptr_t)(bias+NP_RVA_PREFERENCES_IMAGE_FROM_MEMORY);
+ preferences.release_image_data=(decltype(preferences.release_image_data))(uintptr_t)(bias+MPC_UI_RVA_IMAGE_RELEASE);
+ preferences.speaker_png=(const void*)(uintptr_t)(bias+NP_RVA_PREFERENCES_SPEAKER_PNG);
+#endif
  launcher.overlay_add=(OverlayAdd)(uintptr_t)(bias+NP_RVA_LAUNCHER_OVERLAY_ADD);
  launcher.remove_child=(HostRemoveChild)(uintptr_t)(bias+MPC_UI_RVA_REMOVE_CHILD);
  launcher.overlay_complete=(HostCompleteDestructor)(uintptr_t)(bias+NP_RVA_LAUNCHER_OVERLAY_COMPLETE);
@@ -586,19 +596,33 @@ static int insert_tab(Context *c) {
   uint32_t overlay=c->r[11];
   if(!overlay||frame_word(c,NP_PREFERENCES_FRAME_SIGNAL)!=overlay+0x160){failure(NP_BAD_CONTEXT);return 0;}
   if(preferences_overlay_instance((void*)(uintptr_t)overlay))return 1;
-  uint32_t *vector=(uint32_t*)(uintptr_t)(overlay+0x1b8);uint32_t begin=vector[0],end=vector[1],cap=vector[2];
+  uint32_t *vector=(uint32_t*)(uintptr_t)(overlay+NP_PREFERENCES_VECTOR);uint32_t begin=vector[0],end=vector[1],cap=vector[2];
   if((!begin&&(end||cap))||begin>end||end>cap||((begin|end|cap)&3)||(begin&&(end-begin)/4>64)){failure(NP_BAD_VECTOR);return 0;}
   instance=available_preferences_instance();if(!instance){failure(NP_NO_SLOT);return 0;}
   uint32_t count=begin?(end-begin)/4:0;
   if(!begin||cap-end<8){new_vector_bytes=(count+2)*4;new_vector=core.allocate(new_vector_bytes);if(!new_vector)throw NP_ALLOCATION;if(count)memcpy(new_vector,(void*)(uintptr_t)begin,count*4);}
   tab=core.allocate(0x74);if(!tab)throw NP_ALLOCATION;
   preferences.std_string_ctor(label,"CONTROLLERS");
-  uint32_t scroll=*(uint32_t*)(uintptr_t)(overlay+0x1a4),stock_parent=*(uint32_t*)(uintptr_t)(overlay+0x1a8);
+  uint32_t scroll=*(uint32_t*)(uintptr_t)(overlay+NP_PREFERENCES_SCROLL),stock_parent=*(uint32_t*)(uintptr_t)(overlay+NP_PREFERENCES_PARENT);
   if(!scroll||!stock_parent||stock_parent>0xffffffffu-8u)throw NP_BAD_CONTEXT;
   uint32_t index=frame_word(c,NP_PREFERENCES_FRAME_INDEX);
+  const uint32_t frame_floats[]={NP_PREFERENCES_FRAME_FLOATS};
+#ifdef MODEL_FIRMWARE_310112
+  /* The dynamic tab reuses stock's previous Image storage for a callback.
+   * Acquire the speaker glyph directly. Both sidebar labels retain copies. */
+  struct SidebarImage {
+   void *data=nullptr;
+   ~SidebarImage(){if(data)preferences.release_image_data(data);}
+  } speaker;
+  preferences.image_from_memory(&speaker.data,preferences.speaker_png,NP_PREFERENCES_SPEAKER_PNG_BYTES);
+  if(!speaker.data)throw NP_CONSTRUCTION;
+  void *icon=&speaker.data;
+#else
+  void *icon=(void*)(uintptr_t)frame_word(c,NP_PREFERENCES_FRAME_LABEL);
+#endif
   preferences.tab_ctor(tab,index,(void*)(uintptr_t)scroll,(void*)(uintptr_t)(stock_parent+8),
-   frame_float(c,0x198),frame_float(c,0x194),frame_float(c,0x1a0),frame_float(c,0x1a4),frame_float(c,0x19c),
-   *(float*)(uintptr_t)(overlay+0x1c8),label,(void*)(uintptr_t)(overlay+0x160),(void*)(uintptr_t)frame_word(c,NP_PREFERENCES_FRAME_LABEL));
+   frame_float(c,frame_floats[0]),frame_float(c,frame_floats[1]),frame_float(c,frame_floats[2]),frame_float(c,frame_floats[3]),frame_float(c,frame_floats[4]),
+   *(float*)(uintptr_t)(overlay+NP_PREFERENCES_HEIGHT),label,(void*)(uintptr_t)(overlay+0x160),icon);
   tab_constructed=true;
   void *content=*(void**)((unsigned char*)tab+0x4c),*placeholder=*(void**)((unsigned char*)tab+0x70);
   if(!content||!placeholder)throw NP_BAD_CONTEXT;

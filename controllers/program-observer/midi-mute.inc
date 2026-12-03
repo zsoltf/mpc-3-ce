@@ -31,9 +31,9 @@ static _Atomic uint32_t midi_mute_audio_token,midi_mute_flight,midi_mute_dirty_a
 static TransportJob midi_mute_job;
 static int midi_mute_native_emit(uint32_t engine,uint32_t holder,const MidiMuteEntry *entry){
  if(!typed(engine,MODEL_MIDI_ENGINE_VPTR))return 0;
- uint32_t audio=word(engine+0x30cu),clock=word(engine+0x110u),sink=word(engine+0x198u);
+ uint32_t audio=word(engine+MODEL_ROOT_AUDIO),clock=word(engine+0x110u),sink=word(engine+0x198u);
  if(!typed(audio,MODEL_MIDI_AUDIO_VPTR)||!pointer(clock)||!typed(sink,MODEL_MIDI_SINK_VPTR))return 0;
- uint32_t time=word(audio+0x3b0u),queue=word(holder),route=entry->route;unsigned channel=entry->status&15,note=entry->note;
+ uint32_t time=word(audio+MODEL_AUDIO_TIME),queue=word(holder),route=entry->route;unsigned channel=entry->status&15,note=entry->note;
  if(!typed(time,MODEL_MIDI_TIME_VPTR)||!pointer(queue)||word(sink+0x24u)!=queue||word(engine+0xfcu)!=queue||channel>15||note>127)return 0;
  /* All three dependencies outlive a claimed Editor callback. This is a
   * callback-local native value, never a retained Program or Instrument. */

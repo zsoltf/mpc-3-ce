@@ -9,7 +9,7 @@ out=$(CDPATH= cd -- "$out" && pwd -P)
 base=$release_root/rootfs.no-ssh.ext
 original=$release_root/rootfs.original.ext
 collector=$out/usb-diagnostics
-if [ "${MPCLEARN_FIRMWARE:-3.9.1}" = 3.10 ]; then
+if [ "${MPCLEARN_FIRMWARE:-3.9.1}" != 3.9.1 ]; then
  sh "$repo/firmware/build-diagnostics.sh" "$out" "$base"
 else
  sh "$repo/firmware/build-diagnostics.sh" "$out"

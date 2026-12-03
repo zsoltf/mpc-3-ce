@@ -2,11 +2,13 @@
 """Exact ELF/raw ARM coordinate checks and model-mode detour recipes."""
 import hashlib,json,struct,sys,os
 from pathlib import Path
-offline_310=len(sys.argv)==4 and sys.argv[3] in ("--offline-3.10","--offline-mirror-3.10")
-command_310=len(sys.argv)==4 and sys.argv[3]=='--command-3.10'
+firmware="3.10.1.12" if len(sys.argv)==4 and sys.argv[3].endswith("-3.10.1.12") else "3.10"
+profile_suffix="310112" if firmware=="3.10.1.12" else "310"
+offline_310=len(sys.argv)==4 and sys.argv[3] in ("--offline-3.10","--offline-mirror-3.10","--offline-3.10.1.12","--offline-mirror-3.10.1.12")
+command_310=len(sys.argv)==4 and sys.argv[3] in ('--command-3.10','--command-3.10.1.12')
 profile_310=offline_310 or command_310
 raw=Path(sys.argv[1]).read_bytes()
-identity=json.loads((Path(__file__).resolve().parents[2]/('firmware/mpc-ce-3.10.json' if command_310 else 'firmware/mpc-ce.json')).read_text())
+identity=json.loads((Path(__file__).resolve().parents[2]/(f'firmware/mpc-ce-{firmware}.json' if command_310 else 'firmware/mpc-ce.json')).read_text())
 if not offline_310 and (len(raw)!=identity['size'] or hashlib.sha256(raw).hexdigest()!=identity['output_sha256']):raise SystemExit('wrong MPC CE ELF')
 if raw[:7]!=b'\x7fELF\x01\x01\x01' or struct.unpack_from('<HH',raw,16)!=(3,40):raise SystemExit('wrong ABI')
 phoff=struct.unpack_from('<I',raw,28)[0];ents,count=struct.unpack_from('<HH',raw,42)
@@ -39,8 +41,8 @@ sites=[
 mode=sys.argv[3] if len(sys.argv)>3 else ''
 ui_witness=mode=='--ui-witness'
 wheel_probe=mode=='--command-wheel-probe'
-command=mode in ('--command','--command-3.10') or wheel_probe
-mirror=mode in ('--mirror','--ui-witness','--command','--command-wheel-probe','--offline-mirror-3.10','--command-3.10')
+command=mode in ('--command','--command-3.10','--command-3.10.1.12') or wheel_probe
+mirror=mode in ('--mirror','--ui-witness','--command','--command-wheel-probe','--offline-mirror-3.10','--command-3.10','--offline-mirror-3.10.1.12','--command-3.10.1.12')
 if mirror:
  selected=list(range(22))+[22,27,28,29,34,35,36,37,38]
  selected += [43,44,45]
@@ -176,12 +178,12 @@ if profile_310:
  import importlib.util
  spec=importlib.util.spec_from_file_location('model_310',Path(__file__).with_name('model-310.py'))
  profile=importlib.util.module_from_spec(spec);spec.loader.exec_module(profile)
- sites,profile_guards,origin,profile_data_words=profile.prepare(sys.argv[1],sys.argv[2],sites if mirror else None,command=command_310)
+ sites,profile_guards,origin,profile_data_words=profile.prepare(sys.argv[1],sys.argv[2],sites if mirror else None,command=command_310,firmware=firmware)
 sampler_sites = []
 if command_310 and os.environ.get('MPCLEARN_SAMPLER_PROBE') is None:
  import json
- sampler_sites=json.loads(Path(__file__).with_name('sampler-lifecycle-310.json').read_text())['sites']
- sampler_sites+=json.loads(Path(__file__).with_name('sampler-physical-310.json').read_text())['sites']
+ sampler_sites=json.loads(Path(__file__).with_name(f'sampler-lifecycle-{profile_suffix}.json').read_text())['sites']
+ sampler_sites+=json.loads(Path(__file__).with_name(f'sampler-physical-{profile_suffix}.json').read_text())['sites']
  selected += [s['id'] for s in sampler_sites]
 sampler_after={int(s['address'],16) for s in sampler_sites if s['after']}
 midi_probe_sites = []
@@ -189,7 +191,7 @@ if os.environ.get('MPCLEARN_MIDI_PROBE') and (not command_310 or os.environ['MPC
  raise SystemExit('MIDI probe requires exact CE 3.10 command profile and flag=1')
 if command_310:
  import json
- for name in ('drum-midi-probe-310.json','midi-mute-310.json'):
+ for name in (f'drum-midi-probe-{profile_suffix}.json',f'midi-mute-{profile_suffix}.json'):
   midi_probe_sites += json.loads(Path(__file__).with_name(name).read_text())['sites']
  selected += [s['id'] for s in midi_probe_sites]
  if len(sites)!=len(selected):raise SystemExit('MIDI native hook id count mismatch')
@@ -417,7 +419,7 @@ for a,_ in sites:
    d=w&0xffffff
    if d&0x800000:d-=1<<24
    target=a+offset+8+4*d
-   if target!=(0x1631d20 if command_310 else 0x14e040c):raise SystemExit('mode bridge continuation changed')
+   if target!=(0x1642be0 if firmware=="3.10.1.12" else 0x1631d20 if command_310 else 0x14e040c):raise SystemExit('mode bridge continuation changed')
    row.append(target)
   else:row.append(0)
  branches.append(row)
@@ -426,7 +428,7 @@ for i,(a,n) in enumerate(guards):lines+=['static const unsigned char guard_bytes
 lines+=['static const struct {uint32_t address;unsigned length;const unsigned char *bytes;} guards[]={'+','.join('{'+hex(a)+','+str(n)+',guard_bytes_'+str(i)+'}' for i,(a,n) in enumerate(guards))+'};']
 if mirror:lines+=['static const unsigned hook_ids[PATCH_COUNT]={'+','.join(str(i) for i in selected)+'};']
 out=Path(sys.argv[2])
-out.with_name('model-build-profile.h').write_text('/* Exact preparation selects one build profile. */\n'+('#define MODEL_FIRMWARE_310 1\n' if command_310 else '')+('#define MODEL_SAMPLER_HOOKS '+str(len(sampler_sites))+'u\n' if sampler_sites else '')+('#define MODEL_MIDI_PROBE 1\n' if os.environ.get('MPCLEARN_MIDI_PROBE') else '')+('#define MODEL_MIDI_MUTE 1\n#define MODEL_MIDI_MUTE_ENABLED 1\n#define MODEL_MIDI_NATIVE_HOOKS '+str(len(midi_probe_sites))+'u\n' if midi_probe_sites else ''))
+out.with_name('model-build-profile.h').write_text('/* Exact preparation selects one build profile. */\n'+('#define MODEL_FIRMWARE_310 1\n' if command_310 else '')+('#define MODEL_FIRMWARE_310112 1\n' if command_310 and firmware=='3.10.1.12' else '')+('#define MODEL_SAMPLER_HOOKS '+str(len(sampler_sites))+'u\n' if sampler_sites else '')+('#define MODEL_MIDI_PROBE 1\n' if os.environ.get('MPCLEARN_MIDI_PROBE') else '')+('#define MODEL_MIDI_MUTE 1\n#define MODEL_MIDI_MUTE_ENABLED 1\n#define MODEL_MIDI_NATIVE_HOOKS '+str(len(midi_probe_sites))+'u\n' if midi_probe_sites else ''))
 out.write_text('\n'.join(lines)+'\n')
 ranges=[(va,va+size,flags) for typ,off,va,pa,size,mem,flags,align in loads if typ==1 and size]
 out.with_name('module-ranges.h').write_text('static const uint32_t module_ranges[][3]={'+','.join('{'+','.join(hex(n) for n in row)+'}' for row in ranges)+'};\n')

@@ -10,16 +10,34 @@ case "$firmware_version" in
  3.10) stock_image=/inputs/MPC-3.10.0-Gen1-update.img; firmware_option=--mpc-3.10
    : "${MPC_CE_EXECUTABLE:?3.10 requires its explicit composed CE executable}"
    : "${MPC_IMAGE_OUTPUT:?3.10 requires its explicit output image path}";;
+ 3.10.1.12) stock_image=/inputs/MPC-3.10.1-Gen1-update.img; firmware_option=--mpc-3.10.1.12
+   : "${MPC_CE_EXECUTABLE:?3.10.1.12 requires its explicit composed CE executable}"
+   : "${MPC_IMAGE_OUTPUT:?3.10.1.12 requires its explicit output image path}";;
  *) echo 'Unsupported firmware version' >&2; exit 2;;
 esac
 work=${MPC_IMAGE_WORK:-build}
 verification=${MPC_IMAGE_VERIFICATION:-artifacts/image-verification.json}
 profile=${MPC_IMAGE_PROFILE:-release}
 case "$profile" in release) verify_option=;; prerelease) verify_option=--prerelease;; *) exit 2;; esac
+if [ "$firmware_version" = 3.10.1.12 ]; then
+ [ "$profile" = prerelease ] || { echo '3.10.1.12 requires the complete candidate payload' >&2; exit 2; }
+ # Check the payload before decoding or modifying any root image. Matching
+ # metadata alone cannot qualify an observer built for the older executable.
+ python3 - <<'PY_PROFILE'
+import json,pathlib
+payload=pathlib.Path('/payload')
+identity=json.loads(pathlib.Path('firmware/mpc-ce-3.10.1.12.json').read_text())
+metadata=json.loads((payload/'BUILD.json').read_text())
+assert metadata['firmware']=='3.10.1.12 Gen1', 'payload firmware differs from selected image'
+observer=(payload/'command-observer.so').read_bytes()
+assert identity['output_sha256'].encode()+b'\0' in observer, 'observer does not admit the selected CE executable'
+assert all(b'\0'+api+b'\0' in observer for api in (b'mpclearn_pd_hosted_api',b'mpclearn_cardinal_touch_api')), 'candidate observer lacks Pd/Cardinal editors'
+PY_PROFILE
+fi
 [ ! -e "$output" ] || { echo "Output already exists: $output" >&2; exit 1; }
 mkdir -p "$work" "$(dirname "$output")" "$(dirname "$verification")"
-if [ "$firmware_version" = 3.10 ]; then
- python3 scripts/image_format.py "$stock_image" "$work/rootfs.original.ext" --mpc-3.10 > "$work/stock-image.json"
+if [ "$firmware_version" != 3.9.1 ]; then
+ python3 scripts/image_format.py "$stock_image" "$work/rootfs.original.ext" $firmware_option > "$work/stock-image.json"
 else
  python3 - "$work/rootfs.original.ext" <<'PY_STOCK'
 import sys

@@ -128,7 +128,7 @@ static unsigned clip_native_edit(const CommandRequest *r){
   clip_native_release(&clip);return C_OK;
  }
  if(r->bits==CLIP_QUANTIZE){
-  uint32_t quantiser=word(root+0x23c),division=word(root+0x1a0),track=clip_native_track(lanes,r->pad_index),manager=word(lanes+0x180);
+  uint32_t quantiser=word(root+MODEL_ROOT_QUANTISER),division=word(root+0x1a0),track=clip_native_track(lanes,r->pad_index),manager=word(lanes+0x180);
   /* Quantiser is nonpolymorphic. Retain the engine's own current settings and
    * its TimeDivision backlink; never create a parallel settings object. */
   if(!pointer(quantiser)||!pointer(division)||word(quantiser+0x204)!=division)return C_NOT_READY;

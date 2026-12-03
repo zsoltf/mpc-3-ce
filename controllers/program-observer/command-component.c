@@ -2466,7 +2466,7 @@ static void sampler_backend_enable_fixture(uint32_t recorder,unsigned enabled){
  if(sampler_backend_fault==1)return;
  *(unsigned char*)(uintptr_t)(recorder+0x574)=1;
  if(sampler_backend_fault!=2)put(recorder+0x490+8*word(recorder+0x488),0x12345000);
- if(sampler_backend_fault==3)put(root+0x608,0);
+ if(sampler_backend_fault==3)put(root+MODEL_ROOT_SAMPLER_MODE,0);
 }
 #endif
 static void sampler_listener_fixture(uint32_t notifier,uint32_t listener,unsigned add){
@@ -2617,8 +2617,8 @@ static void general_checks(void){
   * objects and the native queue are substitutes, not MPC sampler proof. */
  unsigned char sampler_objects[0xf00] __attribute__((aligned(8)))={0};
  uint32_t sampler_rec=ptr(sampler_objects),sampler_mode=ptr(sampler_objects+0x600);
- uint32_t saved_audio_vptr=word(a),saved_sampler=word(a+0x3d8),saved_mode=word(ptr(root_object)+0x608);
- put(a,MODEL_AUDIO_VPTR);put(a+0x3d8,sampler_rec);put(ptr(root_object)+0x608,sampler_mode);
+ uint32_t saved_audio_vptr=word(a),saved_sampler=word(a+MODEL_AUDIO_SAMPLING_RECORDER),saved_mode=word(ptr(root_object)+MODEL_ROOT_SAMPLER_MODE);
+ put(a,MODEL_AUDIO_VPTR);put(a+MODEL_AUDIO_SAMPLING_RECORDER,sampler_rec);put(ptr(root_object)+MODEL_ROOT_SAMPLER_MODE,sampler_mode);
  put(sampler_rec,MODEL_SAMPLING_RECORDER_VPTR);put(sampler_rec+0x20,MODEL_SAMPLING_RECORDER_SECONDARY_VPTR);put(sampler_rec+0x28,MODEL_SAMPLING_RECORDER_THIRD_VPTR);
  put(sampler_mode,MODEL_SAMPLER_MODE_VPTR);put(sampler_mode+0x1ec,MODEL_SAMPLER_LISTENER_VPTR);put(sampler_mode+0x1f4,sampler_rec);
  for(unsigned state=0;state<6;state++){
@@ -2718,7 +2718,7 @@ static void general_checks(void){
   unsigned before=sampler_fixture_calls,at=submit_fixture(r),id=atomic_load(&command_state->published);
   require(atomic_load(&command_state->slots[at].rejected)&&native_started[at]==id&&!transport_queue_component_pending()&&sampler_fixture_calls==before&&atomic_load(&command_state->slots[at].done)!=id,"failed enable, missing backend or changed owner never queues/certifies Arm");
   command_retire();require(atomic_load(&command_state->slots[at].reclaimed)!=id,"partial native enable cannot be reclaimed as never-started refusal");
-  put(root+0x608,sampler_mode);command_state=original;free(failed);atomic_store(sampler_cleanup_pending+at,0);atomic_store(sampler_cleanup_ready+at,0);native_started[at]=0;
+  put(root+MODEL_ROOT_SAMPLER_MODE,sampler_mode);command_state=original;free(failed);atomic_store(sampler_cleanup_pending+at,0);atomic_store(sampler_cleanup_ready+at,0);native_started[at]=0;
  }
  sampler_backend_fault=0;sampler_objects[0x574]=1;put(sampler_rec+0x490,0x12345000);
  puts("PASS flag3 backend prerequisite: UI-only enable once from disabled idle, enabled owner/backend recheck, failed enable/missing backend/stale owner refuse before audio Arm and retain explicit partial-operation incompletion (native enable substituted; no input/sample proof)");
@@ -2744,7 +2744,7 @@ static void general_checks(void){
 #ifdef MODEL_SAMPLER_FEATURE
 #include "sampler-production-test.inc"
 #endif
- put(a,saved_audio_vptr);put(a+0x3d8,saved_sampler);put(ptr(root_object)+0x608,saved_mode);
+ put(a,saved_audio_vptr);put(a+MODEL_AUDIO_SAMPLING_RECORDER,saved_sampler);put(ptr(root_object)+MODEL_ROOT_SAMPLER_MODE,saved_mode);
  puts("PASS sampler inspection: existing retained queue, six native state receipts, active/recording flags, sample identity, production consumer settlement, wrong-recorder and mismatched-mode refusal (native objects and queue substituted; no native calls)");
 #endif
  save_nested_drains=0;

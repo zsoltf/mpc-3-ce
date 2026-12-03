@@ -32,6 +32,7 @@ python3 "$kit/prepare.py" "$stage" --track
 case "${MPCLEARN_FIRMWARE:-3.9.1}" in
  3.9.1) stock="$repo/build/MPC";patch_flag=;;
  3.10) stock="$repo/build/mpc310/MPC";patch_flag=--mpc-3.10;;
+ 3.10.1.12) stock="$repo/build/mpc310112/MPC";patch_flag=--mpc-3.10.1.12;;
  *) echo 'Unsupported explicit firmware profile' >&2;exit 2;;
 esac
 python3 -B "$stage/firmware/patch-mpc-ce.py" $patch_flag "$stock" "$stage/ce-MPC"

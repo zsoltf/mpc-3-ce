@@ -1,0 +1,38 @@
+{
+  "release": "v0.4.5",
+  "image_revision": "v0_4_5",
+  "firmware": "3.10.0 Gen1",
+  "runtime_format": "CMD32/MMV24",
+  "runtime_checksums": "firmware/v0.4.5-runtime.sha256",
+  "payload_checksums": "firmware/v0.4.5-payload.sha256",
+  "payload_checksums_sha256": "5c7ab795cd31b850ba0dfd2ed804202e16bd912f9aa2dc0320c8c523388c11c9",
+  "runtime_location": "/usr/share/mpclearn/mcu",
+  "qualified_hardware": "Pending v0.4.5 image qualification",
+  "image_flash_tested": false,
+  "debug_image_flash_tested": false,
+  "status": "release-preparation",
+  "release_artifacts_current_for_source": false,
+  "product_candidate": "d4d9b7998215370c9f0b1100e825de9dfb875432",
+  "development_source_base": "d4d9b7998215370c9f0b1100e825de9dfb875432",
+  "recipe_source_commit": "d4d9b7998215370c9f0b1100e825de9dfb875432",
+  "build_metadata": "BUILD.json is the immutable build-time candidate record. This release metadata records subsequent qualification of the exact payload and recipes.",
+  "diagnostics_status": "Offline SSH, no-SSH and Debug recipe reconstruction checked; native Debug flash is not qualified",
+  "native_info_label": "MPC 3 CE 0.4.5",
+  "recipes": {
+    "ssh": {
+      "manifest_sha256": "84796e3447d44b9d79fd471d923e417e246d68e7fae35ab8ea3348d1a952aade",
+      "patch_sha256": "41a764df32e5ffc4be92a1aed6332edc417d2d2d36e0ad3ae6dae61ccacbd0f3",
+      "root_sha256": "79f37b4d57557c528c4bae1e47a8692aa4630906b86452ccdd7fee0036eb6270"
+    },
+    "no-ssh": {
+      "manifest_sha256": "2ca546a99c6a8639105ce7e756ec595c1a2f39724fcdec8489324d4b77ac5368",
+      "patch_sha256": "5ea7e1294d5db5ad1d148991f14b734e5d1290907f7e734538b093f93d5847b6",
+      "root_sha256": "b67538ef1772a64c8d13becaf94ff2fae835d49fae821e826ba7916c7f58dba3"
+    },
+    "diagnostics": {
+      "manifest_sha256": "64e87b128bebdcb68583790f4ccf75b09ca4f14ee137b38db104e71426c81bd2",
+      "patch_sha256": "8c3416a589009dac8474dfa86afce3e704beaa8d41dabeb07c54ca9d27171c5d",
+      "root_sha256": "fbbf730c36ddef329266111efeea8c9b5f9acebf7a3a0b82354ada18c77ab0d3"
+    }
+  }
+}

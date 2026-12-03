@@ -10,7 +10,7 @@ if not no_ssh:
  assert len(key)==81 and key.startswith(b'ssh-ed25519 ') and key.endswith(b'\n')
 with original.open('rb') as f, patched.open('rb') as g:
  with mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as a, mmap.mmap(g.fileno(),0,access=mmap.ACCESS_READ) as b:
-  assert len(a)==len(b) and len(a) in (441279488,451468288)
+  assert len(a)==len(b) and len(a) in (441279488,451468288,453051392)
   offset=-1 if no_ssh else b.find(key)
   if not no_ssh: assert offset>=0 and b.find(key,offset+1)<0
   spans=[];data=bytearray()

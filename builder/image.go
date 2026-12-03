@@ -30,6 +30,7 @@ type firmwareProfile struct {
 var firmwareProfiles = []firmwareProfile{
 	{Name: "3.9.1", ImageSHA256: "4c0f7797a006313fad206f9513eca8b3823e834c9e0941a6b5f088386cb835d6", RootSize: 441279488, Recipes: "resources/", Diagnostics: true},
 	{Name: "3.10", ImageSHA256: "d09b1e4c1c765d6bea0f0b93bb7ba661200fc14bd893422dcbf0e86e406a2a20", RootSize: 451468288, Recipes: "resources/310/", Diagnostics: true},
+	{Name: "3.10.1.12", ImageSHA256: "1df320c8b4f8a5ce4f212a6b89d6009bed3e794278a0ecb0ed609a5f0bf55364", RootSize: 453051392, Recipes: "resources/310112/", Diagnostics: true},
 }
 
 // A build handles one image, so the selected firmware is process state.
@@ -43,7 +44,7 @@ func selectFirmware(digest string) error {
 			return nil
 		}
 	}
-	return errors.New("the selected file is not the exact official MPC 3.9.1 or 3.10 Gen1 USB image")
+	return errors.New("the selected file is not the exact official MPC 3.9.1, 3.10.0 or 3.10.1.12 Gen1 USB image")
 }
 
 var partitionDescriptor = []byte{

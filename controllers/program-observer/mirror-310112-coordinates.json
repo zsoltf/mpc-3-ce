@@ -1,0 +1,511 @@
+{
+  "scope": "Exact MPC 3.10.1.12 Gen1 mirror profile retaining existing hooks, native ownership and copied data semantics.",
+  "sites": [
+    {
+      "id": 43,
+      "old": "0x236f628",
+      "address": "0x27e4d38",
+      "bytes": "c0309de50a8a85ed",
+      "unwind": [
+        "0x27e46fc",
+        "0x27e5188"
+      ]
+    },
+    {
+      "id": 44,
+      "old": "0x2370018",
+      "address": "0x27e5728",
+      "bytes": "a03599e5a03584e5",
+      "unwind": [
+        "0x27e5188",
+        "0x27e59f8"
+      ]
+    },
+    {
+      "id": 45,
+      "old": "0x1efc91c",
+      "address": "0x225ee54",
+      "bytes": "34119fe534219fe5",
+      "unwind": [
+        "0x225ecc8",
+        "0x225f384"
+      ]
+    },
+    {
+      "id": 47,
+      "old": "0x2514ab4",
+      "address": "0x29131a4",
+      "bytes": "f4426de1f8a1cde1",
+      "unwind": [
+        "0x29131a4",
+        "0x2913c7c"
+      ]
+    },
+    {
+      "id": 48,
+      "old": "0x251426c",
+      "address": "0x291295c",
+      "bytes": "f4426de10250a0e1",
+      "unwind": [
+        "0x291295c",
+        "0x29131a4"
+      ]
+    },
+    {
+      "id": 49,
+      "old": "0x250fb0c",
+      "address": "0x290e1fc",
+      "bytes": "d8159fe5d8259fe5",
+      "unwind": [
+        "0x290e1fc",
+        "0x290e804"
+      ]
+    },
+    {
+      "id": 50,
+      "old": "0x2652224",
+      "address": "0x2a0fca8",
+      "bytes": "f4426de1f860cde1",
+      "unwind": [
+        "0x2a0fca8",
+        "0x2a10d50"
+      ]
+    },
+    {
+      "id": 51,
+      "old": "0x236f3d8",
+      "address": "0x27e4ae8",
+      "bytes": "8f0742f4c47384e5",
+      "unwind": [
+        "0x27e46fc",
+        "0x27e5188"
+      ]
+    },
+    {
+      "id": 52,
+      "old": "0x236fe14",
+      "address": "0x27e5524",
+      "bytes": "bc7384e5c42384e5",
+      "unwind": [
+        "0x27e5188",
+        "0x27e59f8"
+      ]
+    },
+    {
+      "id": 53,
+      "old": "0x2652440",
+      "address": "0x2a0fec4",
+      "bytes": "463e84e20c3083e2",
+      "unwind": [
+        "0x2a0fca8",
+        "0x2a10d50"
+      ]
+    },
+    {
+      "id": 54,
+      "old": "0x26527dc",
+      "address": "0x2a1025c",
+      "bytes": "143684e5183684e5",
+      "unwind": [
+        "0x2a0fca8",
+        "0x2a10d50"
+      ]
+    },
+    {
+      "id": 55,
+      "old": "0x257b858",
+      "address": "0x296d580",
+      "bytes": "1730c4e5243084e5",
+      "unwind": [
+        "0x296d50c",
+        "0x296d798"
+      ]
+    },
+    {
+      "id": 56,
+      "old": "0x254c9c0",
+      "address": "0x293dfa8",
+      "bytes": "8f0a41f4b03084e5",
+      "unwind": [
+        "0x293de48",
+        "0x293ef88"
+      ]
+    },
+    {
+      "id": 57,
+      "old": "0xe5add4",
+      "address": "0x101c568",
+      "bytes": "012083e2040056e1",
+      "unwind": [
+        "0x101c4ec",
+        "0x101c6dc"
+      ]
+    },
+    {
+      "id": 58,
+      "old": "0x2562ab0",
+      "address": "0x295466c",
+      "bytes": "f4426de1f860cde1",
+      "unwind": [
+        "0x295466c",
+        "0x2955e58"
+      ]
+    },
+    {
+      "id": 59,
+      "old": "0x2374f24",
+      "address": "0x26cbdcc",
+      "bytes": "383084e53c3084e5",
+      "unwind": [
+        "0x26cbd28",
+        "0x26cc394"
+      ]
+    },
+    {
+      "id": 60,
+      "old": "0x2375594",
+      "address": "0x26cc43c",
+      "bytes": "682195e54f60d5e5",
+      "unwind": [
+        "0x26cc394",
+        "0x26cc9fc"
+      ]
+    },
+    {
+      "id": 61,
+      "old": "0x2374f3c",
+      "address": "0x26cbde4",
+      "bytes": "503084e20300a0e1",
+      "unwind": [
+        "0x26cbd28",
+        "0x26cc394"
+      ]
+    },
+    {
+      "id": 62,
+      "old": "0x23755ac",
+      "address": "0x26cc454",
+      "bytes": "4f60c4e50300a0e1",
+      "unwind": [
+        "0x26cc394",
+        "0x26cc9fc"
+      ]
+    },
+    {
+      "id": 63,
+      "old": "0x2374f88",
+      "address": "0x26cbe30",
+      "bytes": "7830c4e5029098e7",
+      "unwind": [
+        "0x26cbd28",
+        "0x26cc394"
+      ]
+    },
+    {
+      "id": 64,
+      "old": "0x23755ec",
+      "address": "0x26cc494",
+      "bytes": "7860c4e5801084e5",
+      "unwind": [
+        "0x26cc394",
+        "0x26cc9fc"
+      ]
+    },
+    {
+      "id": 65,
+      "old": "0x2375288",
+      "address": "0x26cc130",
+      "bytes": "64a1c4e55c308de5",
+      "unwind": [
+        "0x26cbd28",
+        "0x26cc394"
+      ]
+    },
+    {
+      "id": 66,
+      "old": "0x23758e4",
+      "address": "0x26cc78c",
+      "bytes": "683195e5045084e2",
+      "unwind": [
+        "0x26cc394",
+        "0x26cc9fc"
+      ]
+    },
+    {
+      "id": 67,
+      "old": "0xe4f9b0",
+      "address": "0xeb6d3c",
+      "bytes": "012083e2040056e1",
+      "unwind": [
+        "0xeb6cc0",
+        "0xeb6eb0"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "start": "0x27e46fc",
+      "length": 2700,
+      "sha256": "669aba8cb5faf289462de9d7ab4acdd50d99f8477be3f01e63a5e1b687976669"
+    },
+    {
+      "start": "0x27e5188",
+      "length": 2160,
+      "sha256": "2ded0a5cb212a6766b7d15314bbd376c24d7576c3c95461209fc7754f9b396e3"
+    },
+    {
+      "start": "0x225ecc8",
+      "length": 1724,
+      "sha256": "ce7cb6d0d848dc504fef317bb77681310d2c766479305a0e895cafe5f40cb3de"
+    },
+    {
+      "start": "0x29131a4",
+      "length": 2776,
+      "sha256": "52e3e2054b5983580916d8c6fef7e20df9e3d4fb37d9a56a0f3b918f1a5b831d"
+    },
+    {
+      "start": "0x291295c",
+      "length": 2120,
+      "sha256": "a5937bace6cd22d9134a63dc0e1dd8ebee7996a6bb840f327739ab8b08299b0c"
+    },
+    {
+      "start": "0x290e1fc",
+      "length": 1544,
+      "sha256": "27fc50c645a767439495aecc14b30a894f2ff6749469c57c5a2eac3e6549ef4c"
+    },
+    {
+      "start": "0x2a0fca8",
+      "length": 4264,
+      "sha256": "825e3abeb10e3ffce91bce6e1a9b5f3f5609052de11fa8a034ff71a4e0aebed2"
+    },
+    {
+      "start": "0x296d50c",
+      "length": 652,
+      "sha256": "5e66cec35b2e17358b987b5ef69904dc1c508cf4d5d4c22510584c9306157597"
+    },
+    {
+      "start": "0x293de48",
+      "length": 4416,
+      "sha256": "eb5c2828ec63c8a267425019438e16fbaafb7783aee5cbf507c3d38aaeab1f52"
+    },
+    {
+      "start": "0x101c4ec",
+      "length": 496,
+      "sha256": "58c8dc78ce1fa5bd03873ded75095f108a8289dfe8d90222aff0238f297a5457"
+    },
+    {
+      "start": "0x295466c",
+      "length": 6124,
+      "sha256": "6fed1187b37bcc09ac6e1dd4cfecb5fb8b3d4e1d37ff706046485aada1e0c109"
+    },
+    {
+      "start": "0x26cbd28",
+      "length": 1644,
+      "sha256": "4579144c29fa185fae3eff0744154f59ab07b12997b344228a5019de17de76ea"
+    },
+    {
+      "start": "0x26cc394",
+      "length": 1640,
+      "sha256": "3236fe6bdb959f21ee12e019d2a9cbd98872a2d840d0ea58885a74d6bdef9009"
+    },
+    {
+      "start": "0xeb6cc0",
+      "length": 496,
+      "sha256": "9b7716b237e434a6ba8d0fe8a90ce6676b2ed0b4e9c1b5f3c164bb8288b31321"
+    },
+    {
+      "start": "0x27e59f8",
+      "length": 716,
+      "sha256": "6f51a9e8b3ca3af2bff5b0cd22289374c5b52aefb1541f50e69eeaeff8a5aa05"
+    },
+    {
+      "start": "0x27e5cc4",
+      "length": 280,
+      "sha256": "9a459cd65917ec60cac8f42a5129d6bf14153d50fc804ec229d4e89d48d35a3b"
+    },
+    {
+      "start": "0x27e5ddc",
+      "length": 916,
+      "sha256": "0a876d44a4e4a1bbf42c1b9e3550d55b8bc214cc8f017c563b4dc2e59a9c64f1"
+    },
+    {
+      "start": "0x27e6170",
+      "length": 252,
+      "sha256": "ceb2394d9a5c9a88b13827689883c938d49f1c847dad4d1cda9cccf1f1312a59"
+    },
+    {
+      "start": "0x293b2cc",
+      "length": 392,
+      "sha256": "6905e9e682a8c4f2a30a2a62bdc5b0758ac27efe0ade1505492561b639de418a"
+    },
+    {
+      "start": "0x290f210",
+      "length": 88,
+      "sha256": "2570add4603c3a20055f6729550db7bc6b5e8980d674084669d4c3a4f70bb1c0"
+    },
+    {
+      "start": "0x26d2564",
+      "length": 664,
+      "sha256": "a6f8ec287a93aaebb78f04ef874511cc65858c883a4bdbb25e4bf22964e094eb"
+    },
+    {
+      "start": "0xffd344",
+      "length": 48704,
+      "sha256": "6dfe7a983c3f903386c665634b5464f1b12955a09a86b5e98868857b47d826ff"
+    },
+    {
+      "start": "0xff8990",
+      "length": 336,
+      "sha256": "85a97a5b7630b5b51999798c3104aeef3f4a9d897764dbec8d4b912d21fc74f5"
+    },
+    {
+      "start": "0x1009ad8",
+      "length": 1148,
+      "sha256": "4248000a8d251085b6841f9ade75c57e593f67726284fcd6347fc167fcf117eb"
+    },
+    {
+      "start": "0x2961c0c",
+      "length": 140,
+      "sha256": "7c6c577672551edfa8ff2365cd4b65696be4c810c3bfeb61e31ceb500b6ddc4c"
+    },
+    {
+      "start": "0x2961c98",
+      "length": 832,
+      "sha256": "62336ad48030eb04a71f50c43bcc99641598dd2217961dd2b1e6b6770a2cc364"
+    },
+    {
+      "start": "0x29625cc",
+      "length": 300,
+      "sha256": "8ab3a3442cfa0ddb3fddd959598a44fc390f8d84f7acabb5bb50ec4efb217459"
+    },
+    {
+      "start": "0x29699f8",
+      "length": 548,
+      "sha256": "530baa771aca964e1691e72cacb6fecacdbf36c7fb461229e6f9653ddb6a1e44"
+    },
+    {
+      "start": "0x11ad7b4",
+      "length": 1572,
+      "sha256": "c08398bb3c6f6bb3ebd53256c3f083a70dbf95aa303113f208d134959c2eab1e"
+    }
+  ],
+  "constants": {
+    "PROJECT_AUTOMATION": 2868,
+    "SEED_NORMAL_LR1": 41835100,
+    "SEED_NORMAL_LR2": 41835784,
+    "SEED_NORMAL_LR3": 43070200,
+    "SEED_COPY_LR1": 41836064,
+    "SEED_COPY_LR2": 41836940,
+    "SEED_COPY_LR3": 43067940,
+    "MUTE_NORMAL_LR": 41830304,
+    "MUTE_COPY_LR": 41832964,
+    "ARM_BIRTH_LR": 44105436,
+    "ROOT_CREATOR": 608,
+    "CREATE_LR1": 43394604,
+    "CREATE_LR2": 43394676,
+    "CREATE_LR3": 43394788
+  },
+  "provenance": "Paired typed owners and recorded native caller edges, exact hook entry/commit words, register and member operands; Engine creator pointer traced at +0x260. Full guard ranges and original call witnesses retained.",
+  "calls": [
+    {
+      "address": "0x290e43c",
+      "target": "0x225ee54",
+      "provenance": "Typed Program destructor reaches shared Property destructor interior"
+    },
+    {
+      "address": "0x293b364",
+      "target": "0x101c4ec",
+      "provenance": "Paired Selection caller resolves repeated Selection setter"
+    },
+    {
+      "address": "0x290f238",
+      "target": "0xeb6cc0",
+      "provenance": "Paired Program caller resolves repeated bool setter"
+    },
+    {
+      "address": "0x2a0fed8",
+      "target": "0x296d50c",
+      "provenance": "Track creates Armable at +0x46c"
+    },
+    {
+      "address": "0x2954cf0",
+      "target": "0x26d2564",
+      "provenance": "Project constructs automation stored at +0xb34"
+    },
+    {
+      "address": "0xffd3f8",
+      "target": "0x1577ad8",
+      "provenance": "MpcEngine constructs Engine base with same this"
+    },
+    {
+      "address": "0xffda00",
+      "target": "0x2961c0c",
+      "provenance": "MpcEngine constructs ProjectCreator and publishes +0x260"
+    },
+    {
+      "address": "0xff8a00",
+      "target": "0x2961c98",
+      "provenance": "Automatic startup supplies selector0 at caller SP+0"
+    },
+    {
+      "address": "0x11ad98c",
+      "target": "0x2961c98",
+      "provenance": "Selected empty creation supplies selector1 at caller SP+0"
+    },
+    {
+      "address": "0x2961dd4",
+      "target": "0x29699f8",
+      "provenance": "Creator dispatcher binds original SP+0 selector through current SP+0x58"
+    },
+    {
+      "address": "0x2962628",
+      "target": "0x1009ad8",
+      "provenance": "Creator callback forwards r7 selector in r1: first route"
+    },
+    {
+      "address": "0x2962670",
+      "target": "0x1009ad8",
+      "provenance": "Creator callback forwards r7 selector in r1: second route"
+    },
+    {
+      "address": "0x29626e0",
+      "target": "0x1009ad8",
+      "provenance": "Creator callback forwards r7 selector in r1: third route"
+    }
+  ],
+  "pending_command_sites": [
+    {
+      "id": 294,
+      "old": "0xe45844",
+      "address": "0x1009ad8",
+      "bytes": "08d04de2f4426de1",
+      "unwind": [
+        "0x1009ad8",
+        "0x1009f54"
+      ],
+      "status": "traced; not installed by offline mirror profile"
+    },
+    {
+      "id": 295,
+      "old": "0xe45b2c",
+      "address": "0x1009dd0",
+      "bytes": "fcd08de2d040cde1",
+      "unwind": [
+        "0x1009ad8",
+        "0x1009f54"
+      ],
+      "status": "traced; not installed by offline mirror profile"
+    },
+    {
+      "id": 307,
+      "old": "0x2c6f834",
+      "address": "0x2f38b40",
+      "bytes": "0500a0e114d08de2",
+      "unwind": [
+        "0x2f37b88",
+        "0x2f38e48"
+      ],
+      "status": "traced; not installed by offline mirror profile"
+    }
+  ]
+}

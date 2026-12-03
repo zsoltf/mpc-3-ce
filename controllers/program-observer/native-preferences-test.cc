@@ -137,8 +137,25 @@ static void test_graphics_draw_fitted_text(void *graphics,const void *text,int x
  require(graphics&&text&&width>0&&height>0&&((x==8&&y==0&&justification==36&&lines==1&&scale==0.0f)||(x==16&&y>=0&&justification==33&&lines>=1&&lines<=2&&scale==1.0f)),"fitted label ABI and opt-in readable rows");last_paint_text=*(const char*const*)text;require(last_paint_text,"paint label String");if(paint_font==22.0f)last_primary_text=last_paint_text;if(drawn_count<8)drawn[drawn_count++]={x,y,width,height,justification,lines,paint_font,scale,paint_colour,last_paint_text};paint_texts++;
 }
 
+#ifdef MODEL_FIRMWARE_310112
+static unsigned char speaker_png,speaker_pixels;
+static unsigned speaker_acquires,speaker_releases;
+static void test_image_from_memory(void **image,const void *png,int bytes){
+ require(png==&speaker_png&&bytes==359,"Controllers loads the stock speaker PNG");
+ *image=&speaker_pixels;speaker_acquires++;
+}
+static void test_release_image_data(void *pixels){
+ require(pixels==&speaker_pixels&&speaker_releases<speaker_acquires,"release acquired ImagePixelData");
+ speaker_releases++;
+}
+#endif
 static void test_tab_ctor(void *tab,uint32_t index,void *scroll,void *parent,float,float,float,float,float,float,void *label,void *selected,void *icon){
- require(index==7&&scroll==(void*)0x11110000&&parent==(void*)0x22220008&&selected==expected_selected&&icon==(void*)0x44440000,"tab constructor ABI");
+ require(index==7&&scroll==(void*)0x11110000&&parent==(void*)0x22220008&&selected==expected_selected,"tab constructor ABI");
+#ifdef MODEL_FIRMWARE_310112
+ require(icon&&*(void**)icon==&speaker_pixels&&speaker_acquires==speaker_releases+1,"sidebar label receives a live Image");
+#else
+ require(icon==(void*)0x44440000,"stock tab icon argument");
+#endif
  require(!strcmp(*(const char**)label,"CONTROLLERS"),"inline tab string");*(void**)tab=tab_vtable_fixture+8;
  static unsigned char content[64],placeholder[16];*(void**)((unsigned char*)tab+0x4c)=content;*(void**)((unsigned char*)tab+0x70)=placeholder;
  relationships[relationship_count][0]=content;relationships[relationship_count++][1]=placeholder;*(void**)(placeholder+0x0c)=content;tab_ctors++;
@@ -156,7 +173,7 @@ static unsigned global_target_dtors,global_lookups,global_formats,global_labels,
 static unsigned global_file_names,global_imports,global_exports,global_export_writes,global_creates,global_copies,global_file_selects,global_clears,global_modal_reentries;
 static unsigned global_message_ctors,global_message_dtors,global_mapping_ctors,global_mapping_commits;
 static unsigned global_mapping_frees,global_signal_dtors,global_control_sets,global_reverse_sets;
-static unsigned char global_app_storage[0x810],global_vc_storage[0x150],global_owner_storage[0x200],global_file_handler_storage[0xc0],global_chooser_storage[8],global_files[6][0x20],global_mappings[121][0xb0];
+static unsigned char global_app_storage[0x820],global_vc_storage[0x150],global_owner_storage[0x200],global_file_handler_storage[0xc0],global_chooser_storage[8],global_files[6][0x20],global_mappings[121][0xb0];
 static uint32_t global_file_entries[6][2];static uint32_t global_file_count=2;
 static const char *const global_file_names_text[6]={"FACTORY MAP","USER TEST","NEW MAP","USER TEST COPY","IMPORTED MAP","SPARE"};
 static bool global_import_returns_file,global_import_destination_exists,global_export_returns_file;
@@ -366,14 +383,19 @@ static void capture_controller_layout(NativePreferencesState &fixture){
 struct Frame {Context context;unsigned char stack[0x240];};
 static void setup_preferences_frame(Frame &frame,unsigned char *overlay){
  memset(&frame,0,sizeof(frame));frame.context.r[11]=(uint32_t)(uintptr_t)overlay;
-#ifdef MODEL_FIRMWARE_310
+#if defined(MODEL_FIRMWARE_310112)
+ *(uint32_t*)(frame.stack+0x68)=(uint32_t)(uintptr_t)(overlay+0x164);*(uint32_t*)(frame.stack+0x4c)=0x44440004;*(uint32_t*)(frame.stack+0x58)=77;
+ *(uint32_t*)(frame.stack+0x64)=(uint32_t)(uintptr_t)(overlay+0x160);*(uint32_t*)(frame.stack+0x5c)=7;
+ /* The dynamic tab left its callback receiver in the previous icon's storage. */
+ *(void**)(frame.stack+0x178)=overlay;*(void**)(frame.stack+0x50)=frame.stack+0x178;
+#elif defined(MODEL_FIRMWARE_310)
  /* Native constructor receipt: distinct old slots catch stale frame reads. */
  *(uint32_t*)(frame.stack+0x68)=(uint32_t)(uintptr_t)(overlay+0x164);*(uint32_t*)(frame.stack+0x50)=0x44440004;*(uint32_t*)(frame.stack+0x5c)=77;
  *(uint32_t*)(frame.stack+0x64)=(uint32_t)(uintptr_t)(overlay+0x160);*(uint32_t*)(frame.stack+0x4c)=0x44440000;*(uint32_t*)(frame.stack+0x58)=7;
 #else
  *(uint32_t*)(frame.stack+0x68)=(uint32_t)(uintptr_t)(overlay+0x160);*(uint32_t*)(frame.stack+0x50)=0x44440000;*(uint32_t*)(frame.stack+0x5c)=7;
 #endif
- const unsigned offsets[5]={0x198,0x194,0x1a0,0x1a4,0x19c};for(unsigned n=0;n<5;n++){float v=0.25f+n;memcpy(frame.stack+offsets[n],&v,4);}float sixth=5.25f;memcpy(overlay+0x1c8,&sixth,4);
+ const unsigned offsets[5]={NP_PREFERENCES_FRAME_FLOATS};for(unsigned n=0;n<5;n++){float v=0.25f+n;memcpy(frame.stack+offsets[n],&v,4);}float sixth=5.25f;memcpy(overlay+NP_PREFERENCES_HEIGHT,&sixth,4);
 }
 static void setup_outer_layout(Frame &frame,void *page){
  memset(&frame,0,sizeof(frame));uint32_t begin=*(uint32_t*)((unsigned char*)page+0xc8),end=*(uint32_t*)((unsigned char*)page+0xcc);
@@ -401,7 +423,11 @@ int main(){
   nullptr,nullptr,nullptr,nullptr,nullptr,
   nullptr,nullptr,nullptr,nullptr,nullptr};
  toolkit_component_host=&host;core={test_allocate,test_delete,test_visible,test_repaint};
- preferences={test_std_string,test_tab_ctor,test_tab_dtor,test_tab_remove,tab_vtable_fixture};
+ preferences={test_std_string,test_tab_ctor,test_tab_dtor,test_tab_remove,tab_vtable_fixture
+#ifdef MODEL_FIRMWARE_310112
+  ,test_image_from_memory,test_release_image_data,&speaker_png
+#endif
+ };
  launcher={test_overlay_add,test_remove_child,test_overlay_destructor,test_overlay_destructor,overlay_vtable_fixture};
  global_host={test_global_current,test_global_target_fixed,test_global_target_dtor,test_global_lookup,test_global_format,test_global_label,test_global_string_dtor,test_global_select,test_global_set_learn,
   test_global_file_name,test_global_duplicate,test_global_create,test_global_export_file,test_global_select_file,test_global_clear,
@@ -411,7 +437,9 @@ int main(){
   test_global_child_file,test_global_exists,test_global_exists_as_file,test_global_copy_file,test_global_open_mapping,
   test_global_register_mapping,test_global_select_handler,test_global_release,test_global_chooser_open};
 
-#ifdef MODEL_FIRMWARE_310
+#if defined(MODEL_FIRMWARE_310112)
+ for(unsigned index=0;index<6;index++)*(void**)global_files[index]=(void*)(uintptr_t)0x06df31b4u;
+#elif defined(MODEL_FIRMWARE_310)
  for(unsigned index=0;index<6;index++)*(void**)global_files[index]=(void*)(uintptr_t)0x06ca3b54u;
 #else
  for(unsigned index=0;index<6;index++)*(void**)global_files[index]=(void*)(uintptr_t)0x0689c878u;
@@ -419,7 +447,10 @@ int main(){
  for(unsigned index=0;index<global_file_count;index++){global_file_entries[index][0]=(uint32_t)(uintptr_t)global_files[index];global_file_entries[index][1]=0x70000000u+index;}
  *(uint32_t*)(global_file_handler_storage+0xa4)=(uint32_t)(uintptr_t)global_file_entries;
  *(uint32_t*)(global_file_handler_storage+0xa8)=(uint32_t)(uintptr_t)(global_file_entries+global_file_count);select_global_fixture_file(1);
-#ifdef MODEL_FIRMWARE_310
+#if defined(MODEL_FIRMWARE_310112)
+ *(void**)(global_app_storage+0x3e8)=global_vc_storage;
+ *(void**)(global_app_storage+0x3f8)=global_owner_storage;
+#elif defined(MODEL_FIRMWARE_310)
  *(void**)(global_app_storage+0x3c0)=global_vc_storage;
  *(void**)(global_app_storage+0x3e8)=global_owner_storage;
 #else
@@ -432,7 +463,7 @@ int main(){
  type=1;control=3;channel=16;data1=119;memcpy(global_mappings[6]+0x9c,&type,4);memcpy(global_mappings[6]+0xa0,&control,4);memcpy(global_mappings[6]+0xa4,&channel,4);memcpy(global_mappings[6]+0xa8,&data1,1);
  type=3;control=5;channel=2;data1=0;unsigned char reverse=1;memcpy(global_mappings[7]+0x9c,&type,4);memcpy(global_mappings[7]+0xa0,&control,4);memcpy(global_mappings[7]+0xa4,&channel,4);memcpy(global_mappings[7]+0xa8,&data1,1);memcpy(global_mappings[7]+0xa9,&reverse,1);
 
- alignas(8) unsigned char preferences_overlay[0x200]={};*(uint32_t*)(preferences_overlay+0x1a4)=0x11110000;*(uint32_t*)(preferences_overlay+0x1a8)=0x22220000;
+ alignas(8) unsigned char preferences_overlay[0x200]={};*(uint32_t*)(preferences_overlay+NP_PREFERENCES_SCROLL)=0x11110000;*(uint32_t*)(preferences_overlay+NP_PREFERENCES_PARENT)=0x22220000;
  fixture.inventory_generation=1;fixture.inventory_count=3;fixture.inventory_status=NATIVE_PREFERENCES_ACTIVE;
  fixture.endpoints[0].endpoint_type=NATIVE_ENDPOINT_KERNEL;fixture.endpoints[0].capabilities=NATIVE_ENDPOINT_FROM_CONTROLLER;fixture.endpoints[0].client_number=24;fixture.endpoints[0].port_number=0;memcpy(fixture.endpoints[0].client,"Physical HUI",13);memcpy(fixture.endpoints[0].port,"DAW In",7);
  fixture.endpoints[1].endpoint_type=NATIVE_ENDPOINT_USER;fixture.endpoints[1].capabilities=NATIVE_ENDPOINT_TO_CONTROLLER;fixture.endpoints[1].client_number=130;fixture.endpoints[1].port_number=1;memcpy(fixture.endpoints[1].client,"Software HUI",13);memcpy(fixture.endpoints[1].port,"DAW Out",8);
@@ -442,10 +473,13 @@ int main(){
  fixture.controllers[0].enabled=1;fixture.controllers[0].profile=NATIVE_CONTROLLER_XTOUCH_MINI;fixture.controllers[0].status=NATIVE_CONTROLLER_ACTIVE;fixture.controllers[0].input_type=fixture.controllers[0].output_type=NATIVE_ENDPOINT_KERNEL;
  fixture.controllers[0].input_client_length=fixture.controllers[0].output_client_length=12;fixture.controllers[0].input_port_length=fixture.controllers[0].output_port_length=19;
  memcpy(fixture.controllers[0].input_client,"X-TOUCH MINI",12);memcpy(fixture.controllers[0].output_client,"X-TOUCH MINI",12);memcpy(fixture.controllers[0].input_port,"X-TOUCH MINI MIDI 1",19);memcpy(fixture.controllers[0].output_port,"X-TOUCH MINI MIDI 1",19);
- uint32_t *old=(uint32_t*)test_allocate(4);old[0]=0x55550000;*(uint32_t*)(preferences_overlay+0x1b8)=(uint32_t)(uintptr_t)old;*(uint32_t*)(preferences_overlay+0x1bc)=(uint32_t)(uintptr_t)(old+1);*(uint32_t*)(preferences_overlay+0x1c0)=(uint32_t)(uintptr_t)(old+1);
+ uint32_t *old=(uint32_t*)test_allocate(4);old[0]=0x55550000;*(uint32_t*)(preferences_overlay+NP_PREFERENCES_VECTOR)=(uint32_t)(uintptr_t)old;*(uint32_t*)(preferences_overlay+NP_PREFERENCES_VECTOR+4u)=(uint32_t)(uintptr_t)(old+1);*(uint32_t*)(preferences_overlay+NP_PREFERENCES_VECTOR+8u)=(uint32_t)(uintptr_t)(old+1);
  Frame frame;memset(&frame,0,sizeof(frame));frame.context.r[4]=(uint32_t)(uintptr_t)global_app_storage;frame.context.r[5]=(uint32_t)(uintptr_t)global_vc_storage;
  frame.context.r[6]=(uint32_t)(uintptr_t)global_file_handler_storage;frame.context.r[7]=(uint32_t)(uintptr_t)global_owner_storage;native_preferences_hook(&frame.context,3);
-#ifdef MODEL_FIRMWARE_310
+#if defined(MODEL_FIRMWARE_310112)
+ *(void**)(global_app_storage+0x800)=global_owner_storage;
+ *(void**)(global_app_storage+0x810)=global_vc_storage;
+#elif defined(MODEL_FIRMWARE_310)
  *(void**)(global_app_storage+0x7cc)=global_owner_storage;
  *(void**)(global_app_storage+0x800)=global_vc_storage;
 #else
@@ -453,12 +487,17 @@ int main(){
 #endif
  require(fixture.global_owner_captures==1&&fixture.last_global_owner==(uint32_t)(uintptr_t)global_owner_storage&&fixture.last_global_file==(uint32_t)(uintptr_t)global_file_handler_storage&&!fixture.failures,"startup hook captures qualified Global MIDI Learn owner and file handler");
  expected_selected=preferences_overlay+0x160;setup_preferences_frame(frame,preferences_overlay);native_preferences_hook(&frame.context,0);
-#ifdef MODEL_FIRMWARE_310
+#if defined(MODEL_FIRMWARE_310112)
+ require(*(uint32_t*)(frame.stack+0x5c)==8&&*(uint32_t*)(frame.stack+0x58)==77,"native 3.10.1.12 index advances only traced frame slot");
+#elif defined(MODEL_FIRMWARE_310)
  require(*(uint32_t*)(frame.stack+0x58)==8&&*(uint32_t*)(frame.stack+0x5c)==77,"native 3.10 index advances only traced frame slot");
 #else
  require(*(uint32_t*)(frame.stack+0x5c)==8,"native 3.9.1 index advances traced frame slot");
 #endif
  require(fixture.tabs_created==1&&fixture.buttons_created==10&&fixture.live_tabs==1&&!fixture.failures&&colour_sets>=38&&preferences_instances[0].endpoint_count==3&&preferences_instances[0].controller_count==1,"Controllers composes collection, split endpoint lists, policy and status through canonical toolkit");
+#ifdef MODEL_FIRMWARE_310112
+ require(speaker_acquires==1&&speaker_releases==1,"Controllers releases the temporary icon after tab construction");
+#endif
  require(tab_removes==1,"stock placeholder detached once");
  void *tab=(void*)(uintptr_t)fixture.last_tab;void **tab_slots=*(void***)tab;fixture.saved_profile=fixture.active_profile=NATIVE_CONTROLLER_XTOUCH_MINI;fixture.status=NATIVE_PREFERENCES_ACTIVE;
  ((void(*)(void*,int))tab_slots[2])(tab,1);require(active_calls==1&&!fixture.failures,"stock-first activation refresh");
@@ -625,7 +664,7 @@ int main(){
  }
  ((void(*)(void*))tab_slots[1])(tab);require(fixture.tabs_created==fixture.tabs_destroyed&&fixture.buttons_created==fixture.buttons_destroyed&&!fixture.live_tabs&&!fixture.failures,"Controllers toolkit teardown balances");
  visible_count=0; /* Controllers are closed; the next phase observes launcher objects. */
- uint32_t pref_begin=*(uint32_t*)(preferences_overlay+0x1b8),pref_cap=*(uint32_t*)(preferences_overlay+0x1c0);test_delete((void*)(uintptr_t)pref_begin,pref_cap-pref_begin);
+ uint32_t pref_begin=*(uint32_t*)(preferences_overlay+NP_PREFERENCES_VECTOR),pref_cap=*(uint32_t*)(preferences_overlay+NP_PREFERENCES_VECTOR+8u);test_delete((void*)(uintptr_t)pref_begin,pref_cap-pref_begin);
 
  alignas(8) unsigned char page[0x220]={},child_a[0x20]={},child_b[0x20]={},unrelated_page[0x220]={},overlay[0x220]={},owner_storage[0x90]={};launcher_owner_component=owner_storage+8;*(void**)(overlay+0x134)=owner_storage;
  alignas(8) unsigned char grid[0x70]={},viewport[0x70]={},content[0x70]={},first_page[0x70]={},second_page[0x70]={},sidebar[0x70]={},grid_extra[4][0x70]={};

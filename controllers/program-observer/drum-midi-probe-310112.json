@@ -1,0 +1,340 @@
+{
+  "scope": "Exact 3.10.1.12 Gen1 CE drum-midi-probe native profile; existing hook phases, packet and callback ABI, native note semantics and object ownership retained.",
+  "constants": {},
+  "sites": [
+    {
+      "id": 309,
+      "name": "ROOT",
+      "old": "0x1fe3b48",
+      "address": "0x1fffe10",
+      "bytes": "0610a0e10400a0e1",
+      "unwind": [
+        "0x1fffb38",
+        "0x200016c"
+      ],
+      "after": 1
+    },
+    {
+      "id": 310,
+      "name": "ROOT_END",
+      "old": "0x1fe3b54",
+      "address": "0x1fffe1c",
+      "bytes": "4830dde570b0dde5",
+      "unwind": [
+        "0x1fffb38",
+        "0x200016c"
+      ],
+      "after": 0
+    },
+    {
+      "id": 311,
+      "name": "MAP",
+      "old": "0x29d2198",
+      "address": "0x2a11200",
+      "bytes": "0400a0e1583193e5",
+      "unwind": [
+        "0x2a10e78",
+        "0x2a117cc"
+      ],
+      "after": 1
+    },
+    {
+      "id": 312,
+      "name": "MAP_END",
+      "old": "0x29d21a4",
+      "address": "0x2a1120c",
+      "bytes": "f030dde5000053e3",
+      "unwind": [
+        "0x2a10e78",
+        "0x2a117cc"
+      ],
+      "after": 0
+    },
+    {
+      "id": 313,
+      "name": "SEND",
+      "old": "0x29d2290",
+      "address": "0x2a112f8",
+      "bytes": "0610a0e10c0080e2",
+      "unwind": [
+        "0x2a10e78",
+        "0x2a117cc"
+      ],
+      "after": 1
+    },
+    {
+      "id": 314,
+      "name": "SEND_END",
+      "old": "0x29d229c",
+      "address": "0x2a11304",
+      "bytes": "f030dde5000053e3",
+      "unwind": [
+        "0x2a10e78",
+        "0x2a117cc"
+      ],
+      "after": 0
+    },
+    {
+      "id": 315,
+      "name": "ON_BYTES",
+      "old": "0x28ad3e0",
+      "address": "0x28ebbe0",
+      "bytes": "017acded0430dde5",
+      "unwind": [
+        "0x28ebb50",
+        "0x28ebd28"
+      ],
+      "after": 1
+    },
+    {
+      "id": 316,
+      "name": "ON_SINK",
+      "old": "0x28ad448",
+      "address": "0x28ebc48",
+      "bytes": "128a8ded4c608de5",
+      "unwind": [
+        "0x28ebb50",
+        "0x28ebd28"
+      ],
+      "after": 1
+    },
+    {
+      "id": 317,
+      "name": "OFF_BYTES",
+      "old": "0x28ad59c",
+      "address": "0x28ebd9c",
+      "bytes": "7010efe60700a0e1",
+      "unwind": [
+        "0x28ebd28",
+        "0x28ebee4"
+      ],
+      "after": 1
+    },
+    {
+      "id": 318,
+      "name": "OFF_SINK",
+      "old": "0x28ad604",
+      "address": "0x28ebe04",
+      "bytes": "108a8ded44508de5",
+      "unwind": [
+        "0x28ebd28",
+        "0x28ebee4"
+      ],
+      "after": 1
+    },
+    {
+      "id": 319,
+      "name": "PENDING",
+      "old": "0x1fe3d80",
+      "address": "0x2000048",
+      "bytes": "0a10a0e1e60f85e2",
+      "unwind": [
+        "0x1fffb38",
+        "0x200016c"
+      ],
+      "after": 1
+    },
+    {
+      "id": 320,
+      "name": "DUE",
+      "old": "0x1fe2a18",
+      "address": "0x1ffece0",
+      "bytes": "0110a0e34030d0e5",
+      "unwind": [
+        "0x1ffebdc",
+        "0x1fff278"
+      ],
+      "after": 0
+    },
+    {
+      "id": 321,
+      "name": "DUE_END",
+      "old": "0x1fe2a4c",
+      "address": "0x1ffed14",
+      "bytes": "987398e59c4398e5",
+      "unwind": [
+        "0x1ffebdc",
+        "0x1fff278"
+      ],
+      "after": 0
+    },
+    {
+      "id": 322,
+      "name": "OFF_ROOT",
+      "old": "0x1fe1d9c",
+      "address": "0x1ffe064",
+      "bytes": "0520a0e10400a0e1",
+      "unwind": [
+        "0x1ffdfcc",
+        "0x1ffe114"
+      ],
+      "after": 1
+    },
+    {
+      "id": 323,
+      "name": "OFF_END",
+      "old": "0x1fe1da8",
+      "address": "0x1ffe070",
+      "bytes": "483694e5cc1494e5",
+      "unwind": [
+        "0x1ffdfcc",
+        "0x1ffe114"
+      ],
+      "after": 0
+    },
+    {
+      "id": 325,
+      "name": "DRAIN",
+      "old": "0x1fe30d4",
+      "address": "0x1fff39c",
+      "bytes": "504093e5481093e5",
+      "unwind": [
+        "0x1fff280",
+        "0x1fffb38"
+      ],
+      "after": 0
+    },
+    {
+      "id": 326,
+      "name": "DRAIN_END",
+      "old": "0x1fe317c",
+      "address": "0x1fff444",
+      "bytes": "98639ae59c439ae5",
+      "unwind": [
+        "0x1fff280",
+        "0x1fffb38"
+      ],
+      "after": 0
+    },
+    {
+      "id": 327,
+      "name": "CLEANUP",
+      "old": "0x29d2e8c",
+      "address": "0x2a11ef4",
+      "bytes": "41ce80e20cc08ce2",
+      "unwind": [
+        "0x2a11eb8",
+        "0x2a1232c"
+      ],
+      "after": 1
+    },
+    {
+      "id": 328,
+      "name": "CLEANUP_END",
+      "old": "0x29d3118",
+      "address": "0x2a12180",
+      "bytes": "84d08de2d040cde1",
+      "unwind": [
+        "0x2a11eb8",
+        "0x2a1232c"
+      ],
+      "after": 0
+    }
+  ],
+  "functions": [
+    {
+      "name": "PENDING",
+      "start": "0x1fffb38",
+      "length": 1588,
+      "sha256": "99dd77ec69ca30396de74378fc7139d8cf4cb72dcdb5cdc643255e3473132512"
+    },
+    {
+      "name": "SEND_END",
+      "start": "0x2a10e78",
+      "length": 2388,
+      "sha256": "2cdd0f0653a26af147123cd93c24103b69ee903891be8fba5814eac47926eb53"
+    },
+    {
+      "name": "ON_SINK",
+      "start": "0x28ebb50",
+      "length": 472,
+      "sha256": "e2bd68bb07c47aae5ee5d4d8df9fa50206ba11759c5a3008c1e507c2473959f2"
+    },
+    {
+      "name": "OFF_SINK",
+      "start": "0x28ebd28",
+      "length": 444,
+      "sha256": "f95848c214738c02d27324e5c488829ba2a4871b53f6bfbe247196692b76cc53"
+    },
+    {
+      "name": "DUE_END",
+      "start": "0x1ffebdc",
+      "length": 1692,
+      "sha256": "a69d9695f6b6655a0711a86cae11886e87f2d2888bbe9c50b12d0f188475f212"
+    },
+    {
+      "name": "OFF_END",
+      "start": "0x1ffdfcc",
+      "length": 328,
+      "sha256": "aaf85bb61da3e91846c203837ffdcc59c1f5c172c79ba38e00c53cd0732ba440"
+    },
+    {
+      "name": "0x2860d44",
+      "start": "0x289f544",
+      "length": 708,
+      "sha256": "65201c17b1a451879c23aa6855dbc7476da8c7bbaf3c2652ec3d122d9ca98f29"
+    },
+    {
+      "name": "0x2867f80",
+      "start": "0x28a6780",
+      "length": 1192,
+      "sha256": "bf4282949717b393a252547efc0ca3dc1334151f2276bb77f6f619ee70d9a804"
+    },
+    {
+      "name": "0xe4d948",
+      "start": "0xe59940",
+      "length": 496,
+      "sha256": "d18ecb366b68e070cc4cb097e89a7c74e2fe43cd8867e9509263ba9e1aa62ea7"
+    },
+    {
+      "name": "0x29d2764",
+      "start": "0x2a117cc",
+      "length": 8,
+      "sha256": "f4e2e21dc38e30435ce63448b4fbd255cc3d01d1377b7be51ef01cb893a38e6b"
+    },
+    {
+      "name": "0x29d34cc",
+      "start": "0x2a12534",
+      "length": 356,
+      "sha256": "5bf75c58296e2790071f96ccf836db55d2aa66bf803673ae191f03788314044d"
+    },
+    {
+      "name": "0x28adf58",
+      "start": "0x28ec740",
+      "length": 72,
+      "sha256": "750f40504ab5ef05e6d3421bf1b579545159e789d5b8c8e3ea253cbea0c8836a"
+    },
+    {
+      "name": "DRAIN",
+      "start": "0x1fff280",
+      "length": 2232,
+      "sha256": "ebaaffe694f17353172991d9f385e0d885bd4446ac2ed49337891f8e9e744aed"
+    },
+    {
+      "name": "CLEANUP",
+      "start": "0x2a11eb8",
+      "length": 1140,
+      "sha256": "c7392f7aaf9cd8311a0647a6e0926c50517fbd40820a848d6dc015b61d882d85"
+    }
+  ],
+  "words": [
+    {
+      "address": "0x6ea28c8",
+      "bytes": "0cc5a0021cd4a002ac2401022c23a102"
+    },
+    {
+      "address": "0x6e9e648",
+      "bytes": "14708902ac7089020cc0aa0158718902"
+    },
+    {
+      "address": "0x6e9fd70",
+      "bytes": "c0c38e0200c88e020cc0aa011ce58e02"
+    },
+    {
+      "address": "0x6e9d3c8",
+      "bytes": "94778302c8828302b0d78302cc4b8202"
+    }
+  ],
+  "stock_sha256": "06cf5baa640c4550c2a831ce2828a852247d20a9bb385c55146e5b2baaef086f",
+  "provenance": "Paired hook-owner bodies, same typed dispatch slots, constructor/retirement stores and native MIDI argument/literal witnesses; Engine audio and Audio SequencerTime members use the selected shared model layout."
+}

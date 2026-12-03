@@ -56,6 +56,57 @@ recorded in `release/public-source.json` against the unchanged payload and recip
 The v0.4.5 checksum files identify that payload; the older prerelease checksums and
 `release/public-source-v0.3.0.json` remain paired with the 3.9.1 packaging path.
 
+### Exact MPC 3.10.1.12 input preparation
+
+The Gen1 3.10.1 image has more than one build. The explicit
+`--mpc-3.10.1.12` preparation profile accepts only image SHA-256
+`1df320c8b4f8a5ce4f212a6b89d6009bed3e794278a0ecb0ed609a5f0bf55364`.
+Place that official image at `inputs/MPC-3.10.1-Gen1-update.img` and use the
+existing build container:
+
+```sh
+mkdir -p build/mpc310112
+docker run --rm --network none -v "$PWD:/work" -w /work mpclearn-build:local sh -ec '
+python3 scripts/image_format.py inputs/MPC-3.10.1-Gen1-update.img build/mpc310112/rootfs.original.ext --mpc-3.10.1.12
+debugfs -R "dump /usr/bin/MPC /work/build/mpc310112/MPC" build/mpc310112/rootfs.original.ext
+'
+python3 firmware/patch-mpc-ce.py --mpc-3.10.1.12 build/mpc310112/MPC build/mpc310112/ce-MPC
+python3 firmware/mpc-310112-slot-check.py build/mpc310/MPC build/mpc310112/MPC
+```
+
+The stock executable SHA-256 is
+`06cf5baa640c4550c2a831ce2828a852247d20a9bb385c55146e5b2baaef086f`.
+The separate executable with the CE 0.4.6 label and EHCI CPU policy is
+`70252ce75615c1014bd5148902b82e65555d47377c8ee75dbd96b540f860016a`.
+These two data changes alone do not compose or admit the CE runtime.
+The slot check requires the pristine 3.10.0 executable from the preceding
+section; it checks both native data consumers without running MPC.
+
+Compose the full CE runtime at its image location with the same SDK and
+build images used for the 3.10.0 candidate:
+
+```sh
+MPCLEARN_FIRMWARE=3.10.1.12 ./vst2/pd-rack-prototype/compose.sh /usr/share/mpclearn/mcu
+```
+
+Pass that `PD_RACK_HOST_STAGE`, the accepted `plugins.squashfs`, a new output
+directory and the composed source commit to the local packager:
+
+```sh
+MPCLEARN_FIRMWARE=3.10.1.12 ./firmware/build-310-candidate.sh \
+  "$ce_host_stage" "$ce_sd_bundle" build/mpc310112-candidate "$(git rev-parse HEAD)"
+```
+
+The image and `MPCLEARN` SD folder appear in the output directory. The image
+build verifies the exact observer executable identity and both touch editors.
+The separate provisioning revision causes an existing v0.4.5 installation to
+recheck the new image payload.
+
+On MPC 3.10.1.12, use Preferences > Enhancements to enable the master switch
+and External Plugin Support before loading Pd/Cardinal. The native external
+plugin setting is required even when the SD bundle is mounted and the plugin
+catalog records are present. Keep unrelated enhancement choices unchanged.
+
 ## MPC 3.9.1 runtime and historical v0.3.0 build
 
 Use Docker, Python 3, Clang with ARM cross-target support, and an official MPC
@@ -265,3 +316,8 @@ See [firmware preparation](../firmware/README.md) for rebuilding patch data,
 The current toolchain can vary a temporary assembler object name in the
 observer's non-loaded `.strtab` section. A different whole-file hash is a new
 candidate even when loaded bytes match; do not bypass the package gate.
+
+For v0.4.6 browser recipes, pass the resulting candidate directory to
+`MPCLEARN_FIRMWARE=3.10.1.12 ./firmware/build-310-recipes.sh CANDIDATE_DIRECTORY`.
+This writes only `builder/resources/310112`; the retained 3.10.0 and 3.9.1
+recipes stay unchanged. Run `builder/build-web.sh` to embed all three profiles.

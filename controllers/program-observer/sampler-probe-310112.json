@@ -1,0 +1,195 @@
+{
+  "scope": "Exact MPC 3.10.1.12 sampler coordinates for the existing command owner; native device and audio qualification is separate.",
+  "constants": {
+    "SAMPLER_PROBE": 1,
+    "SAMPLING_RECORDER_VPTR": 115315020,
+    "SAMPLING_RECORDER_SECONDARY_VPTR": 115315060,
+    "SAMPLING_RECORDER_THIRD_VPTR": 115315096,
+    "SAMPLER_MODE_VPTR": 115604792,
+    "SAMPLER_LISTENER_VPTR": 115605296,
+    "SAMPLER_LISTENER_ADD": 18487244,
+    "SAMPLER_LISTENER_REMOVE": 18487664,
+    "SAMPLER_ARM": 32605468,
+    "SAMPLER_START": 32613516,
+    "SAMPLER_STOP": 32610600
+  },
+  "functions": [
+    {
+      "name": "audio_ctor",
+      "start": "0x1aaa284",
+      "length": 4400,
+      "sha256": "8adafc025f1a25651b2a0c428345c7457ccf99122548a3d31e68ac434eb725fd"
+    },
+    {
+      "name": "audio_dtor",
+      "start": "0x1aab3b4",
+      "length": 2640,
+      "sha256": "995274fbb52c5ae5691648140515422a934bd65dde22aed7de298212560fa255"
+    },
+    {
+      "name": "recorder_ctor",
+      "start": "0x1f1ac5c",
+      "length": 2536,
+      "sha256": "904d5c3b7dff3c04fcaa064cb70da1535ec11e1cf28ad85fb475624df6b217d5"
+    },
+    {
+      "name": "sampler_base_ctor",
+      "start": "0x11de10c",
+      "length": 232,
+      "sha256": "bb63df05eb6f1c1348d3193e8c04224f594d20e309ee3aec535010480d675308"
+    },
+    {
+      "name": "root_sampler_ctor",
+      "start": "0xffd344",
+      "length": 48704,
+      "sha256": "6dfe7a983c3f903386c665634b5464f1b12955a09a86b5e98868857b47d826ff"
+    },
+    {
+      "name": "record_button",
+      "start": "0x3010224",
+      "length": 148,
+      "sha256": "6463c218af013f857e26217c7a6fa1f657ee601dcf9850e1412fb9e3eeff77c0"
+    },
+    {
+      "name": "recording_bool",
+      "start": "0x1f1ab40",
+      "length": 212,
+      "sha256": "b8fafb0d70e3301915485976c7e4dc841a8a4cb29c53f7c9faf40f15593819e2"
+    },
+    {
+      "name": "sampler_native_0x11907bc",
+      "start": "0x11a17cc",
+      "length": 280,
+      "sha256": "c43f8f013e9f96ba821afa2907b6eb42862a1f0307994fe2f14f1f12bdf1ea2a"
+    },
+    {
+      "name": "sampler_native_0x1190960",
+      "start": "0x11a18e4",
+      "length": 1024,
+      "sha256": "d7a899ab9a448ee20ff5fd94fafc42baaf9b45bc140d8f483d9b6ed8555ac09d"
+    },
+    {
+      "name": "sampler_native_0x1efc0b4",
+      "start": "0x1f1851c",
+      "length": 924,
+      "sha256": "3c3a00ffa12067c0cd16b86547395f0d045a280f8fbe5f2340bed7c252e1364b"
+    },
+    {
+      "name": "sampler_native_0x1efdffc",
+      "start": "0x1f1a48c",
+      "length": 692,
+      "sha256": "ceb24016fa3b8ca029b3ed54aadce6b30bc6629057d9b550b0f4d254b25f9dc9"
+    },
+    {
+      "name": "sampler_native_0x1efd4a8",
+      "start": "0x1f19928",
+      "length": 56,
+      "sha256": "a78e9dadd62de436b927ea27a872a194d66e4d121aa1fcaa8005de7001730cfb"
+    },
+    {
+      "name": "sampler_native_0x1efcc40",
+      "start": "0x1f190a8",
+      "length": 2176,
+      "sha256": "e305aae35a1bb5ddde85af3bae6ca85cf67d7fbd9b55df0dcaca6333a4e45d5c"
+    },
+    {
+      "name": "sampler_native_0x11d106c",
+      "start": "0x11e207c",
+      "length": 1660,
+      "sha256": "ea8b3db510f4e299d4dfc17af4607773562a60ccc455189630725d6fa5735100"
+    },
+    {
+      "name": "sampler_native_0x11d226c",
+      "start": "0x11e327c",
+      "length": 408,
+      "sha256": "4ef668af6be1fd72ed2535de523d99e86b120304d344c869bc05ebb98ff84dc1"
+    },
+    {
+      "name": "sampler_native_0x11d2404",
+      "start": "0x11e3414",
+      "length": 184,
+      "sha256": "cab5f874144e9f353fee468bef276be023ed83814fea6f17240f6b8055ab3e3f"
+    },
+    {
+      "name": "sampler_native_0x165cee8",
+      "start": "0x166dda8",
+      "length": 700,
+      "sha256": "fc7be49e1237a18a08e576b1fb140fe8b5a272706284ecc06961016606e11154"
+    },
+    {
+      "name": "sampler_native_0x165b278",
+      "start": "0x166c138",
+      "length": 880,
+      "sha256": "c6baf3026c5b3b0367be1f968f3dc009befe293727f363c2df8bb87fddb90338"
+    },
+    {
+      "name": "sampler_native_0x165aff8",
+      "start": "0x166beb8",
+      "length": 640,
+      "sha256": "08d5d90b83d99aece81765d271b848bd998def23cb9d1c00fe571a7070be1158"
+    },
+    {
+      "name": "sampler_native_0xe5e5d4",
+      "start": "0xe6a7b4",
+      "length": 404,
+      "sha256": "052b9bb5117f7c46bf18fa670a926ca070ba11f6c73ced724995026dcb2b4d51"
+    },
+    {
+      "name": "sampler_native_0x165d1a4",
+      "start": "0x166e064",
+      "length": 248,
+      "sha256": "920dad2f1aff176470167a9c917d9db164921af059969e659936e845caaef5e9"
+    },
+    {
+      "name": "sampler_context_0x165d29c",
+      "start": "0x166e15c",
+      "length": 408,
+      "sha256": "a767ef7761a6d75a5c5cb35b52c93f026c0b3a3e4f6f1ebdacd4f5ba042db5a2"
+    },
+    {
+      "name": "sampler_context_0x165ce5c",
+      "start": "0x166dd1c",
+      "length": 140,
+      "sha256": "372e00a95331a62c03df61fde853d670062e8740a1b51a82ba179a03278adbff"
+    },
+    {
+      "name": "sampler_context_0x11d24bc",
+      "start": "0x11e34cc",
+      "length": 608,
+      "sha256": "5e2e84d112eee9fca523c1df9daee554615738738835a12ea2201fba3dfeaebe"
+    },
+    {
+      "name": "sampler_context_0x11d271c",
+      "start": "0x11e372c",
+      "length": 424,
+      "sha256": "84d89fbf0046d936891be3e055b3ea3960d45b4a58f545c91c6416919ca9aea3"
+    }
+  ],
+  "words": [
+    {
+      "address": "0x6df914c",
+      "bytes": "f03df101d448f10154001e01fcfe1d011c34f101f033f101"
+    },
+    {
+      "address": "0x6df9174",
+      "bytes": "c448f1013049f1010050f101607c2801647c2801687c2801"
+    },
+    {
+      "address": "0x6df9198",
+      "bytes": "cc48f1010049f1012875f101000000004c4ee706bce4f101"
+    },
+    {
+      "address": "0x6e3fd38",
+      "bytes": "00101e0150111e01b06cef00b86cef00c06cef007c321e0114341e01cc341e012c371e01"
+    },
+    {
+      "address": "0x6e3ff30",
+      "bytes": "48111e017c111e012c171a0130171a01f8261e01fcf91d01"
+    }
+  ],
+  "stock_sha256": "06cf5baa640c4550c2a831ce2828a852247d20a9bb385c55146e5b2baaef086f",
+  "provenance": [
+    "Engine constructor publishes SamplerMode at+0x618 at0x1000b1c; MpcAudioThread publishes AudioRecorder at+0x3e8 at0x1aaacc8.",
+    "AudioRecorder primary/secondary subobjects remain+0/+0x20/+0x28; SamplerMode listener remains+0x1ec and recorder at+0x1f4. Arm/Start/Stop use0x1f1851c/0x1f1a48c/0x1f19928 with the existing receiver ABI."
+  ]
+}

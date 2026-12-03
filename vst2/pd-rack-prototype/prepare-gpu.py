@@ -74,11 +74,12 @@ edit(host + 'native-preferences-prepare.py', "'#define NATIVE_PREFERENCES_SITE_C
      "'#define NATIVE_PREFERENCES_SITE_COUNT 14u'")
 # 3.10 uses the same preparation/admission owner and hook order. Never
 # remap old RVAs at runtime or silently omit the presenter for this firmware.
-if os.environ.get('MPCLEARN_FIRMWARE', '3.9.1') == '3.10':
-    shutil.copyfile(kit / 'gpu-310-coordinates.json', stage / host / 'gpu-310-coordinates.json')
+if os.environ.get('MPCLEARN_FIRMWARE', '3.9.1') in ('3.10', '3.10.1.12'):
+    suffix = '310112' if os.environ['MPCLEARN_FIRMWARE'] == '3.10.1.12' else '310'
+    shutil.copyfile(kit / f'gpu-{suffix}-coordinates.json', stage / host / f'gpu-{suffix}-coordinates.json')
     edit(host + 'native-preferences-310.py',
          "    for item in ranges:",
-         """    gpu = json.loads((here / 'gpu-310-coordinates.json').read_text())
+         """    gpu = json.loads((here / f'gpu-{suffix}-coordinates.json').read_text())
     if gpu['stock_sha256'] != identity['input_sha256'] or len(sites) != 10:
         raise SystemExit('GPU coordinate source or composed hook order differs')
     ranges, sites, pointers = ranges + gpu['ranges'], sites + gpu['sites'], pointers + gpu['pointers']

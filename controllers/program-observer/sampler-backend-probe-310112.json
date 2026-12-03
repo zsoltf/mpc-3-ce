@@ -1,0 +1,175 @@
+{
+  "scope": "Exact MPC 3.10.1.12 sampler coordinates for the existing command owner; native device and audio qualification is separate.",
+  "constants": {
+    "SAMPLER_BACKEND_TRIAL": 1,
+    "SAMPLER_BACKEND_ENABLE": 32618052
+  },
+  "functions": [
+    {
+      "start": "0x1f1851c",
+      "length": 924,
+      "sha256": "3c3a00ffa12067c0cd16b86547395f0d045a280f8fbe5f2340bed7c252e1364b",
+      "provenance": "recorder-arm; arm-backend-report.md"
+    },
+    {
+      "start": "0x1f1b644",
+      "length": 876,
+      "sha256": "192bd0aa7ddc0b659ba816b0e3f17b966d2fec323b21752d15c685e511ea531e",
+      "provenance": "recorder-enable-disable; arm-backend-report.md"
+    },
+    {
+      "start": "0x1f17640",
+      "length": 2484,
+      "sha256": "b9b1bbd9a4525c0aac159c4feebe36ca6285b24d73e6901c73b292a81117c405",
+      "provenance": "recorder-backend-ensure; arm-backend-report.md"
+    },
+    {
+      "start": "0x1f15350",
+      "length": 804,
+      "sha256": "b5138eabcd94183f9c290805eef81596c724fb6e2a6acc635b61f8b66a6008ce",
+      "provenance": "recorder-backend-set; arm-backend-report.md"
+    },
+    {
+      "start": "0x1f17ff4",
+      "length": 1248,
+      "sha256": "b5f584351c8cd69172d9c6a042a4f5a3e5bcb02ccc409bb4bb9d7bef1692f1fe",
+      "provenance": "recorder-backend-refresh; arm-backend-report.md"
+    },
+    {
+      "start": "0x1f19960",
+      "length": 112,
+      "sha256": "02eb55d9df6f06e258c000dc5003b64f4b276f0770442cd8923aa29a5df1be1b",
+      "provenance": "recorder-disable-audio-callback; arm-backend-report.md"
+    },
+    {
+      "start": "0x11e0b24",
+      "length": 284,
+      "sha256": "eeed77fc954679ec9877066ff1804bb87e6d2be7d8301b9c85d1549cf30398f9",
+      "provenance": "sampler-enable-disable-callbacks; arm-backend-report.md"
+    },
+    {
+      "start": "0x11e34cc",
+      "length": 608,
+      "sha256": "5e2e84d112eee9fca523c1df9daee554615738738835a12ea2201fba3dfeaebe",
+      "provenance": "sampler-audio-activate; arm-backend-report.md"
+    },
+    {
+      "start": "0x11e372c",
+      "length": 424,
+      "sha256": "84d89fbf0046d936891be3e055b3ea3960d45b4a58f545c91c6416919ca9aea3",
+      "provenance": "sampler-audio-deactivate; arm-backend-report.md"
+    },
+    {
+      "start": "0x11de398",
+      "length": 196,
+      "sha256": "d0a1fccfa49584549c325150a5339bb697887972e4ee546a82f3b7c3afcf8a51",
+      "provenance": "sampler-input-restore; arm-backend-report.md"
+    },
+    {
+      "start": "0x11d75f0",
+      "length": 216,
+      "sha256": "084fddf4b157aaee97a517d40f3fa8e439840bd1adbe2282783f847225f72d56",
+      "provenance": "sampler-input-save; arm-backend-report.md"
+    },
+    {
+      "start": "0x1aa2520",
+      "length": 2516,
+      "sha256": "5b9bab2a041228d88a9f67212e1fbcafe676b5aff4636628f3df41e5044df152",
+      "provenance": "audio-outbound-enqueuer-constructor; arm-backend-report.md"
+    },
+    {
+      "start": "0x1aa2010",
+      "length": 564,
+      "sha256": "1849c0a9eb8d15433efbd39c830b097df19a12598aa37d0b68a780675ed8e85a",
+      "provenance": "audio-outbound-enqueuer-tls-install; arm-backend-report.md"
+    },
+    {
+      "start": "0x2d6d270",
+      "length": 908,
+      "sha256": "3df66cbccf46de1061fb09da3eaaccdeb1643bbcb50649b12f78c67e1b409f60",
+      "provenance": "per-thread-register-tls; arm-backend-report.md"
+    },
+    {
+      "start": "0x2d6d880",
+      "length": 840,
+      "sha256": "68bce76280b93baaaecd0b5d44732b6bd76b1183754d377495f599e36d7e7653",
+      "provenance": "per-thread-register-producer; arm-backend-report.md"
+    },
+    {
+      "start": "0x2d6c930",
+      "length": 1088,
+      "sha256": "10234f078fe55f590f8785aa32c9ebb41b727aacb6128840850e31f6f869e789",
+      "provenance": "per-thread-register-callback; arm-backend-report.md"
+    },
+    {
+      "start": "0x2d6d0c4",
+      "length": 244,
+      "sha256": "ee275f7adfdc416636a7c4384083eda53003c9bd853925c4cf7cc171d93eb3d8",
+      "provenance": "per-thread-ui-drain; arm-backend-report.md"
+    },
+    {
+      "start": "0x2d6a9c0",
+      "length": 104,
+      "sha256": "75b7cba395b0bb30b92fb76cb71268ee8748f185a13ea162dfaac70b320fc1fe",
+      "provenance": "locking-outbound-push-and-drain; arm-backend-report.md"
+    },
+    {
+      "start": "0x1a8660c",
+      "length": 224,
+      "sha256": "e79ec563dce0f6fb47a5aae688e06ba8ff915aea81bb34d3f555c5db12e37473",
+      "provenance": "nonlocking-outbound-push; arm-backend-report.md"
+    },
+    {
+      "start": "0x1a86958",
+      "length": 172,
+      "sha256": "f4b802edd049ee027dd0279c302cc95f3fbbb08d12030acfec6c0b850ff9678d",
+      "provenance": "nonlocking-outbound-drain; arm-backend-report.md"
+    },
+    {
+      "start": "0x157b64c",
+      "length": 1476,
+      "sha256": "c0d481a4a2e0247dede528cdfd755f0da27e9b7e38c50aa244c63b41c9ba080b",
+      "provenance": "ui-runner; arm-backend-report.md"
+    },
+    {
+      "start": "0x2d6f354",
+      "length": 352,
+      "sha256": "c96fe0bdac765a7a06e13460e44b549c3492d2bf4b7143da7c9b501fbd5c693a",
+      "provenance": "thread-queues-constructor; arm-backend-report.md"
+    },
+    {
+      "start": "0x2d6e68c",
+      "length": 1172,
+      "sha256": "6354bffa527aa254f856414d29edf5cb7f9962783d00f4f57d006d7d419bfa08",
+      "provenance": "per-thread-constructor; arm-backend-report.md"
+    },
+    {
+      "start": "0x2d6f330",
+      "length": 36,
+      "sha256": "73163077eed95ffb29ffae6b94253c8eb080f683968b420c422126a8ba488692",
+      "provenance": "audio-drain-or-wait; arm-backend-report.md"
+    }
+  ],
+  "words": [
+    {
+      "address": "0x6df58e4",
+      "bytes": "7069a801b069a801e466a8016869a8017068a8016069a8015869a801"
+    },
+    {
+      "address": "0x6e08e74",
+      "bytes": "28bfd60264bfd602c0a9d60228aad60244b5d60280aad60288aad602"
+    },
+    {
+      "address": "0x6df18cc",
+      "bytes": "14b7570154b7570180b65701"
+    },
+    {
+      "address": "0x6e08ed8",
+      "bytes": "78e0d60260e6d60220ecd602"
+    }
+  ],
+  "stock_sha256": "06cf5baa640c4550c2a831ce2828a852247d20a9bb385c55146e5b2baaef086f",
+  "provenance": [
+    "Backend enable0x1f1b644 retains AudioRecorder owner ABI and native resource state. Typed backend dispatch tables retain their type/subobject and slot counts; exact table words and target bodies are guarded."
+  ]
+}

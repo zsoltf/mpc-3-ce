@@ -11,17 +11,20 @@ import sys
 from pathlib import Path
 
 
-def prepare(current_path, stock_path, output):
+def prepare(current_path, stock_path, output, firmware="3.10"):
+    if firmware not in ("3.10", "3.10.1.12"):
+        raise SystemExit("unsupported explicit Native Preferences firmware profile")
+    suffix = "310112" if firmware == "3.10.1.12" else "310"
     here = Path(__file__).resolve().parent
     sys.path.insert(0, str(here.parents[1] / 'scripts'))
     from firmware_reanchor import ELF
     current, stock = ELF(current_path), ELF(stock_path)
-    identity = json.loads((here.parents[1] / 'firmware/mpc-ce-3.10.json').read_text())
+    identity = json.loads((here.parents[1] / f'firmware/mpc-ce-{firmware}.json').read_text())
     for elf, digest, label in ((current, identity['output_sha256'], 'CE'),
                                (stock, identity['input_sha256'], 'stock')):
         if len(elf.raw) != identity['size'] or hashlib.sha256(elf.raw).hexdigest() != digest:
             raise SystemExit('wrong exact 3.10 ' + label + ' MPC')
-    spec = json.loads((here / 'native-preferences-310-coordinates.json').read_text())
+    spec = json.loads((here / f'native-preferences-{suffix}-coordinates.json').read_text())
     if spec['stock_sha256'] != identity['input_sha256']:
         raise SystemExit('native Preferences coordinate source pin differs')
     ranges, sites, pointers = spec['ranges'], spec['sites'], spec['pointers']
@@ -105,7 +108,7 @@ def prepare(current_path, stock_path, output):
         at, length = address(item['address']), item['length']
         if item.get('relocated_table', False):
             continue
-        if at == 0x223d974:
+        if at == address(spec.get('shared_signal_destructor', '0x223d974')):
             if length != 328 or current.at(at, 8).hex() != '34119fe534219fe5':
                 raise SystemExit('shared signal destructor extent/prefix differs')
             at, length = at + 8, length - 8
@@ -130,6 +133,6 @@ def prepare(current_path, stock_path, output):
         layout.append(f'#define NP_{name} {address(value):#x}u')
     layout += ['#endif', '']
     output.with_name('native-preferences-310-layout.h').write_text('\n'.join(layout))
-    print(f'PASS exact 3.10 stock/CE native Preferences: {len(ranges)} traced ranges, '
+    print(f'PASS exact {firmware} stock/CE native Preferences: {len(ranges)} traced ranges, '
           f'{len(runtime)} live ranges, {len(pointers)} relocated pointers, {len(sites)} hooks; '
           'semantic words/branches and no direct ARM branch into hook second words')

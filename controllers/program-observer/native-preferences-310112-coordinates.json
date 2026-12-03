@@ -1,0 +1,2850 @@
+{
+  "stock_sha256": "06cf5baa640c4550c2a831ce2828a852247d20a9bb385c55146e5b2baaef086f",
+  "provenance": "Exact 3.10.1.12 Gen1 native Preferences port: same typed UI owners and caller/member contracts; Preferences stack and overlay members and Application capture members traced at their native construction/retirement sites. Original four hook owners and shared signal prefix exclusion retained.",
+  "ranges": [
+    {
+      "address": "0xadbeb4",
+      "length": 32,
+      "sha256": "a3dde2a2a3a43e23611e758798f51ad7372bd6a391084160f1f4814878d12f71",
+      "name": "stock ImageCache getFromMemory used for Preferences sidebar labels"
+    },
+    {
+      "address": "0xb68c58",
+      "length": 532,
+      "sha256": "7e82e43158f4151908f892dbaf655b2096a13e5c54bbfa210b689c2958d4cf60",
+      "name": "Component add deep MouseListener"
+    },
+    {
+      "address": "0xb68e6c",
+      "length": 416,
+      "sha256": "f5072cb5738a614556c7e0fcdc1ff0e7c315b6bf1682072ae256c7cbe4383a46",
+      "name": "Component remove MouseListener"
+    },
+    {
+      "address": "0xbc9e98",
+      "length": 288,
+      "sha256": "fb987eb60708d33d8827f88d52c0e04675d74d19517d55e3a73095cbee8a6feb",
+      "name": "MouseEvent relative aggregate return"
+    },
+    {
+      "address": "0xb95ff4",
+      "length": 8,
+      "sha256": "f54b2d8a3ad9a156ae4592784d8c0481cd43cab2f53878e106e9e96f71c62595",
+      "name": "ListBox select on mouse down setter"
+    },
+    {
+      "address": "0xc900e0",
+      "length": 300,
+      "sha256": "be43419c8f326b36a7d1fd743b6629933df63f31791ffc492e4dfb599888a7a2",
+      "name": "ListBox row down owner row and deferred selection"
+    },
+    {
+      "address": "0xc903d0",
+      "length": 180,
+      "sha256": "b3722fff70802ac6377ca1da8273276097b36ce70a2502438edfb83c0e9fe9e8",
+      "name": "ListBox row up click settlement"
+    },
+    {
+      "address": "0x6de3f48",
+      "length": 52,
+      "sha256": "e868ff8ce4949fdaf3bb1e83fe5bf3631460d0d5ca2a94d928e6edfb5cfd9b48",
+      "name": "ListBox row vtable prefix and pointer slots",
+      "relocated_table": true
+    },
+    {
+      "address": "0xa59d6c",
+      "length": 316,
+      "sha256": "a719f5f901659dfba0374902268ccd9d73db86805d2ff12a6a73910978936df3",
+      "name": "NativeImageType create hidden Image return"
+    },
+    {
+      "address": "0xadfd94",
+      "length": 176,
+      "sha256": "7f813deedfd091e0c1901e94f6d2461a1b83f3415d13e8a6ab5521d2fe478157",
+      "name": "SoftwarePixelData initialise BitmapData"
+    },
+    {
+      "address": "0xa5cc7c",
+      "length": 60,
+      "sha256": "6359d582acb945dd7cbee23ea488c7d876687951bfb5974c973dda4e443c65a0",
+      "name": "ImagePixelData reference release"
+    },
+    {
+      "address": "0xa7e7dc",
+      "length": 376,
+      "sha256": "d0d03e4b5208007aafa191956f7e12ed2f057e00f99da2510eddb8e868a5726b",
+      "name": "Graphics drawImageAt"
+    },
+    {
+      "address": "0xbcb8f0",
+      "length": 84,
+      "sha256": "761b1ce870173033aee26ad3d86eb76e1ec4ef0df8bdf3cbd605207ef7803489",
+      "name": "Button drag MouseEvent local float position"
+    },
+    {
+      "address": "0xbec498",
+      "length": 124,
+      "sha256": "ef8580e25f5a19bf14b60ec3f7379f5d1d3e1e31d963215e7c42b5dd5c58cb77",
+      "name": "Button up MouseEvent local float position"
+    },
+    {
+      "address": "0x6de27a0",
+      "length": 28,
+      "sha256": "6203e560a1f803b3e09aa72859778f078f68a1082ab91079dfe526b9dc510c71",
+      "name": "NativeImageType vtable",
+      "relocated_table": true
+    },
+    {
+      "address": "0x6de2570",
+      "length": 48,
+      "sha256": "95e95d18a6b8e105281c5537fb6a4b179a18bb7f552d4080554d4add4d88e191",
+      "name": "SoftwarePixelData vtable",
+      "relocated_table": true
+    },
+    {
+      "address": "0x38149d8",
+      "length": 12,
+      "sha256": "9f8746879b751558e3cd408f4303c82e633dc64e66570422d0316f7cad827145",
+      "name": "host operator new PLT"
+    },
+    {
+      "address": "0x3814a20",
+      "length": 12,
+      "sha256": "fbc010b6271c14372ab3e98d1869adc98a27f1baa1934d9e96b7fcbdd6fad741",
+      "name": "host sized delete PLT"
+    },
+    {
+      "address": "0x98fe98",
+      "length": 152,
+      "sha256": "f02bff596fc3223d85d25b126d81cfe7fb039a54b7920d34cab1ca2a349b35a7",
+      "name": "JUCE String char constructor"
+    },
+    {
+      "address": "0x940bc0",
+      "length": 104,
+      "sha256": "4ea8d2d9cf4a13030f1ad52769ce3a58bcba31c95d46d49b37cc0002460492e7",
+      "name": "JUCE String destructor"
+    },
+    {
+      "address": "0xc01934",
+      "length": 60,
+      "sha256": "00f3f1297c12da079a49ecd19f436fe482da3d76d0207d633a6413d724dc4201",
+      "name": "named TextButton constructor"
+    },
+    {
+      "address": "0xc10628",
+      "length": 60,
+      "sha256": "08d12aa14f023bdda1d3730d37c2058972dec9df6a045e51cda3f19942cbce36",
+      "name": "TextButton complete destructor"
+    },
+    {
+      "address": "0xc0c7a0",
+      "length": 912,
+      "sha256": "a8ffb6920292519c44bf9598cfa9bbdcc93326bdc99ff456b8ab6ff14717c758",
+      "name": "Label constructor"
+    },
+    {
+      "address": "0xc0c0f4",
+      "length": 544,
+      "sha256": "22c4cd24f8c2f0860d73c3b6d0bcd2996783d6110c731727028a7846f49e8052",
+      "name": "Label complete destructor"
+    },
+    {
+      "address": "0xc3b61c",
+      "length": 432,
+      "sha256": "7b6629d5b8dfa74c5cb6d8eed3624d2d6e07a1fc1657ff6b17df02c8992b30f2",
+      "name": "Label silent text update"
+    },
+    {
+      "address": "0xbbecd4",
+      "length": 24,
+      "sha256": "36047a0c25948a419857ded8542e59c19584bfe5b3c45e4e36e24aaa6463f1c4",
+      "name": "Label justification setter"
+    },
+    {
+      "address": "0xb67af4",
+      "length": 36,
+      "sha256": "93c86630b66e68b7e229406a3ac636fcf40a0c5f77883d1cc35181b55124f5e2",
+      "name": "Component mouse interception setter"
+    },
+    {
+      "address": "0xbb5cf4",
+      "length": 152,
+      "sha256": "368ed4a00eef00b54c39c54c8000327fd77330ab65461fcb02fea66fd1f5bca6",
+      "name": "Label inherited paint"
+    },
+    {
+      "address": "0xc14568",
+      "length": 200,
+      "sha256": "4cbc3561a9c5fc59669874ee8cd2be902f98e46d2868b024db174a8188675fad",
+      "name": "ListBox constructor"
+    },
+    {
+      "address": "0xc05680",
+      "length": 312,
+      "sha256": "79a44f90a8f778b18c0e9a1d41c8927f339eed5d5c64036aa2e5292fb361a2df",
+      "name": "ListBox complete and deleting destructors"
+    },
+    {
+      "address": "0xbf66dc",
+      "length": 52,
+      "sha256": "842147c370836cbefde377403a5b0a60e106b3991305f9a34870fce36fd64164",
+      "name": "ListBox setModel"
+    },
+    {
+      "address": "0xbf5e08",
+      "length": 872,
+      "sha256": "d4bda20a6a8f7df697a95ed0d0caee3e68f411d49b6b2296d561fb0b8e269a80",
+      "name": "ListBox updateContent"
+    },
+    {
+      "address": "0xbf6354",
+      "length": 96,
+      "sha256": "d84aa673996cd76b2dc1d08cbc3fabbe2d6c90c5cadb671c97f9c2430e22e25f",
+      "name": "ListBox setRowHeight"
+    },
+    {
+      "address": "0xc29a10",
+      "length": 28,
+      "sha256": "2cb10bea864e64111554d465c3a6799841fc69dd713df729eb27128cf7aca8a4",
+      "name": "ListBox selectRow"
+    },
+    {
+      "address": "0xb960b8",
+      "length": 8,
+      "sha256": "2769a7361987f02cd9992286851b50892fb5d98c7b44c3a4cc7587f46a802807",
+      "name": "ListBox getViewport"
+    },
+    {
+      "address": "0xbb88ac",
+      "length": 1356,
+      "sha256": "c023082fb4cfca0fb4eafdea4aaef7364cd4cdafe806ad20f9896c4897d783d0",
+      "name": "Viewport setScrollOnDragEnabled with threshold"
+    },
+    {
+      "address": "0xc418dc",
+      "length": 436,
+      "sha256": "d883d42c816430941d38a17fad5d84996151f8057b8a4d6e795e6603c4e5b476",
+      "name": "Slider default constructor"
+    },
+    {
+      "address": "0xc30d20",
+      "length": 324,
+      "sha256": "cc301eaee8282e684dd4a430a2519c9013b4255e4f804ead94b3f548bbcc5f6f",
+      "name": "Slider complete destructor"
+    },
+    {
+      "address": "0xc41560",
+      "length": 64,
+      "sha256": "306e3d1b687b788fdb69b2c4fb9cec56ddd89304f8b31972482995b20c6357d3",
+      "name": "Slider style entry"
+    },
+    {
+      "address": "0xc4298c",
+      "length": 64,
+      "sha256": "d1269f1e0942e22beda7e05cd17913e187699b2dd53c4c3e378b83b513adc849",
+      "name": "Slider range entry"
+    },
+    {
+      "address": "0xc414a8",
+      "length": 64,
+      "sha256": "810bf75a079706e0809913b4edec93837caa0f1ec0895d3e7fe376d09b28eef4",
+      "name": "Slider text-box entry"
+    },
+    {
+      "address": "0xb968f4",
+      "length": 244,
+      "sha256": "210f707dea5a01035255187159818ea4a1b8f9424fa2538f00022b4e83c4bce9",
+      "name": "Slider addListener"
+    },
+    {
+      "address": "0xb969e8",
+      "length": 160,
+      "sha256": "87e9829ea9f1105c7f6daa1d7dd7714087065057607bc88408e23dd59968566d",
+      "name": "Slider removeListener entry"
+    },
+    {
+      "address": "0xb96d90",
+      "length": 32,
+      "sha256": "2a72a4734a851bd12b18ee05664374694b47296018cacc8c4bf56626749c9040",
+      "name": "Slider value getter entry"
+    },
+    {
+      "address": "0xc427ac",
+      "length": 8,
+      "sha256": "e1bb510060e56e8164015dda3544dcb5bc9102f29ebcacde09517de95df2d938",
+      "name": "Slider silent value setter entry"
+    },
+    {
+      "address": "0xc79d54",
+      "length": 24,
+      "sha256": "85a5b84e6a965c7a12bae9fce93953203ace9864b8e7cb55473e52759114fcdd",
+      "name": "Slider value listener dispatch"
+    },
+    {
+      "address": "0xc7a1dc",
+      "length": 36,
+      "sha256": "b920c215040791cdbeb615c25a800f388bff903a91aff30221b9c1164bf817be",
+      "name": "Slider drag-start listener slot"
+    },
+    {
+      "address": "0xc7a340",
+      "length": 12,
+      "sha256": "ba5de5a859cc6ab971c2b3e69e5abe1850dd8dfd73204a5bc3807b8c508c9b16",
+      "name": "Slider drag-start indirect call"
+    },
+    {
+      "address": "0xc79f74",
+      "length": 36,
+      "sha256": "dac00b00c1a25a173ce8db09bd4f13faeebd55c5398b6c97a694a019528f4f78",
+      "name": "Slider drag-end listener slot"
+    },
+    {
+      "address": "0xc7a0e0",
+      "length": 12,
+      "sha256": "b718f2c618919fe1ceb7c253994be1a022c8cba499e5a4577d8534f8dc013310",
+      "name": "Slider drag-end indirect call"
+    },
+    {
+      "address": "0xc31290",
+      "length": 40,
+      "sha256": "c5acee3dd484e8e753d802f619fc62470206d1caaf97776629cde01aa48bf42e",
+      "name": "Slider mouse-up drag-end caller"
+    },
+    {
+      "address": "0xc4f8e4",
+      "length": 88,
+      "sha256": "50a0e055969183b03632cb62ec143f89e429421f12df510c1dbe91697a444ec2",
+      "name": "ListBox stock model paint dispatch"
+    },
+    {
+      "address": "0xbd72c8",
+      "length": 572,
+      "sha256": "9ad57479ba35f255ed9251cb9ec5a8f2167bccfcdede974107cf55a7b9de6c9e",
+      "name": "Component setBounds"
+    },
+    {
+      "address": "0xbedf44",
+      "length": 656,
+      "sha256": "71afbdb744a99f1243835c14ece44806358c2667f4a55ccbd625a31edf636b46",
+      "name": "Component setVisible"
+    },
+    {
+      "address": "0xbea65c",
+      "length": 8,
+      "sha256": "48ba116993b3b39a006802d6bd0cd32fa6bf2b57528828c92b39116fbdaca6d3",
+      "name": "Button setToggleState no-notification entry"
+    },
+    {
+      "address": "0xb671bc",
+      "length": 160,
+      "sha256": "94028bc547df4d4375734a30f6de0595a435c1c5c894c6850496fc2386f3b3c2",
+      "name": "Component default constructor"
+    },
+    {
+      "address": "0xc00fd0",
+      "length": 1104,
+      "sha256": "df3c980473b3e69a11554dca2ba777390a13c14c6d6a98023b808a171ee936e4",
+      "name": "Component complete destructor"
+    },
+    {
+      "address": "0xbf4848",
+      "length": 100,
+      "sha256": "102da8532e49a528e3e48c2075094b55ab3174b58ba8a7127c4d497be32f34a1",
+      "name": "Component removeChildComponent"
+    },
+    {
+      "address": "0xbf48ac",
+      "length": 428,
+      "sha256": "7945f3acb2ec8cb39fdcc8637cec6b116ba5a5c3ce08e39d02f0858e26640db2",
+      "name": "Component addChildComponent"
+    },
+    {
+      "address": "0xbf14b0",
+      "length": 516,
+      "sha256": "f887f2b8275e5f19f27ef7e7a7e5a593bbc87c9fc5d4cc2ce6955ceff9401a81",
+      "name": "Component setAlwaysOnTop"
+    },
+    {
+      "address": "0xbbdea0",
+      "length": 64,
+      "sha256": "fe19d945e8ba2f60cb49157c3d0bc0cd0d0a64ae1f9b41f3f59a443baa799db1",
+      "name": "Component repaint"
+    },
+    {
+      "address": "0xb683e8",
+      "length": 368,
+      "sha256": "ab8f2c8dffdac27077224b5ff78594852315ad8d9e0d0c06078feec73f990d69",
+      "name": "Component setColour"
+    },
+    {
+      "address": "0xa7aeb0",
+      "length": 400,
+      "sha256": "e00e58756ed2c9132880346afc3f3e5c78fdd6279cd49bcf1cf117504805fe2d",
+      "name": "Graphics setColour"
+    },
+    {
+      "address": "0xa7b728",
+      "length": 676,
+      "sha256": "256072e85f9802c0354db13c8b17e89b99b3f95c940ea586850b68bb855bc860",
+      "name": "Graphics setFont float"
+    },
+    {
+      "address": "0xa7bcec",
+      "length": 460,
+      "sha256": "727b0ddb620a662f67aa6aac871abc47628370ef237a887f9f73a9b8e328f42c",
+      "name": "Graphics fillAll Colour"
+    },
+    {
+      "address": "0xad7230",
+      "length": 844,
+      "sha256": "6d8801c9d6282092cac4df36c2c643b4b2fc3608084e14e86964e3ca7a0605a9",
+      "name": "Graphics drawFittedText integer bounds"
+    },
+    {
+      "address": "0xba9294",
+      "length": 616,
+      "sha256": "ffbde10d50412b8b06357d3373b881f6c31337e19212212595816b58ed209cf1",
+      "name": "TextButton label drawing helper"
+    },
+    {
+      "address": "0xba9504",
+      "length": 332,
+      "sha256": "753a2bdf110786448032c499ec27f0d88569e019188c8620213d1016d18b7b02",
+      "name": "TextButton paintButton"
+    },
+    {
+      "address": "0xb53ba8",
+      "length": 132,
+      "sha256": "e5c6294475d675dc1653d362dd352e64d59f80bda7668d608482814a4920abde",
+      "name": "Button clicked and modifier dispatch"
+    },
+    {
+      "address": "0x9622d4",
+      "length": 12,
+      "sha256": "233df71df779d3345a7ab19d42b1cbe9ea7a93fc7a3d39ca6eb67d424cd03382",
+      "name": "Global MIDI Learn HostString UTF-8 borrow"
+    },
+    {
+      "address": "0x4bb600",
+      "length": 12,
+      "sha256": "080f4f51f217b269e1c21e4fb97313bfa54cca378354c7b6d7996564e3acad87",
+      "name": "Global MIDI Learn Mapping allocation free veneer"
+    },
+    {
+      "address": "0x6de7008",
+      "length": 212,
+      "sha256": "4c845146804e088b989af2e37d4ab136c84f67b90b599378780411896b270f46",
+      "name": "TextButton primary vtable",
+      "relocated_table": true
+    },
+    {
+      "address": "0x6e23dfc",
+      "length": 68,
+      "sha256": "dce493b296a9935df357ed03b1eec985b19c7ae7deffcf349af79ef62477f922",
+      "name": "ListBoxModel primary vtable",
+      "relocated_table": true
+    },
+    {
+      "address": "0x6de55d8",
+      "length": 180,
+      "sha256": "7a70b1bad6e3b38bef3cb24d4f012f89b38357b0abc5e1f988d47762d37d7d41",
+      "name": "Component primary vtable",
+      "relocated_table": true
+    },
+    {
+      "address": "0x941df4",
+      "length": 124,
+      "sha256": "e510bcffb05e6338931d94b35391d4bba51529e9287f1ecdaf9769b62f63c654",
+      "name": "NamedValue entry destructor"
+    },
+    {
+      "address": "0x942044",
+      "length": 196,
+      "sha256": "68777b5026326b2ce2a0009ac35952c3f171d6e7936158104ab2be041331e41a",
+      "name": "NamedValueSet array destructor"
+    },
+    {
+      "address": "0x9a4c50",
+      "length": 1124,
+      "sha256": "7101b6cb47899def46b218a379c572643c15f1f33069cbb072886818221011ff",
+      "name": "StringPool intern/search"
+    },
+    {
+      "address": "0x9a89f8",
+      "length": 384,
+      "sha256": "de0faf033ffaa3a8a8ce10c76783a855b638cbcea2780aec3dccaeb67d30de15",
+      "name": "StringPool collection"
+    },
+    {
+      "address": "0x968838",
+      "length": 324,
+      "sha256": "87ab08780f47ed626d26bef792bd48dd29c1e2af48621db50d0e61332a984f44",
+      "name": "Native millisecond source"
+    },
+    {
+      "address": "0x9ce83c",
+      "length": 60,
+      "sha256": "20d9db36ef1fca6cabaadfcc34a92d513fffedd02d1fe0932280bd893b7634fb",
+      "name": "String retain"
+    },
+    {
+      "address": "0x9d9878",
+      "length": 116,
+      "sha256": "2cec5b806abd4b0f80e1b2a01cac13bd9a1ac67078b8d335eedba0a86cf37175",
+      "name": "String backing create"
+    },
+    {
+      "address": "0x9a4ad8",
+      "length": 376,
+      "sha256": "fa2f3b89fda23777707caf86e9b1cc18a526792d3859576840cfe0806c81457c",
+      "name": "Pool sorted insertion"
+    },
+    {
+      "address": "0x9e3a00",
+      "length": 272,
+      "sha256": "8ac5e15cc81998a0c93a1e5445dbfb88d238815b56d03db5aff0b48d66b72edf",
+      "name": "Pool capacity"
+    },
+    {
+      "address": "0x9a9abc",
+      "length": 344,
+      "sha256": "682c2b3e6f90cc30bcb57ba22e1dda2cbc944558f4e877f5662fefa8e54d381b",
+      "name": "Intern locking wrapper"
+    },
+    {
+      "address": "0x97b368",
+      "length": 176,
+      "sha256": "1a12b974fe2799a47080ba750e97ee8b4b3bdf1a39ae82c15e33edd77169b96f",
+      "name": "Global pool getter"
+    },
+    {
+      "address": "0x97b208",
+      "length": 172,
+      "sha256": "190d2031b587e699d7cab8dbff9de5bd1d12dde4c23a4209dbc514e7697f0226",
+      "name": "Pool mutex constructor"
+    },
+    {
+      "address": "0x940b10",
+      "length": 176,
+      "sha256": "bddbd124cd5b1546d30f4cdc75e7eb52e8a3b96db6d9ef9682b16cd025eae5b0",
+      "name": "Pool destructor"
+    },
+    {
+      "address": "0x96acd4",
+      "length": 28,
+      "sha256": "d20e026a65dfe8cc4056fa1dd25262e58b6d09b33ce0ba6f5982d62d3e41b768",
+      "name": "var(double)"
+    },
+    {
+      "address": "0x96acb8",
+      "length": 28,
+      "sha256": "b367ca11bc532102610a184bb6ec37315b796ef2a6e902c1efe5f21de5dc6ab6",
+      "name": "var(bool)"
+    },
+    {
+      "address": "0x96b078",
+      "length": 20,
+      "sha256": "a97a103f5c866be6798bc15bffe90a7a8ce47430120d38233d3a45dac7e95906",
+      "name": "var scalar truth conversion"
+    },
+    {
+      "address": "0x96b0b8",
+      "length": 20,
+      "sha256": "268ff86243a19b64878037aec44f2a2a4c99548aba16e2329950b610ee4ef2ce",
+      "name": "var double conversion"
+    },
+    {
+      "address": "0x96bb68",
+      "length": 60,
+      "sha256": "671796cf1fef99f7835ec596be13087cabd8060bf2d6f03a605f43d1acb04b90",
+      "name": "var inequality"
+    },
+    {
+      "address": "0x9fc7d4",
+      "length": 132,
+      "sha256": "aa69f755eae8b15817ac744b4b1ae4bf833dd35a82c2b625e24c2fed8b482fac",
+      "name": "Value get"
+    },
+    {
+      "address": "0x9fc858",
+      "length": 132,
+      "sha256": "17447534bc8e2742aeaa6fd37382340884c5f403e8749e2039f2976d4c4e7772",
+      "name": "Value get alternate entry"
+    },
+    {
+      "address": "0x9fc9c0",
+      "length": 44,
+      "sha256": "420493b2cbfef5a19170786cf21fee33344324968fc2fe7f09c2a06342f8bf0d",
+      "name": "Value set"
+    },
+    {
+      "address": "0xc14568",
+      "length": 944,
+      "sha256": "fabfbef473bd60d4cd54f273d2e717d0d60a01b84e4bd759f315171f83b4d369",
+      "name": "LIST_CTOR"
+    },
+    {
+      "address": "0xc05680",
+      "length": 260,
+      "sha256": "63e84db4fb2d420a91f158d0a2aec6b6094c0a068182037f351769e8e6ca9247",
+      "name": "LIST_DTOR D1"
+    },
+    {
+      "address": "0xbf6354",
+      "length": 100,
+      "sha256": "e3e7b2cbeabc15741568792b18e31bfb07f4aebf5e647281d10e9897fa602e45",
+      "name": "LIST_SET_ROW_HEIGHT"
+    },
+    {
+      "address": "0xb68e6c",
+      "length": 248,
+      "sha256": "11c727b77aab6e70512edc30c3afacd798c547807335a1e01a5579d98801f559",
+      "name": "REMOVE_MOUSE_LISTENER"
+    },
+    {
+      "address": "0xc41560",
+      "length": 128,
+      "sha256": "267dd460314c9d71ad34ec34f4a8bcc7b68ce4ca9f5bada4e9b3b2e4b8d89b90",
+      "name": "SLIDER_SET_STYLE"
+    },
+    {
+      "address": "0xc414a8",
+      "length": 184,
+      "sha256": "f6431846463f554c98157d0f8d884c27d71496b09596863c367fc583fa5b86b1",
+      "name": "SLIDER_SET_TEXT_BOX"
+    },
+    {
+      "address": "0xb969e8",
+      "length": 200,
+      "sha256": "09f12d108c6e3920d39425ad6812e326278cf617e373ba1f2c31acdc75b54dde",
+      "name": "SLIDER_REMOVE_LISTENER"
+    },
+    {
+      "address": "0xb96d90",
+      "length": 160,
+      "sha256": "1d19f82b96f472cf6bbc300e9e1d56bf7ccfefe8066bff58ce03703a5ae09711",
+      "name": "SLIDER_GET_VALUE"
+    },
+    {
+      "address": "0xc4298c",
+      "length": 1104,
+      "sha256": "b76968d7ffe0be3337f439612615ca8a1d315ac8d61f512669f06bf2b1847152",
+      "name": "SLIDER_SET_RANGE"
+    },
+    {
+      "address": "0xc9a58c",
+      "length": 1012,
+      "sha256": "9e5cef94ada6eeb8f726c4adc2f833dc2f9bc408aa9b549ff8e5d8c7efd0655d",
+      "name": "SLIDER_SET_VALUE implementation"
+    },
+    {
+      "address": "0xbea3c4",
+      "length": 664,
+      "sha256": "e0e47f21901ee1e093384e19c731e0bcbc4038c39661d6f11ee23e10980978c6",
+      "name": "SET_TOGGLE implementation"
+    },
+    {
+      "address": "0x182b254",
+      "length": 856,
+      "sha256": "8d06acbba12534db33319e66146f8e3b2e3a5d2d5fed60464ceda7cc34ecadb8",
+      "name": "TEXT_OPEN"
+    },
+    {
+      "address": "0x182b5bc",
+      "length": 8,
+      "sha256": "f3b2a0df50b4244466762abacb21f2bc945b1f106dbc0ab864183c65624fa1f2",
+      "name": "TEXT_CLOSE facade"
+    },
+    {
+      "address": "0x182b5c4",
+      "length": 496,
+      "sha256": "7aecb218eb87242bc736654a9ad4c0dbf577938ca0655bef9688f8050ea7a97d",
+      "name": "TEXT_ACTIVE implementation"
+    },
+    {
+      "address": "0xbcb8f0",
+      "length": 240,
+      "sha256": "b83468104723fb02d8828de95d0c4aeca0171289090d012b7314c8e0a010328b",
+      "name": "Button drag callback"
+    },
+    {
+      "address": "0xbec498",
+      "length": 524,
+      "sha256": "1a3f9457275e27d1448345a0c03b42b71c9d8020772d48ede070243c85b55ded",
+      "name": "Button up callback"
+    },
+    {
+      "address": "0xc79cd0",
+      "length": 516,
+      "sha256": "250b1819e8990e1e4dd5c6cd0cc554e736001977aa678a74cdd1336e6e10278d",
+      "name": "Slider value listener loop"
+    },
+    {
+      "address": "0xc7a144",
+      "length": 608,
+      "sha256": "f4ad5a33122c6e6a87539cc89b701d73aed9520fa014453b3283fa6499b0bed8",
+      "name": "Slider drag-start loop"
+    },
+    {
+      "address": "0xc79ed4",
+      "length": 624,
+      "sha256": "b2f9df5fa1370955a1361cade3042c2cdccecedacdfa93429a58014a1fedd646",
+      "name": "Slider drag-end loop"
+    },
+    {
+      "address": "0xc311e0",
+      "length": 796,
+      "sha256": "c65f65548af0a9dd19c75a7ad9151378ab173771845d2ab4f63ca0fe46bcd277",
+      "name": "Slider mouse-up callback"
+    },
+    {
+      "address": "0xb85eec",
+      "length": 1112,
+      "sha256": "19e2a2d5fa9d2e8f542d2b382df224fe5d1f00a475487d3496e120359bc6f52d",
+      "name": "LookAndFeel_V2 constructor"
+    },
+    {
+      "address": "0x182b5bc",
+      "length": 504,
+      "sha256": "f6da158e4d86bbf95a5889bf440bd7db3d45b8f58df1e21d7c661fb92142c569",
+      "name": "Text close facade and complete active setter"
+    },
+    {
+      "address": "0x1726070",
+      "length": 204,
+      "sha256": "5c1dbdcffc3938cc9e71984f07819416bf9b62a66e7417861b0f0bda330ef18e",
+      "name": "Global MIDI Learn selected-file name"
+    },
+    {
+      "address": "0x1726884",
+      "length": 504,
+      "sha256": "2f07585df2fc2aa7e3d9329f3db36304d94ce1b2424ede7ebd938ef567c5cc38",
+      "name": "Global MIDI Learn file construction and vtable store"
+    },
+    {
+      "address": "0x1729898",
+      "length": 804,
+      "sha256": "22ed7ce0c1ff9f1e9304728ee3250cbfbddd57003c04e8d9d119ec377d35381f",
+      "name": "Global MIDI Learn file collection enumeration"
+    },
+    {
+      "address": "0x150ad68",
+      "length": 8,
+      "sha256": "a47a0e3bf4cf0070bd2571038d80f333b9c5a3fae6cf66cda43e382d85f8c762",
+      "name": "Global MIDI Learn duplicate file action"
+    },
+    {
+      "address": "0x150b98c",
+      "length": 936,
+      "sha256": "6a958bca8c057cab4f27aec68a78cb30cdec7bdca177a762ba63ac018601fb09",
+      "name": "Global MIDI Learn synchronous import/export chooser action"
+    },
+    {
+      "address": "0x150bfc0",
+      "length": 8,
+      "sha256": "a7b7e13bafbe9e546a0457d1f524e0c0043cbc5ac1e2a75abc7e287e01883b05",
+      "name": "Global MIDI Learn native file selection action"
+    },
+    {
+      "address": "0x150c8bc",
+      "length": 640,
+      "sha256": "83d7e3f3c565dafd27c5085db7cfc8c15750be258120807e1eecc40d7c2295da",
+      "name": "Global MIDI Learn create file action"
+    },
+    {
+      "address": "0x1e02980",
+      "length": 1092,
+      "sha256": "07c6f17c257c462f9bf4f12bf06a5a13e0411ed2ce7992b8768bea3ff8149e22",
+      "name": "Global MIDI Learn synchronous chooser vslot"
+    },
+    {
+      "address": "0x9b5430",
+      "length": 120,
+      "sha256": "54919fa218a4c17d3af5504e9924c3b03e9b33d0b06941ecb8734acd0c31e4ae",
+      "name": "Global MIDI Learn File String constructor"
+    },
+    {
+      "address": "0x16882ac",
+      "length": 256,
+      "sha256": "94abd7a35a5b68e38a60e6bb73b5e6996b694d0982767426234abe048752bde6",
+      "name": "Global MIDI Learn writable user mapping directory"
+    },
+    {
+      "address": "0x1687d9c",
+      "length": 332,
+      "sha256": "e401221dd36069025176194e44676c47971d550a15e9f853ec5fe900e09c94c5",
+      "name": "Global MIDI Learn chooser initial directory"
+    },
+    {
+      "address": "0x1730330",
+      "length": 1280,
+      "sha256": "15e7fbd8936a482139cd9cb4fa1cae4186bd6b9096c019a1dee6c399e7cc4922",
+      "name": "Global MIDI Learn native export writer"
+    },
+    {
+      "address": "0x985ab8",
+      "length": 340,
+      "sha256": "6da9d6a2f08d8ebd4d25ee047da6fb2af96f2301f6eaa636a2a4355d29fdcee0",
+      "name": "Global MIDI Learn source filename"
+    },
+    {
+      "address": "0x9b54a8",
+      "length": 1316,
+      "sha256": "069c2ac36f1b3ff79412921009fab36c423682a43281fe5909c7c6b83e326c37",
+      "name": "Global MIDI Learn child File construction"
+    },
+    {
+      "address": "0x97c7d4",
+      "length": 60,
+      "sha256": "9275c4b8fb9425e29c0710eeb05d20f9a3ac35e98f2416de06477c3e71df12e7",
+      "name": "Global MIDI Learn destination collision predicate"
+    },
+    {
+      "address": "0x97c810",
+      "length": 88,
+      "sha256": "d4299ed4012c33b0df30efb63463211aeb558c555ad8196ae84fb59d0c9f1719",
+      "name": "Global MIDI Learn source regular-file predicate"
+    },
+    {
+      "address": "0x99a4a8",
+      "length": 168,
+      "sha256": "809773aa94ce90e64ae081359419410ec796c959622e50c562fa4a6c2c37c2ca",
+      "name": "Global MIDI Learn byte-copy"
+    },
+    {
+      "address": "0x173d05c",
+      "length": 252,
+      "sha256": "a3f6f2579f8186847256a2e7c45e1e84133837b1fbe8ee666c8c6a14798b2d81",
+      "name": "Global MIDI Learn mapping open from copied File"
+    },
+    {
+      "address": "0x172ba5c",
+      "length": 1284,
+      "sha256": "42a9d73edd4fd27e5161b4912519066382b31232198dc779d6f54f10bf708748",
+      "name": "Global MIDI Learn mapping registration"
+    },
+    {
+      "address": "0x17316e8",
+      "length": 672,
+      "sha256": "5aa0fd49f03524ab7fd262f7f392d6fcc1a686edc6bf6dfbf2bac4f12c65075e",
+      "name": "Global MIDI Learn file-handler mapping selection"
+    },
+    {
+      "address": "0xcc5c34",
+      "length": 244,
+      "sha256": "8e7b1ed0f005c2d514d467924dfb8dfe1b62a03a2b33fff548113d21d054b792",
+      "name": "Global MIDI Learn temporary shared-reference release"
+    },
+    {
+      "address": "0x6df31b4",
+      "length": 32,
+      "sha256": "6621027a38e5203cac11f702392ad125a0fa2d91006c0d19fc67d0b2461000dd",
+      "name": "Global MIDI Learn file primary vtable",
+      "relocated_table": true
+    },
+    {
+      "address": "0x6df7e2c",
+      "length": 32,
+      "sha256": "4927afbaa87b834c5dedc47ff443a7bc0114adef4e6cf0b54d740f6482c76c1d",
+      "name": "Global MIDI Learn chooser primary vtable",
+      "relocated_table": true
+    },
+    {
+      "address": "0x5127860",
+      "length": 32,
+      "sha256": "908fc8d74615ec58fdfa287f099e8297b7d0115169aefe72e5e42eaf44559cfc",
+      "name": "LookAndFeel standard TextButton colours"
+    },
+    {
+      "address": "0x17308a8",
+      "length": 1508,
+      "sha256": "71f2885b71a9470627f200974338f593daef3d83a34e3aab7d8c6b4fb70ecc46",
+      "name": "duplicate_handler"
+    },
+    {
+      "address": "0x172f878",
+      "length": 444,
+      "sha256": "a8494280933c2aca5f52980c7f5ff024b694d95460d200fd8ae32325a44e3b3c",
+      "name": "native_import_facade"
+    },
+    {
+      "address": "0x172f378",
+      "length": 1280,
+      "sha256": "4aab4f5865c401f3bf4bc7ad412f757cac5300a5733b7c8ec237fa609a56a856",
+      "name": "native_import_registration"
+    },
+    {
+      "address": "0x17270b8",
+      "length": 988,
+      "sha256": "4d45fdc5135d6be9579136c8358109de69f683cf9461cfa97b5b0c58aed16f4f",
+      "name": "shared_file_factory"
+    },
+    {
+      "address": "0x1727498",
+      "length": 84,
+      "sha256": "5ed4dd9e90afa7214e39b5b676522d458ba2dc0f264bb84c2efb1dcc17d5b706",
+      "name": "shared_control_callbacks"
+    },
+    {
+      "address": "0x17274ec",
+      "length": 304,
+      "sha256": "d21ab2435284380bc8a665cfed27e1e1ab1cd4f6f85ae49695d6bda927208283",
+      "name": "XmmFile_D1"
+    },
+    {
+      "address": "0x172761c",
+      "length": 316,
+      "sha256": "858fbc2964f6bc08a64025b6a366b3a75a5c5cf253360c96876ee0427602cc03",
+      "name": "XmmFile_D0"
+    },
+    {
+      "address": "0x1730e8c",
+      "length": 472,
+      "sha256": "135f65e51640e39d79e8ae89189c78a602552d6f07e7dc7d8d83f9d34b050697",
+      "name": "selected_owner_update"
+    },
+    {
+      "address": "0x1728384",
+      "length": 560,
+      "sha256": "c257e8dbebce9a6f39634c86da42bedfac85308a08f7b9eb93a4cd8523b5561b",
+      "name": "exact_object_membership"
+    },
+    {
+      "address": "0x150bec8",
+      "length": 124,
+      "sha256": "70ba1623f76086fdaa5d2dafdb05c5d02499e56858d58e1050b279dd7dd83f60",
+      "name": "file_list_caller"
+    },
+    {
+      "address": "0x3273060",
+      "length": 1160,
+      "sha256": "4b3230614c368533a83f05cbe7c461934c4a61912dd37162fb3d5e48caca9f03",
+      "name": "native_action_caller"
+    },
+    {
+      "address": "0x32742b0",
+      "length": 552,
+      "sha256": "c05ac1744667d24314c49c57983871099ad5f4c83665a72e10aa881ca13eaed5",
+      "name": "native_selection_caller"
+    },
+    {
+      "address": "0x3982080",
+      "length": 264,
+      "sha256": "76706536db1d4243b462b563c68ffe67687dcffa662574b8d2fb60a2212c75dc",
+      "name": "stock NotImplementedTab call and append"
+    },
+    {
+      "address": "0x39821ac",
+      "length": 216,
+      "sha256": "499598965d7b0332c9263c8c052a24a9f9af94cef61cdb6ee2ac3eae1ba15f6d",
+      "name": "final Splice construction and append"
+    },
+    {
+      "address": "0x3983504",
+      "length": 348,
+      "sha256": "9db492386961d7e3dab57a3006c6b2dd508457e3783b54dc3432801693fe8a82",
+      "name": "overlay teardown"
+    },
+    {
+      "address": "0x397fea0",
+      "length": 176,
+      "sha256": "4315177a32b055196fb2a97fcad1720bd437c9d1f1af520df8b0b37cc9cf6510",
+      "name": "inline std string constructor"
+    },
+    {
+      "address": "0x39b98b8",
+      "length": 432,
+      "sha256": "9e84b635b4d5d3b37a8006fe05a9d22fb82710935cf5874f3c5f157dcfcc6c8b",
+      "name": "NotImplementedTab constructor"
+    },
+    {
+      "address": "0x39b9530",
+      "length": 96,
+      "sha256": "ef6b39958fd0a9a40918d8f3bc90b9b8ece26e7d042e49bac2c8d49529a28844",
+      "name": "NotImplementedTab complete destructor"
+    },
+    {
+      "address": "0x39bcf24",
+      "length": 88,
+      "sha256": "31ad0793eebe38e9e57a75105d816982909764b44feffee740c26f5719afae28",
+      "name": "tab child removal"
+    },
+    {
+      "address": "0x39bcf7c",
+      "length": 92,
+      "sha256": "13aed6aa3d20d1fc65a69085fa65afcfd136ebbbbdc6cca836574ed953de63a8",
+      "name": "tab child addition"
+    },
+    {
+      "address": "0x39ccef0",
+      "length": 188,
+      "sha256": "b590bf3c54ab450b9f0b871ee05755bfa6282169f8d39ec42e49c1c6a6e6fdae",
+      "name": "NotImplementedTab active callback"
+    },
+    {
+      "address": "0x397dba8",
+      "length": 676,
+      "sha256": "f3299ffd9050fb56f5965db85e10d59fbb659983df3e4a97f4444d8588ea2335",
+      "name": "TouchModeMenuOverlay constructor"
+    },
+    {
+      "address": "0x3769a20",
+      "length": 964,
+      "sha256": "83dc5d0e913d8bcfd25a5ab63f14bd6bc1927d7547a712ad39af89b673058b77",
+      "name": "launcher Page constructor"
+    },
+    {
+      "address": "0x376a5f8",
+      "length": 228,
+      "sha256": "fdc05fed41148f02155485d787cf867f41e47ff4d986c88598c6d83e833127e1",
+      "name": "outer launcher Page layout and child rebuild iteration"
+    },
+    {
+      "address": "0x376bfc4",
+      "length": 1084,
+      "sha256": "45cea8ac1bc5c900dab9eb2f43e196a76824a55fb6ac9885c2e365e950f24c59",
+      "name": "launcher Page rebuild"
+    },
+    {
+      "address": "0x376c400",
+      "length": 80,
+      "sha256": "a60a699bce617fd734aba857665261329277e5e1d09481c936d094404ed303c2",
+      "name": "launcher child rebuild wrapper"
+    },
+    {
+      "address": "0xef1688",
+      "length": 248,
+      "sha256": "7646a2b619eecbc1c1edd50f3af3abfdc6f88a852006e614ffff5c00f5dd65ed",
+      "name": "launcher mode-list getter"
+    },
+    {
+      "address": "0x397e390",
+      "length": 16,
+      "sha256": "097408631cde144ca37a3a522316158c2bce166936e469991f0c94e269f1c7ab",
+      "name": "launcher overlay child addition"
+    },
+    {
+      "address": "0x397d574",
+      "length": 364,
+      "sha256": "ebaccad418873110a24a434a318d7151b14c3f39e5c9e9241e8ed797087278fb",
+      "name": "launcher overlay destructors"
+    },
+    {
+      "address": "0x1003fc4",
+      "length": 112,
+      "sha256": "80b85eab73b526a3aec9ad2700ef9151f3c5e2e35dfb42f0d4b3db20899bf74c",
+      "name": "Global MIDI Learn owner and view-controller startup"
+    },
+    {
+      "address": "0x150d224",
+      "length": 536,
+      "sha256": "06799ce217cf9ece6fac1804657e742b801e6075ba74d78ebb7aceb7793502cf",
+      "name": "Global MIDI Learn view-controller constructor owner/file store"
+    },
+    {
+      "address": "0x1732cc0",
+      "length": 8,
+      "sha256": "0351c869d4f0a02e9e720bc24d05eb8e138dd1aae901f2808f4fa81b1cab75c6",
+      "name": "Global MIDI Learn file-handler getter"
+    },
+    {
+      "address": "0x6f2fde4",
+      "length": 64,
+      "sha256": "026ba5fa7077221a3035e3e05e0ed9d0ce580968de4712973b7e2787638fbcaf",
+      "name": "NotImplementedTab vtables",
+      "relocated_table": true
+    },
+    {
+      "address": "0x6f2d800",
+      "length": 100,
+      "sha256": "01e96d2d355d22d1afd1d30f97ce06316cf16c49ac438a3bb943832117e29815",
+      "name": "launcher overlay primary vtable",
+      "relocated_table": true
+    },
+    {
+      "address": "0x150e2e8",
+      "length": 1100,
+      "sha256": "aceee113cb9f05d2c61eafadcf6d803f7d8955c5cd14eb06d5efceb8323dd466",
+      "name": "Global MIDI Learn selected Target property setter"
+    },
+    {
+      "address": "0x1733b08",
+      "length": 252,
+      "sha256": "e764884e415a8fd20a4cce5b042901260b28502925315f79f0166915d1b5380e",
+      "name": "Global MIDI Learn live pairing lookup"
+    },
+    {
+      "address": "0x173bf08",
+      "length": 412,
+      "sha256": "1e92c3c2461235acc7fa7916999cdca57019f35ee7ade6c630b31ce41f17f130",
+      "name": "Global MIDI Learn target construction and lifetime"
+    },
+    {
+      "address": "0x173d000",
+      "length": 92,
+      "sha256": "12e4364469a52c7d0ac4376b335abf33400a5f2ee35e7bce1d84aecbeeb8b7ce",
+      "name": "Global MIDI Learn assignment formatter"
+    },
+    {
+      "address": "0x3279170",
+      "length": 812,
+      "sha256": "cfcc493b57d2136f65bde6dd1d3c254429e943bd949f168e717159ffdf67d5e7",
+      "name": "Global MIDI Learn stock table caller"
+    },
+    {
+      "address": "0x327ab44",
+      "length": 2968,
+      "sha256": "c14abfe63989392a84f362c008100cd3ad7ebf42de9b44d4ccbd65b68e0bd032",
+      "name": "Global MIDI Learn target label decoder"
+    },
+    {
+      "address": "0x150a1d4",
+      "length": 376,
+      "sha256": "92b833237147a3251581d77c52024460e568040f435242e225855e312f039f27",
+      "name": "Global MIDI Learn owner-property listener and mirror queue"
+    },
+    {
+      "address": "0x150abec",
+      "length": 32,
+      "sha256": "61c46a22baa1029a47a25f0888513d58f582819236db5194187cd0210a65fae6",
+      "name": "Global MIDI Learn queued Learn intent entry prefix"
+    },
+    {
+      "address": "0x150abec",
+      "length": 380,
+      "sha256": "e8b9cd8b587e751dccc2cfb82d6fe569cd3e35cf87fd8e6b9c9da4e191f26e50",
+      "name": "Global MIDI Learn queued Learn intent entry"
+    },
+    {
+      "address": "0x150cb3c",
+      "length": 32,
+      "sha256": "472d2a19433f0b16d5cc60157840d968844b3c4b2fddbe0646f2124a3d408f88",
+      "name": "Global MIDI Learn view-controller mirror closure"
+    },
+    {
+      "address": "0x150cb84",
+      "length": 32,
+      "sha256": "f7c0c3004df2e60b260ec6f034965596dcfd53cced94a4208b92a1a329d9edd5",
+      "name": "Global MIDI Learn owner-property closure"
+    },
+    {
+      "address": "0x120f160",
+      "length": 504,
+      "sha256": "230c681a2c349156ec2021c051971dc82847317016086153317c03bb1294876c",
+      "name": "Global MIDI Learn bool Property setter"
+    },
+    {
+      "address": "0x150aed0",
+      "length": 196,
+      "sha256": "4443420790d1cc2ca24d2657b0138a54de911739e5bcf8afc2ef69d4860f4db1",
+      "name": "Global MIDI Learn clear target action"
+    },
+    {
+      "address": "0x80901c",
+      "length": 68,
+      "sha256": "5aa40636a8dc8d02f72dcb838558cbcea2d4001b2393c31937331799e7c4ca01",
+      "name": "Global MIDI Learn note-message factory"
+    },
+    {
+      "address": "0x808fdc",
+      "length": 64,
+      "sha256": "e47fbd46b5a47f45841fb5c1aff407bfd5aacb755e782bae3dc3771c5e8f82af",
+      "name": "Global MIDI Learn controller-message factory"
+    },
+    {
+      "address": "0x808f20",
+      "length": 56,
+      "sha256": "c60ace7c399b957d7b6008c329366644fcba6c7e1f13c9d247665ecd23f8ea24",
+      "name": "Global MIDI Learn pitch-message factory"
+    },
+    {
+      "address": "0x807bdc",
+      "length": 64,
+      "sha256": "712e4f5b86ffae7c203f2e7d2f01a24d6cb986cc056ad670660f84663419bdc7",
+      "name": "Global MIDI Learn message destructor"
+    },
+    {
+      "address": "0x1738870",
+      "length": 480,
+      "sha256": "39dfe8aa6edc1d038853a6271c42b34c3b594372c2c03a492213eef7279aee55",
+      "name": "Global MIDI Learn Mapping constructor"
+    },
+    {
+      "address": "0x1735820",
+      "length": 824,
+      "sha256": "dc3de08df7a44c8648aa71d37d28b3d59bd1e6ed11300f6baf0c993441435dc3",
+      "name": "Global MIDI Learn Mapping owner commit"
+    },
+    {
+      "address": "0x17344e8",
+      "length": 320,
+      "sha256": "ddf132ef2cfc6cb9d1f4bfca529af03387b3f52ef011b00d76d001d7c794604c",
+      "name": "Global MIDI Learn Mapping control setter"
+    },
+    {
+      "address": "0x1734628",
+      "length": 320,
+      "sha256": "e2ef7c3f6bc76447c5ce458e03c13019493a99ced04249db4188e0063cd03755",
+      "name": "Global MIDI Learn Mapping reverse setter"
+    },
+    {
+      "address": "0x1735c6c",
+      "length": 32,
+      "sha256": "000ef6967b3d128ae9c4d0ee7d0ef8749cfdaea77f614f78cd4885ec497f28bb",
+      "name": "Global MIDI Learn Mapping cleanup caller"
+    },
+    {
+      "address": "0x171f4ac",
+      "length": 36,
+      "sha256": "9fc45e10e3d16f095eef36639dd66746b061928f4ac82720b38cc37a59c2595a",
+      "name": "Global MIDI Learn learned-Mapping cleanup caller"
+    },
+    {
+      "address": "0x225ee54",
+      "length": 328,
+      "sha256": "c5f32d11911537fe85cb535bbbf0671a15822b5738cf8b8099a68ff4d47f4743",
+      "name": "Global MIDI Learn Mapping signal destructor"
+    },
+    {
+      "address": "0xac3258",
+      "length": 32,
+      "sha256": "213027d4cc2098eb999cc6381984c8084ad60e7d0f345f10a6ea22b8b9281bfa",
+      "name": "stock hidden image return caller"
+    },
+    {
+      "address": "0xa6227c",
+      "length": 80,
+      "sha256": "9f6d6ac79086db4e7f1de6e0b739490632e5dcac5f315c4d5ebff3893642512d",
+      "name": "stock BitmapData width height mode caller"
+    },
+    {
+      "address": "0xadc980",
+      "length": 56,
+      "sha256": "704602036ece86668c8c96567cdb7e0c79ca7b3bc53bd63cd35e8771e8d99b3e",
+      "name": "stock image transfer and data release"
+    },
+    {
+      "address": "0xb5660c",
+      "length": 28,
+      "sha256": "35626d552a4fe67662ca48491125db746105e4cdf081916a2217fe41e5a8d907",
+      "name": "stock drawImageAt caller"
+    },
+    {
+      "address": "0xb57000",
+      "length": 28,
+      "sha256": "6a3be3e52672a9b14e1cb1dcc6fe5a1124cfaa1e62d47601ef3a9e6efe4ebd62",
+      "name": "stock cached drawImageAt caller"
+    },
+    {
+      "address": "0xa624d8",
+      "length": 96,
+      "sha256": "ef5a5c1f39f05457638397fc082c28ee4f96f5b9130bf800d2eb3c1177cc2e8a",
+      "name": "stock RGBA to premultiplied BGRA"
+    },
+    {
+      "address": "0x36cc11c",
+      "length": 84,
+      "sha256": "9327bca7608744ebeeeca00bb9fcfa00e8166c7fe151275186bf5a3cf5d25b75",
+      "name": "stock Label construction caller"
+    },
+    {
+      "address": "0x36cc3dc",
+      "length": 160,
+      "sha256": "669e51b41da787a9e742043e67ac7e1353cd98e3825032f13b370e03ce904872",
+      "name": "stock Label setup caller"
+    },
+    {
+      "address": "0x36caaac",
+      "length": 60,
+      "sha256": "b44c8683469c3f66669d3681a0e1769de058952ff24eb99eb60bb9caa8fd560f",
+      "name": "stock Label silent text caller"
+    },
+    {
+      "address": "0x137f2fc",
+      "length": 148,
+      "sha256": "6d96858797ab1afa64c641f2b71bcc2cd3010b66dd03d8eee6a19f6ea64c2312",
+      "name": "stock Slider listener callback"
+    },
+    {
+      "address": "0x137f390",
+      "length": 176,
+      "sha256": "c57bf7aae4df18576c6fbdeeea78d7afd290fdc92b4ae1e390755fdef4081b60",
+      "name": "stock Slider construction and binding"
+    },
+    {
+      "address": "0x2ed95a4",
+      "length": 32,
+      "sha256": "a6513379502a094fbae443242ca46ab972c351af768bf98a2e9a33de47ec9d0a",
+      "name": "stock silent Slider owner refresh"
+    },
+    {
+      "address": "0x3a76920",
+      "length": 16,
+      "sha256": "9abb9a0c2e55a03e0177ebe9a877b3793ef3d7489500ef06b42c862b2dbc9ccb",
+      "name": "stock Viewport drag-scroll enable caller"
+    },
+    {
+      "address": "0x33d2590",
+      "length": 176,
+      "sha256": "5e676e7e1f268105b5b64fce332458612467d6006a5cc0a436b495ef3ea2418d",
+      "name": "stock Preferences embedded ListBox construction"
+    },
+    {
+      "address": "0xb5a808",
+      "length": 144,
+      "sha256": "3a8e30f5d2b969927584790d0ffebb0e4b718cb42cd96d3e66f4cf8462416e85",
+      "name": "MPC fitted-text paint caller"
+    },
+    {
+      "address": "0x8fd180",
+      "length": 40,
+      "sha256": "2736d4ccb9006b79f0478c6f2108cb9c5a0a99fe976e451fbf1852b16c6a3ade",
+      "name": "MPC fillAll caller"
+    },
+    {
+      "address": "0x341e110",
+      "length": 12,
+      "sha256": "24acf739e66ed352b05710e19b2a21f148e7b0b8da15f5f0b7a02db0ae4be7cc",
+      "name": "stock Component setColour veneer"
+    },
+    {
+      "address": "0x3814a74",
+      "length": 12,
+      "sha256": "c385bc3bdaf91329dafa3809bc8b644e1968be3f6a652f127310ed8b8fd1bcbc",
+      "name": "stock Label constructor veneer"
+    },
+    {
+      "address": "0x3814ad4",
+      "length": 12,
+      "sha256": "d1c180122f91d9aa527430ad9ea413eaf000114acca550afc23babf2b908d8ae",
+      "name": "stock Label justification veneer"
+    },
+    {
+      "address": "0x38161b4",
+      "length": 12,
+      "sha256": "383e5363d13c5235b5bde59f7c8e3bcbf62bc2ed3494be56d739e8ffafc554a5",
+      "name": "stock Component interception veneer"
+    },
+    {
+      "address": "0x3814e4c",
+      "length": 12,
+      "sha256": "859d45baf9efa5d60fc84006dbaa302db69a84e0c6615b4096fa75c892974c99",
+      "name": "stock silent Label text veneer"
+    },
+    {
+      "address": "0x302a29c",
+      "length": 12,
+      "sha256": "e47f8d09e638d7021e48f29e050ea81f45741cae7014328f24563398cf36aef6",
+      "name": "stock silent Slider value new veneer veneer"
+    },
+    {
+      "address": "0x3c0d188",
+      "length": 12,
+      "sha256": "42466b940a784be9b1b76448b092800063de1d451410c872f8db6dbab3b47a82",
+      "name": "stock Viewport drag enable veneer"
+    },
+    {
+      "address": "0x341edc4",
+      "length": 12,
+      "sha256": "307cc5a82577e89f688268654f25d292d4b567db31b989e30508fc7fe3047b4f",
+      "name": "stock embedded ListBox constructor veneer"
+    },
+    {
+      "address": "0x341edd0",
+      "length": 12,
+      "sha256": "0bcd14048d11147c0029c95f231dc0f25868855a41c9afcfe29b71f21658032b",
+      "name": "stock embedded ListBox model veneer"
+    },
+    {
+      "address": "0x3817fb4",
+      "length": 12,
+      "sha256": "029d20d061d38dee1bfc83112a60b02de464e99c7ceaae9818a6f802f3691fff",
+      "name": "launcher mode-list getter new veneer veneer"
+    }
+  ],
+  "constants": {
+    "PREFERENCES_FRAME_SIGNAL": 100,
+    "PREFERENCES_FRAME_INDEX": 92,
+    "RVA_PREFERENCES_IMAGE_FROM_MEMORY": 11386548,
+    "RVA_PREFERENCES_SPEAKER_PNG": 94482704,
+    "PREFERENCES_SPEAKER_PNG_BYTES": 359,
+    "GLOBAL_ROOT_OWNER": 1016,
+    "GLOBAL_ROOT_VC": 2064,
+    "RVA_PREFERENCES_STD_STRING_CTOR": 60292768,
+    "RVA_PREFERENCES_TAB_CTOR": 60528824,
+    "RVA_PREFERENCES_TAB_DTOR": 60527920,
+    "RVA_PREFERENCES_TAB_REMOVE": 60542756,
+    "RVA_PREFERENCES_TAB_VTABLE": 116588004,
+    "RVA_LAUNCHER_OVERLAY_ADD": 60285840,
+    "RVA_LAUNCHER_OVERLAY_COMPLETE": 60282228,
+    "RVA_LAUNCHER_OVERLAY_DELETING": 60282436,
+    "RVA_LAUNCHER_OVERLAY_VTABLE": 116578304,
+    "RVA_GLOBAL_FILE_HANDLER": 24325312,
+    "RVA_GLOBAL_TARGET_FIXED": 24363152,
+    "RVA_GLOBAL_TARGET_DTOR": 24362784,
+    "RVA_GLOBAL_LOOKUP": 24328968,
+    "RVA_GLOBAL_FORMAT_MAPPING": 24367104,
+    "RVA_GLOBAL_TARGET_LABEL": 52931396,
+    "RVA_GLOBAL_SELECT_TARGET": 22078184,
+    "RVA_GLOBAL_SET_LEARN_INTENT": 22064108,
+    "RVA_GLOBAL_FILE_NAME": 24273008,
+    "RVA_GLOBAL_DUPLICATE_FILE": 22064488,
+    "RVA_GLOBAL_CREATE_FILE": 22071484,
+    "RVA_GLOBAL_EXPORT_FILE": 24314672,
+    "RVA_GLOBAL_SELECT_FILE": 22069184,
+    "RVA_GLOBAL_CLEAR_TARGET": 22064848,
+    "RVA_GLOBAL_NOTE_MESSAGE": 8425500,
+    "RVA_GLOBAL_CC_MESSAGE": 8425436,
+    "RVA_GLOBAL_PITCH_MESSAGE": 8425248,
+    "RVA_GLOBAL_MESSAGE_DTOR": 8420316,
+    "RVA_GLOBAL_MAPPING_CTOR": 24348784,
+    "RVA_GLOBAL_COMMIT_MAPPING": 24336416,
+    "RVA_GLOBAL_SET_CONTROL": 24331496,
+    "RVA_GLOBAL_SET_REVERSE": 24331816,
+    "RVA_GLOBAL_SIGNAL_DTOR": 36040276,
+    "RVA_GLOBAL_FREE_BLOCK": 4961792,
+    "RVA_GLOBAL_FILE_CTOR": 10179632,
+    "RVA_GLOBAL_USER_MIDI_DIRECTORY": 23626412,
+    "RVA_GLOBAL_CHOOSER_INITIAL_DIRECTORY": 23625116,
+    "RVA_GLOBAL_FILENAME": 9984696,
+    "RVA_GLOBAL_CHILD_FILE": 10179752,
+    "RVA_GLOBAL_FILE_EXISTS": 9947092,
+    "RVA_GLOBAL_FILE_EXISTS_AS_FILE": 9947152,
+    "RVA_GLOBAL_COPY_FILE": 10069160,
+    "RVA_GLOBAL_OPEN_MAPPING": 24367196,
+    "RVA_GLOBAL_REGISTER_MAPPING": 24296028,
+    "RVA_GLOBAL_SELECT_HANDLER_FILE": 24319720,
+    "RVA_GLOBAL_RELEASE_CONTROL": 13392948,
+    "VPTR_GLOBAL_FILE": 115290548,
+    "VPTR_GLOBAL_CHOOSER": 115310124,
+    "RVA_GLOBAL_CHOOSER_OPEN": 31467904
+  },
+  "sites": [
+    {
+      "old_address": "0x3667a94",
+      "address": "0x39821b0",
+      "bytes": "50709de5a72100e3",
+      "name": "Preferences insertion"
+    },
+    {
+      "old_address": "0x3663ac8",
+      "address": "0x397dd08",
+      "bytes": "0030a0e30110a0e3",
+      "name": "launcher overlay construction"
+    },
+    {
+      "old_address": "0x34560dc",
+      "address": "0x376a6cc",
+      "bytes": "2cd08de2d040cde1",
+      "name": "launcher outer Page after layout and child rebuilds"
+    },
+    {
+      "old_address": "0xe40628",
+      "address": "0x100402c",
+      "bytes": "4800a0e3105884e5",
+      "name": "Global MIDI Learn owner/view-controller capture"
+    }
+  ],
+  "pointers": [
+    {
+      "slot": "0x6de3f64",
+      "target": "0xc900e0",
+      "name": "N4juce7ListBox12RowComponentE slot 5"
+    },
+    {
+      "slot": "0x6de3f6c",
+      "target": "0xc903d0",
+      "name": "N4juce7ListBox12RowComponentE slot 7"
+    },
+    {
+      "slot": "0x6de27b0",
+      "target": "0xa59d6c",
+      "name": "NativeImageType create"
+    },
+    {
+      "slot": "0x6de258c",
+      "target": "0xadfd94",
+      "name": "SoftwarePixelData bitmap"
+    },
+    {
+      "slot": "0x6de257c",
+      "target": "0xae0184",
+      "name": "SoftwarePixelData D0"
+    },
+    {
+      "slot": "0x6de7024",
+      "target": "0xbc19a8",
+      "name": "TextButton down"
+    },
+    {
+      "slot": "0x6de7028",
+      "target": "0xbcb8f0",
+      "name": "TextButton drag"
+    },
+    {
+      "slot": "0x6de702c",
+      "target": "0xbec498",
+      "name": "TextButton up"
+    },
+    {
+      "slot": "0x6de70c8",
+      "target": "0xb53ba8",
+      "name": "TextButton clicked"
+    },
+    {
+      "slot": "0x6de70cc",
+      "target": "0xb53c20",
+      "name": "TextButton modifier"
+    },
+    {
+      "slot": "0x6de70d0",
+      "target": "0xba9504",
+      "name": "TextButton paintButton"
+    },
+    {
+      "slot": "0x6de55e0",
+      "target": "0xc00fd0",
+      "name": "Component D1"
+    },
+    {
+      "slot": "0x6de55e4",
+      "target": "0xc01420",
+      "name": "Component D0"
+    },
+    {
+      "slot": "0x6e23e00",
+      "target": "0x6e239b0",
+      "name": "ListBoxModel typeinfo"
+    },
+    {
+      "slot": "0x6e23e1c",
+      "target": "0xb543f8",
+      "name": "ListBoxModel doubleclick"
+    },
+    {
+      "slot": "0x6e23e20",
+      "target": "0xb53c08",
+      "name": "ListBoxModel background"
+    },
+    {
+      "slot": "0x6e23e28",
+      "target": "0xb53bb0",
+      "name": "ListBoxModel delete"
+    },
+    {
+      "slot": "0x6e23e2c",
+      "target": "0xb53bb0",
+      "name": "ListBoxModel return"
+    },
+    {
+      "slot": "0x6e23e30",
+      "target": "0xb53ba8",
+      "name": "ListBoxModel scroll"
+    },
+    {
+      "slot": "0x6e23e34",
+      "target": "0xb56230",
+      "name": "ListBoxModel drag"
+    },
+    {
+      "slot": "0x6e23e38",
+      "target": "0xb553bc",
+      "name": "ListBoxModel tooltip"
+    },
+    {
+      "slot": "0x6e23e3c",
+      "target": "0xb54cd4",
+      "name": "ListBoxModel cursor"
+    },
+    {
+      "slot": "0x6de3fb8",
+      "target": "0xc4f8e4",
+      "name": "N4juce7ListBox12RowComponentE slot 26"
+    },
+    {
+      "slot": "0x6de87ac",
+      "target": "0xbb5cf4",
+      "name": "N4juce5LabelE slot 26"
+    },
+    {
+      "slot": "0x6dea3b0",
+      "target": "0xc311e0",
+      "name": "N4juce6SliderE slot 7"
+    },
+    {
+      "slot": "0x6de424c",
+      "target": "0xc79cd0",
+      "name": "N4juce6Slider5PimplE slot 2"
+    },
+    {
+      "slot": "0x6de2940",
+      "target": "0xc50318",
+      "name": "N4juce28StandardCachedComponentImageE slot 5"
+    },
+    {
+      "slot": "0x6de5d4c",
+      "target": "0xba94fc",
+      "name": "N4juce14LookAndFeel_V2E slot 5"
+    },
+    {
+      "slot": "0x6feca98",
+      "target": "0xc4f77c",
+      "name": "Slider listener start GOT comparison"
+    },
+    {
+      "slot": "0x6feca94",
+      "target": "0xc4f780",
+      "name": "Slider listener end GOT comparison"
+    },
+    {
+      "slot": "0x6fec81c",
+      "target": "0xc50318",
+      "name": "StandardCachedComponentImage slot5 GOT comparison"
+    },
+    {
+      "slot": "0x6df31c4",
+      "target": "0x1726070",
+      "name": "XmmFile consumed slot 4"
+    },
+    {
+      "slot": "0x6df7e34",
+      "target": "0x1e02980",
+      "name": "SavePathProvider consumed slot 2"
+    },
+    {
+      "slot": "0x6f2fdec",
+      "target": "0x39b9530",
+      "name": "NotImplementedTab D1"
+    },
+    {
+      "slot": "0x6f2fdf0",
+      "target": "0x39b96a4",
+      "name": "NotImplementedTab D0"
+    },
+    {
+      "slot": "0x6f2fdf4",
+      "target": "0x39ccef0",
+      "name": "NotImplementedTab active"
+    },
+    {
+      "slot": "0x6f2d808",
+      "target": "0x397d574",
+      "name": "TouchModeMenuOverlay D1"
+    },
+    {
+      "slot": "0x6f2d80c",
+      "target": "0x397d644",
+      "name": "TouchModeMenuOverlay D0"
+    }
+  ],
+  "words": [
+    {
+      "address": "0xb683f8",
+      "word": "0xe58d2004",
+      "name": "setColour argument/property/virtual ABI"
+    },
+    {
+      "address": "0xb68410",
+      "word": "0xe1a04000",
+      "name": "setColour argument/property/virtual ABI"
+    },
+    {
+      "address": "0xb68414",
+      "word": "0xe2805058",
+      "name": "setColour argument/property/virtual ABI"
+    },
+    {
+      "address": "0xb684c4",
+      "word": "0xe59330a8",
+      "name": "setColour argument/property/virtual ABI"
+    },
+    {
+      "address": "0xbd72cc",
+      "word": "0xe1a04000",
+      "name": "Component bounds"
+    },
+    {
+      "address": "0xbd72d0",
+      "word": "0xe5900018",
+      "name": "Component bounds"
+    },
+    {
+      "address": "0xbd72dc",
+      "word": "0xe5940010",
+      "name": "Component bounds"
+    },
+    {
+      "address": "0xbd7334",
+      "word": "0xe2843010",
+      "name": "Component bounds"
+    },
+    {
+      "address": "0xbd7338",
+      "word": "0xf4038a8f",
+      "name": "Component bounds"
+    },
+    {
+      "address": "0xbf48b4",
+      "word": "0xe591000c",
+      "name": "Component children/always-on-top ordering"
+    },
+    {
+      "address": "0xbf48e8",
+      "word": "0xe586500c",
+      "name": "Component children/always-on-top ordering"
+    },
+    {
+      "address": "0xbf48f4",
+      "word": "0xe5950028",
+      "name": "Component children/always-on-top ordering"
+    },
+    {
+      "address": "0xbf48f8",
+      "word": "0xe5957030",
+      "name": "Component children/always-on-top ordering"
+    },
+    {
+      "address": "0xbf48f0",
+      "word": "0xe5d63069",
+      "name": "Component children/always-on-top ordering"
+    },
+    {
+      "address": "0xbf48fc",
+      "word": "0xe3130001",
+      "name": "Component children/always-on-top ordering"
+    },
+    {
+      "address": "0xbf4924",
+      "word": "0xe5dcc069",
+      "name": "Component children/always-on-top ordering"
+    },
+    {
+      "address": "0xbf4928",
+      "word": "0xe31c0001",
+      "name": "Component children/always-on-top ordering"
+    },
+    {
+      "address": "0xbf4940",
+      "word": "0xe595202c",
+      "name": "Component children/always-on-top ordering"
+    },
+    {
+      "address": "0xbf4968",
+      "word": "0xe5857030",
+      "name": "Component children/always-on-top ordering"
+    },
+    {
+      "address": "0xbf14b4",
+      "word": "0xe1a05001",
+      "name": "Component on-top bit"
+    },
+    {
+      "address": "0xbf14c0",
+      "word": "0xe5d03069",
+      "name": "Component on-top bit"
+    },
+    {
+      "address": "0xbf14dc",
+      "word": "0xe2033001",
+      "name": "Component on-top bit"
+    },
+    {
+      "address": "0xbf154c",
+      "word": "0xe7c03015",
+      "name": "Component on-top bit"
+    },
+    {
+      "address": "0xbf1554",
+      "word": "0xe5c43069",
+      "name": "Component on-top bit"
+    },
+    {
+      "address": "0xba937c",
+      "word": "0xe5954018",
+      "name": "TextButton label/bounds"
+    },
+    {
+      "address": "0xba9380",
+      "word": "0xe595801c",
+      "name": "TextButton label/bounds"
+    },
+    {
+      "address": "0xba9410",
+      "word": "0xe28510a8",
+      "name": "TextButton label/bounds"
+    },
+    {
+      "address": "0xc4f8e4",
+      "word": "0xe5903074",
+      "name": "Row paint callback ABI"
+    },
+    {
+      "address": "0xc4f8ec",
+      "word": "0xe5930078",
+      "name": "Row paint callback ABI"
+    },
+    {
+      "address": "0xc4f91c",
+      "word": "0xe591400c",
+      "name": "Row paint callback ABI"
+    },
+    {
+      "address": "0xc4f920",
+      "word": "0xe59c3018",
+      "name": "Row paint callback ABI"
+    },
+    {
+      "address": "0xc4f924",
+      "word": "0xe59c107c",
+      "name": "Row paint callback ABI"
+    },
+    {
+      "address": "0xc4f928",
+      "word": "0xe12fff34",
+      "name": "Row paint callback ABI"
+    },
+    {
+      "address": "0xc79d54",
+      "word": "0xe5943014",
+      "name": "Slider value listener ABI"
+    },
+    {
+      "address": "0xc79d58",
+      "word": "0xe594100c",
+      "name": "Slider value listener ABI"
+    },
+    {
+      "address": "0xc79d64",
+      "word": "0xe5933008",
+      "name": "Slider value listener ABI"
+    },
+    {
+      "address": "0xc79d68",
+      "word": "0xe12fff33",
+      "name": "Slider value listener ABI"
+    },
+    {
+      "address": "0x941e0c",
+      "word": "0xe593305c",
+      "name": "NamedValue entry virtual payload release"
+    },
+    {
+      "address": "0x941e14",
+      "word": "0xe12fff33",
+      "name": "NamedValue entry virtual payload release"
+    },
+    {
+      "address": "0x96884c",
+      "word": "0xe3a00001",
+      "name": "Native time ID1"
+    },
+    {
+      "address": "0x3982128",
+      "word": "0xe59d1064",
+      "name": "tab stack signal +64"
+    },
+    {
+      "address": "0x398214c",
+      "word": "0xe59d105c",
+      "name": "tab index +58"
+    },
+    {
+      "address": "0x3982198",
+      "word": "0xe58d305c",
+      "name": "native index write +58"
+    },
+    {
+      "address": "0x39821b0",
+      "word": "0xe59d7050",
+      "name": "final tab label +4c"
+    },
+    {
+      "address": "0x1003fd0",
+      "word": "0xe59473f8",
+      "name": "root Global owner +3e8"
+    },
+    {
+      "address": "0x1004030",
+      "word": "0xe5845810",
+      "name": "root Global VC +800"
+    },
+    {
+      "address": "0x3042054",
+      "word": "0xe3001103",
+      "name": "Component setColour caller register/ID/ARGB argument"
+    },
+    {
+      "address": "0x3042058",
+      "word": "0xe3401100",
+      "name": "Component setColour caller register/ID/ARGB argument"
+    },
+    {
+      "address": "0x304205c",
+      "word": "0xe59d2004",
+      "name": "Component setColour caller register/ID/ARGB argument"
+    },
+    {
+      "address": "0x3042060",
+      "word": "0xe1a00004",
+      "name": "Component setColour caller register/ID/ARGB argument"
+    },
+    {
+      "address": "0x3042068",
+      "word": "0xe3001102",
+      "name": "Component setColour caller register/ID/ARGB argument"
+    },
+    {
+      "address": "0x304206c",
+      "word": "0xe3401100",
+      "name": "Component setColour caller register/ID/ARGB argument"
+    },
+    {
+      "address": "0x3042070",
+      "word": "0xe59d2000",
+      "name": "Component setColour caller register/ID/ARGB argument"
+    },
+    {
+      "address": "0x3042074",
+      "word": "0xe1a00004",
+      "name": "Component setColour caller register/ID/ARGB argument"
+    },
+    {
+      "address": "0x304207c",
+      "word": "0xe3a01c01",
+      "name": "Component setColour caller register/ID/ARGB argument"
+    },
+    {
+      "address": "0x3042080",
+      "word": "0xe3401100",
+      "name": "Component setColour caller register/ID/ARGB argument"
+    },
+    {
+      "address": "0x3042084",
+      "word": "0xe59d2024",
+      "name": "Component setColour caller register/ID/ARGB argument"
+    },
+    {
+      "address": "0x3042088",
+      "word": "0xe1a00004",
+      "name": "Component setColour caller register/ID/ARGB argument"
+    },
+    {
+      "address": "0x3042090",
+      "word": "0xe3001101",
+      "name": "Component setColour caller register/ID/ARGB argument"
+    },
+    {
+      "address": "0x3042094",
+      "word": "0xe3401100",
+      "name": "Component setColour caller register/ID/ARGB argument"
+    },
+    {
+      "address": "0x3042098",
+      "word": "0xe59d2020",
+      "name": "Component setColour caller register/ID/ARGB argument"
+    },
+    {
+      "address": "0x304209c",
+      "word": "0xe1a00004",
+      "name": "Component setColour caller register/ID/ARGB argument"
+    },
+    {
+      "address": "0xb5a83c",
+      "word": "0xeeb20a0c",
+      "name": "Graphics integer fitted-text argument placement"
+    },
+    {
+      "address": "0xb5a840",
+      "word": "0xe1a00005",
+      "name": "Graphics integer fitted-text argument placement"
+    },
+    {
+      "address": "0xb5a858",
+      "word": "0xe2841e19",
+      "name": "Graphics integer fitted-text argument placement"
+    },
+    {
+      "address": "0xb5a85c",
+      "word": "0xe58dc008",
+      "name": "Graphics integer fitted-text argument placement"
+    },
+    {
+      "address": "0xb5a86c",
+      "word": "0xe58d300c",
+      "name": "Graphics integer fitted-text argument placement"
+    },
+    {
+      "address": "0x8fd19c",
+      "word": "0xe1a00005",
+      "name": "Graphics fillAll receiver"
+    },
+    {
+      "address": "0x376a610",
+      "word": "0xe1c52cd8",
+      "name": "launcher outer Page iterator/epilogue"
+    },
+    {
+      "address": "0x376a6b0",
+      "word": "0xe1c54cd8",
+      "name": "launcher outer Page iterator/epilogue"
+    },
+    {
+      "address": "0x376a6bc",
+      "word": "0xe4940008",
+      "name": "launcher outer Page iterator/epilogue"
+    },
+    {
+      "address": "0x376a6c4",
+      "word": "0xe1550004",
+      "name": "launcher outer Page iterator/epilogue"
+    },
+    {
+      "address": "0x376a6c8",
+      "word": "0x1afffffb",
+      "name": "launcher outer Page iterator/epilogue"
+    },
+    {
+      "address": "0x376a6cc",
+      "word": "0xe28dd02c",
+      "name": "launcher outer Page iterator/epilogue"
+    },
+    {
+      "address": "0x376a6d0",
+      "word": "0xe1cd40d0",
+      "name": "launcher outer Page iterator/epilogue"
+    },
+    {
+      "address": "0x376a6d4",
+      "word": "0xe28dd008",
+      "name": "launcher outer Page iterator/epilogue"
+    },
+    {
+      "address": "0x376c42c",
+      "word": "0xe1a05000",
+      "name": "launcher child wrapper receiver"
+    },
+    {
+      "address": "0x376bffc",
+      "word": "0xe1a04000",
+      "name": "launcher native mode-vector and paired children"
+    },
+    {
+      "address": "0x376c068",
+      "word": "0xe1cd21d8",
+      "name": "launcher native mode-vector and paired children"
+    },
+    {
+      "address": "0x376c06c",
+      "word": "0xe0433002",
+      "name": "launcher native mode-vector and paired children"
+    },
+    {
+      "address": "0x376c070",
+      "word": "0xe3530000",
+      "name": "launcher native mode-vector and paired children"
+    },
+    {
+      "address": "0x376c11c",
+      "word": "0xe7927108",
+      "name": "launcher native mode-vector and paired children"
+    },
+    {
+      "address": "0x376c14c",
+      "word": "0xe3a00f46",
+      "name": "launcher native mode-vector and paired children"
+    },
+    {
+      "address": "0x36caab0",
+      "word": "0xe2845e11",
+      "name": "silent Label native arguments"
+    },
+    {
+      "address": "0x36caadc",
+      "word": "0xe3a02000",
+      "name": "silent Label native arguments"
+    },
+    {
+      "address": "0x36caae0",
+      "word": "0xe1a00005",
+      "name": "silent Label native arguments"
+    },
+    {
+      "address": "0x2ed95a8",
+      "word": "0xe2850d52",
+      "name": "silent Slider native arguments"
+    },
+    {
+      "address": "0x2ed95ac",
+      "word": "0xe3a01000",
+      "name": "silent Slider native arguments"
+    },
+    {
+      "address": "0x2ed95b0",
+      "word": "0xe280002c",
+      "name": "silent Slider native arguments"
+    },
+    {
+      "address": "0x2ed95b4",
+      "word": "0xe5933010",
+      "name": "silent Slider native arguments"
+    },
+    {
+      "address": "0x2ed95b8",
+      "word": "0xed930a06",
+      "name": "silent Slider native arguments"
+    },
+    {
+      "address": "0x2ed95bc",
+      "word": "0xeeb70ac0",
+      "name": "silent Slider native arguments"
+    },
+    {
+      "address": "0x3a76920",
+      "word": "0xeeb20a00",
+      "name": "Viewport native enabled/threshold arguments"
+    },
+    {
+      "address": "0x3a76924",
+      "word": "0xe5940144",
+      "name": "Viewport native enabled/threshold arguments"
+    },
+    {
+      "address": "0x3a76928",
+      "word": "0xe3a01001",
+      "name": "Viewport native enabled/threshold arguments"
+    }
+  ],
+  "branches": [
+    {
+      "address": "0xbf1580",
+      "target": "0xbe7c44",
+      "name": "always-on-top toFront"
+    },
+    {
+      "address": "0xbf1594",
+      "target": "0xb67c54",
+      "name": "always-on-top hierarchy"
+    },
+    {
+      "address": "0xba95dc",
+      "target": "0xba9294",
+      "name": "TextButton native label fallback"
+    },
+    {
+      "address": "0xc01200",
+      "target": "0x942044",
+      "name": "Component property array destruction"
+    },
+    {
+      "address": "0x968868",
+      "target": "0x4bc410",
+      "name": "time clock import"
+    },
+    {
+      "address": "0x9688e0",
+      "target": "0x4bb69c",
+      "name": "time int64 division"
+    },
+    {
+      "address": "0x9a9b74",
+      "target": "0x9a4c50",
+      "name": "Identifier pool intern"
+    },
+    {
+      "address": "0xc312a8",
+      "target": "0xc79ed4",
+      "name": "Slider mouse-up drag-end"
+    },
+    {
+      "address": "0x3042064",
+      "target": "0x341e110",
+      "name": "Component setColour caller through observed veneer"
+    },
+    {
+      "address": "0x3042078",
+      "target": "0x341e110",
+      "name": "Component setColour caller through observed veneer"
+    },
+    {
+      "address": "0x304208c",
+      "target": "0x341e110",
+      "name": "Component setColour caller through observed veneer"
+    },
+    {
+      "address": "0x30420a0",
+      "target": "0x341e110",
+      "name": "Component setColour caller through observed veneer"
+    },
+    {
+      "address": "0xb5a838",
+      "target": "0xa7aeb0",
+      "name": "paint Graphics setColour"
+    },
+    {
+      "address": "0xb5a844",
+      "target": "0xa7b728",
+      "name": "paint Graphics setFont"
+    },
+    {
+      "address": "0xb5a884",
+      "target": "0xad7230",
+      "name": "paint Graphics drawFittedText"
+    },
+    {
+      "address": "0x8fd1a0",
+      "target": "0xa7bcec",
+      "name": "paint Graphics fillAll"
+    },
+    {
+      "address": "0x376a6c0",
+      "target": "0x376c400",
+      "name": "outer layout invokes child wrapper"
+    },
+    {
+      "address": "0x376c444",
+      "target": "0x376bfc4",
+      "name": "wrapper invokes child rebuild"
+    },
+    {
+      "address": "0x376c064",
+      "target": "0x3817fb4",
+      "name": "rebuild obtains native mode vector via new veneer"
+    },
+    {
+      "address": "0x376c148",
+      "target": "0x3819390",
+      "name": "rebuild creates paired tile"
+    },
+    {
+      "address": "0x376c150",
+      "target": "0x38149d8",
+      "name": "rebuild allocates companion"
+    },
+    {
+      "address": "0x36cc15c",
+      "target": "0x3814a74",
+      "name": "stock Label constructor"
+    },
+    {
+      "address": "0x36cc400",
+      "target": "0x3814ad4",
+      "name": "stock Label justification"
+    },
+    {
+      "address": "0x36cc410",
+      "target": "0x38161b4",
+      "name": "stock Label interception"
+    },
+    {
+      "address": "0x36caae4",
+      "target": "0x3814e4c",
+      "name": "stock Label silent update"
+    },
+    {
+      "address": "0x2ed95c0",
+      "target": "0x302a29c",
+      "name": "stock Slider silent value"
+    },
+    {
+      "address": "0x3a7692c",
+      "target": "0x3c0d188",
+      "name": "stock Viewport drag enable"
+    },
+    {
+      "address": "0x33d25e8",
+      "target": "0x341edc4",
+      "name": "stock embedded ListBox constructor"
+    },
+    {
+      "address": "0x33d263c",
+      "target": "0x341edd0",
+      "name": "stock embedded model"
+    },
+    {
+      "address": "0xadc998",
+      "target": "0xa59d6c",
+      "name": "stock hidden Image create"
+    },
+    {
+      "address": "0xadc9b4",
+      "target": "0xa5cc7c",
+      "name": "stock Image release"
+    },
+    {
+      "address": "0xb56620",
+      "target": "0xa7e7dc",
+      "name": "stock Image drawing"
+    },
+    {
+      "address": "0xb57014",
+      "target": "0xa7e7dc",
+      "name": "stock cached Image drawing"
+    }
+  ],
+  "veneers": [
+    {
+      "address": "0x341e110",
+      "target": "0xb683e8",
+      "name": "stock Component setColour"
+    },
+    {
+      "address": "0x3814a74",
+      "target": "0xc0c7a0",
+      "name": "stock Label constructor"
+    },
+    {
+      "address": "0x3814ad4",
+      "target": "0xbbecd4",
+      "name": "stock Label justification"
+    },
+    {
+      "address": "0x38161b4",
+      "target": "0xb67af4",
+      "name": "stock Component interception"
+    },
+    {
+      "address": "0x3814e4c",
+      "target": "0xc3b61c",
+      "name": "stock silent Label text"
+    },
+    {
+      "address": "0x302a29c",
+      "target": "0xc427ac",
+      "name": "stock silent Slider value new veneer"
+    },
+    {
+      "address": "0x3c0d188",
+      "target": "0xbb88ac",
+      "name": "stock Viewport drag enable"
+    },
+    {
+      "address": "0x341edc4",
+      "target": "0xc14568",
+      "name": "stock embedded ListBox constructor"
+    },
+    {
+      "address": "0x341edd0",
+      "target": "0xbf66dc",
+      "name": "stock embedded ListBox model"
+    },
+    {
+      "address": "0x3817fb4",
+      "target": "0xef1688",
+      "name": "launcher mode-list getter new veneer"
+    }
+  ],
+  "target_identity": {
+    "target_bytes": 12,
+    "target_id_offset": 0,
+    "target_fixed": 24363152,
+    "target_getter": 24364648,
+    "stock_getter_call": 52925300,
+    "stock_getter_to_label_argument": 52925304,
+    "stock_label_call": 52925312,
+    "collection_key_getter_calls": [
+      24325432,
+      24325444
+    ],
+    "selected_property": 22078184,
+    "ce_to_native": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        17,
+        17
+      ],
+      [
+        18,
+        18
+      ],
+      [
+        19,
+        19
+      ],
+      [
+        20,
+        20
+      ],
+      [
+        21,
+        21
+      ],
+      [
+        22,
+        22
+      ],
+      [
+        23,
+        23
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        25,
+        25
+      ],
+      [
+        26,
+        26
+      ],
+      [
+        27,
+        27
+      ],
+      [
+        28,
+        28
+      ],
+      [
+        29,
+        29
+      ],
+      [
+        30,
+        30
+      ],
+      [
+        31,
+        31
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        33,
+        33
+      ],
+      [
+        34,
+        34
+      ],
+      [
+        35,
+        35
+      ],
+      [
+        36,
+        36
+      ],
+      [
+        37,
+        37
+      ],
+      [
+        38,
+        38
+      ],
+      [
+        39,
+        39
+      ],
+      [
+        40,
+        40
+      ],
+      [
+        41,
+        41
+      ],
+      [
+        42,
+        42
+      ],
+      [
+        43,
+        43
+      ],
+      [
+        44,
+        44
+      ],
+      [
+        45,
+        45
+      ],
+      [
+        46,
+        46
+      ],
+      [
+        47,
+        47
+      ],
+      [
+        48,
+        48
+      ],
+      [
+        49,
+        49
+      ],
+      [
+        50,
+        50
+      ],
+      [
+        51,
+        51
+      ],
+      [
+        52,
+        52
+      ],
+      [
+        53,
+        53
+      ],
+      [
+        54,
+        54
+      ],
+      [
+        55,
+        55
+      ],
+      [
+        56,
+        56
+      ],
+      [
+        57,
+        57
+      ],
+      [
+        58,
+        58
+      ],
+      [
+        59,
+        59
+      ],
+      [
+        60,
+        60
+      ],
+      [
+        61,
+        61
+      ],
+      [
+        62,
+        62
+      ],
+      [
+        63,
+        63
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        65,
+        65
+      ],
+      [
+        66,
+        66
+      ],
+      [
+        67,
+        67
+      ],
+      [
+        68,
+        68
+      ],
+      [
+        69,
+        69
+      ],
+      [
+        70,
+        70
+      ],
+      [
+        71,
+        71
+      ],
+      [
+        72,
+        72
+      ],
+      [
+        73,
+        73
+      ],
+      [
+        74,
+        74
+      ],
+      [
+        75,
+        75
+      ],
+      [
+        76,
+        76
+      ],
+      [
+        77,
+        77
+      ],
+      [
+        78,
+        78
+      ],
+      [
+        79,
+        79
+      ],
+      [
+        80,
+        80
+      ],
+      [
+        81,
+        81
+      ],
+      [
+        82,
+        82
+      ],
+      [
+        83,
+        83
+      ],
+      [
+        84,
+        84
+      ],
+      [
+        85,
+        85
+      ],
+      [
+        86,
+        86
+      ],
+      [
+        87,
+        87
+      ],
+      [
+        88,
+        88
+      ],
+      [
+        89,
+        89
+      ],
+      [
+        90,
+        90
+      ],
+      [
+        91,
+        91
+      ],
+      [
+        92,
+        92
+      ],
+      [
+        93,
+        93
+      ],
+      [
+        94,
+        94
+      ],
+      [
+        95,
+        95
+      ],
+      [
+        96,
+        96
+      ],
+      [
+        97,
+        97
+      ],
+      [
+        98,
+        98
+      ],
+      [
+        99,
+        99
+      ],
+      [
+        100,
+        100
+      ],
+      [
+        101,
+        101
+      ],
+      [
+        102,
+        102
+      ],
+      [
+        103,
+        103
+      ],
+      [
+        104,
+        104
+      ],
+      [
+        105,
+        105
+      ],
+      [
+        106,
+        106
+      ],
+      [
+        107,
+        107
+      ],
+      [
+        108,
+        108
+      ],
+      [
+        109,
+        109
+      ],
+      [
+        110,
+        110
+      ],
+      [
+        111,
+        111
+      ],
+      [
+        112,
+        112
+      ],
+      [
+        113,
+        113
+      ],
+      [
+        114,
+        114
+      ],
+      [
+        115,
+        115
+      ],
+      [
+        116,
+        116
+      ],
+      [
+        117,
+        117
+      ],
+      [
+        118,
+        119
+      ],
+      [
+        119,
+        120
+      ]
+    ],
+    "native_excluded": 118,
+    "native_default": 121,
+    "native_assignable": 122,
+    "proof": "Native fixed-target constructor, label getter, collection-key calls and selected Target property retain the existing CE-to-native target identity mapping.",
+    "target_id_store_pc": 24363160,
+    "native_fixed_ctor_words": [
+      4072669200,
+      3785371648,
+      3833794564,
+      4098033551,
+      3778019102
+    ]
+  },
+  "baseline_coverage": {
+    "mapped_rows": 159,
+    "unresolved": []
+  },
+  "shared_signal_destructor": "0x225ee54"
+}

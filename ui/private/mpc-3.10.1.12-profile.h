@@ -1,0 +1,86 @@
+#ifndef MPCLEARN_UI_MPC_3_10_1_12_PROFILE_H
+#define MPCLEARN_UI_MPC_3_10_1_12_PROFILE_H
+
+/* Exact 3.10.1.12 Gen1 private host ABI. Coordinates and consumed layouts are traced
+ * through RTTI constructors/destructors, actual callback dispatch, and native
+ * branch/literal expressions. Exact admission is owned by native-preferences-prepare.py.
+ * Allocator entries are observed veneers to named ELF imports. ListRow is
+ * already a vptr; the other table coordinates name their eight-byte headers.
+ * Sizes and table lengths below are unchanged by measured native evidence.
+ * Private host ABI profile. Consumers admit the exact executable before
+ * passing its load bias to the toolkit. Public screens never include this. */
+#define MPC_UI_PROFILE_MPC_3_10_1_12 0x030a010cu
+#define MPC_UI_PROFILE_MPC_SHA256 \
+    "06cf5baa640c4550c2a831ce2828a852247d20a9bb385c55146e5b2baaef086f"
+
+#define MPC_UI_RVA_ALLOCATE 0x038149d8u
+#define MPC_UI_RVA_SIZED_DELETE 0x03814a20u
+#define MPC_UI_RVA_STRING_CTOR 0x0098fe98u
+#define MPC_UI_RVA_STRING_DTOR 0x00940bc0u
+#define MPC_UI_RVA_SET_COLOUR 0x00b683e8u
+#define MPC_UI_RVA_BUTTON_CTOR 0x00c01934u
+#define MPC_UI_RVA_BUTTON_DTOR 0x00c10628u
+#define MPC_UI_RVA_LABEL_CTOR 0x00c0c7a0u
+#define MPC_UI_RVA_LABEL_DTOR 0x00c0c0f4u
+#define MPC_UI_RVA_LABEL_SET_TEXT 0x00c3b61cu
+#define MPC_UI_RVA_LABEL_SET_JUSTIFICATION 0x00bbecd4u
+#define MPC_UI_RVA_COMPONENT_SET_INTERCEPTS_MOUSE 0x00b67af4u
+#define MPC_UI_RVA_LIST_CTOR 0x00c14568u
+#define MPC_UI_RVA_LIST_DTOR 0x00c05680u
+#define MPC_UI_RVA_LIST_SET_MODEL 0x00bf66dcu
+#define MPC_UI_RVA_LIST_UPDATE_CONTENT 0x00bf5e08u
+#define MPC_UI_RVA_LIST_SET_ROW_HEIGHT 0x00bf6354u
+#define MPC_UI_RVA_LIST_SELECT_ROW 0x00c29a10u
+#define MPC_UI_RVA_LIST_GET_VIEWPORT 0x00b960b8u
+#define MPC_UI_RVA_LIST_SELECT_ON_DOWN 0x00b95ff4u
+#define MPC_UI_RVA_COMPONENT_ADD_MOUSE_LISTENER 0x00b68c58u
+#define MPC_UI_RVA_COMPONENT_REMOVE_MOUSE_LISTENER 0x00b68e6cu
+#define MPC_UI_RVA_MOUSE_EVENT_RELATIVE 0x00bc9e98u
+#define MPC_UI_RVA_LIST_ROW_VTABLE 0x06de3f50u
+#define MPC_UI_RVA_VIEWPORT_SET_DRAG 0x00bb88acu
+#define MPC_UI_RVA_SLIDER_CTOR 0x00c418dcu
+#define MPC_UI_RVA_SLIDER_DTOR 0x00c30d20u
+#define MPC_UI_RVA_SLIDER_SET_STYLE 0x00c41560u
+#define MPC_UI_RVA_SLIDER_SET_RANGE 0x00c4298cu
+#define MPC_UI_RVA_SLIDER_SET_TEXT_BOX 0x00c414a8u
+#define MPC_UI_RVA_SLIDER_ADD_LISTENER 0x00b968f4u
+#define MPC_UI_RVA_SLIDER_REMOVE_LISTENER 0x00b969e8u
+#define MPC_UI_RVA_SLIDER_GET_VALUE 0x00b96d90u
+#define MPC_UI_RVA_SLIDER_SET_VALUE 0x00c427acu
+#define MPC_UI_RVA_ADD_CHILD 0x00bf48acu
+#define MPC_UI_RVA_REMOVE_CHILD 0x00bf4848u
+#define MPC_UI_RVA_SET_BOUNDS 0x00bd72c8u
+#define MPC_UI_RVA_SET_VISIBLE 0x00bedf44u
+#define MPC_UI_RVA_SET_ALWAYS_ON_TOP 0x00bf14b0u
+#define MPC_UI_RVA_SET_TOGGLE 0x00bea65cu
+#define MPC_UI_RVA_REPAINT 0x00bbdea0u
+#define MPC_UI_RVA_GRAPHICS_SET_COLOUR 0x00a7aeb0u
+#define MPC_UI_RVA_GRAPHICS_SET_FONT 0x00a7b728u
+#define MPC_UI_RVA_GRAPHICS_FILL_ALL 0x00a7bcecu
+#define MPC_UI_RVA_GRAPHICS_DRAW_FITTED_TEXT 0x00ad7230u
+#define MPC_UI_RVA_BUTTON_VTABLE 0x06de7008u
+#define MPC_UI_RVA_LIST_MODEL_VTABLE 0x06e23dfcu
+#define MPC_UI_RVA_IMAGE_CREATE 0x00a59d6cu
+#define MPC_UI_RVA_IMAGE_BITMAP 0x00adfd94u
+#define MPC_UI_RVA_IMAGE_RELEASE 0x00a5cc7cu
+#define MPC_UI_RVA_GRAPHICS_DRAW_IMAGE 0x00a7e7dcu
+#define MPC_UI_RVA_IMAGE_TYPE_VTABLE 0x06de27a0u
+#define MPC_UI_RVA_SOFTWARE_PIXEL_VTABLE 0x06de2570u
+#define MPC_UI_RVA_TEXT_SESSION_CTOR 0x0182af0cu
+#define MPC_UI_RVA_TEXT_OPEN 0x0182b254u
+#define MPC_UI_RVA_TEXT_CLOSE 0x0182b5bcu
+#define MPC_UI_RVA_STRING_ASSIGN 0x00954b00u
+#define MPC_UI_RVA_STRING_UTF8 0x009622d4u
+
+#define MPC_UI_BUTTON_BYTES 0x100u
+#define MPC_UI_LABEL_BYTES 0x100u
+#define MPC_UI_BUTTON_VTABLE_BYTES 212u
+#define MPC_UI_LIST_BYTES 0xacu
+#define MPC_UI_SLIDER_BYTES 0xccu
+#define MPC_UI_LIST_MODEL_VTABLE_BYTES 68u
+#define MPC_UI_LIST_BACKGROUND_COLOUR_ID 0x01002800
+#define MPC_UI_LABEL_BACKGROUND_COLOUR_ID 0x01000280
+#define MPC_UI_LABEL_TEXT_COLOUR_ID 0x01000281
+#define MPC_UI_LIST_DRAG_THRESHOLD 8.0f
+
+#endif

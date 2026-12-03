@@ -2,9 +2,18 @@
  * Keep the native call for every ordinal. Only worker zero gains eligibility
  * on all four cores, so it can leave the USB/host core when that core is busy. */
 #include <sched.h>
-/* Az01 vtable, its slot 7 and the slot's thunk; typeinfo, name, slot 6,
- * the thunk's branch word and the end of GNU_RELRO for each MPC profile. */
-#ifdef MODEL_FIRMWARE_310
+/* Az01 vtable, worker-init slot and its thunk, preceding slot, RTTI,
+ * and the end of GNU_RELRO for each MPC profile. */
+#if defined(MODEL_FIRMWARE_310112)
+#define WORKER_VTABLE 0x06e837b8u
+#define WORKER_SLOT 0x06e837e4u
+#define WORKER_METHOD 0x022ee7b8u
+#define WORKER_TYPEINFO 0x06e837a4u
+#define WORKER_NAME 0x0524e808u
+#define WORKER_PEER 0x022ee7b0u
+#define WORKER_BRANCH 0xea00cf88u
+#define WORKER_RELRO_END 0x0700c000u
+#elif defined(MODEL_FIRMWARE_310)
 #define WORKER_VTABLE 0x06d33240u
 #define WORKER_SLOT 0x06d3325cu
 #define WORKER_METHOD 0x022c88a8u
@@ -68,7 +77,7 @@ static int worker_affinity_install(uint32_t bias){
     *(const uint32_t*)(uintptr_t)(bias+WORKER_VTABLE-4)!=bias+WORKER_TYPEINFO||
     *(const uint32_t*)(uintptr_t)(bias+WORKER_TYPEINFO+4)!=bias+WORKER_NAME||
     memcmp((const void*)(uintptr_t)(bias+WORKER_NAME),"4Az01",6)||
-    *(const uint32_t*)(uintptr_t)(bias+WORKER_VTABLE+0x18)!=bias+WORKER_PEER||
+    *(const uint32_t*)(uintptr_t)(bias+WORKER_SLOT-4u)!=bias+WORKER_PEER||
     *(const uint32_t*)(uintptr_t)(bias+WORKER_METHOD)!=WORKER_BRANCH)return 0;
  worker_bias=bias;worker_process=getpid();
  worker_original=(WorkerAffinityMethod)(uintptr_t)(bias+WORKER_METHOD);

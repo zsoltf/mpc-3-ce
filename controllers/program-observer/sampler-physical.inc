@@ -86,8 +86,8 @@ static void sampler_physical_notify(unsigned message){
  if(component_sampler_feedback)component_sampler_feedback(message);
 #elif defined(NATIVE_PREFERENCES)
  uint32_t tmi=word(root+MODEL_ROOT_TMI);
- if(!typed(tmi,MODEL_TMI_VPTR)||tmi>UINT32_MAX-0x3724u||word(tmi+0x124u)!=root||word(tmi+0x128u)!=word(root+MODEL_ROOT_PAGES))return;
- uint32_t overlay=word(tmi+0x3720u);
+ if(!typed(tmi,MODEL_TMI_VPTR)||tmi>UINT32_MAX-(MODEL_TMI_SAMPLER_BANNER+4u)||word(tmi+0x124u)!=root||word(tmi+0x128u)!=word(root+MODEL_ROOT_PAGES))return;
+ uint32_t overlay=word(tmi+MODEL_TMI_SAMPLER_BANNER);
  if(!typed(overlay,MODEL_SAMPLER_BANNER_VPTR)||overlay>UINT32_MAX-0xa4u)return;
  native_sampler_banner(overlay,observer_image_bias,command_owner,message);
 #else

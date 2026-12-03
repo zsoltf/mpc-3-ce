@@ -8,10 +8,10 @@ static unsigned sampler_lifecycle_admit(unsigned,uint32_t,uint32_t,unsigned);
  * The persistent engine owns both recorder and SamplerMode. */
 static unsigned sampler_probe_current(uint32_t engine,uint32_t *recorder,uint32_t *mode){
 #if defined(MODEL_SAMPLER_PROBE) && defined(MODEL_FIRMWARE_310)
- if(!typed(engine,MODEL_ROOT_VPTR)||engine>UINT32_MAX-0x60cu)return C_NATIVE_MEMBERSHIP;
+ if(!typed(engine,MODEL_ROOT_VPTR)||engine>UINT32_MAX-(MODEL_ROOT_SAMPLER_MODE+4u))return C_NATIVE_MEMBERSHIP;
  uint32_t audio=word(engine+MODEL_ROOT_AUDIO);
- if(!typed(audio,MODEL_AUDIO_VPTR)||audio>UINT32_MAX-0x3dcu)return C_NATIVE_MEMBERSHIP;
- uint32_t rec=word(audio+0x3d8u),m=word(engine+0x608u);
+ if(!typed(audio,MODEL_AUDIO_VPTR)||audio>UINT32_MAX-(MODEL_AUDIO_SAMPLING_RECORDER+4u))return C_NATIVE_MEMBERSHIP;
+ uint32_t rec=word(audio+MODEL_AUDIO_SAMPLING_RECORDER),m=word(engine+MODEL_ROOT_SAMPLER_MODE);
  if(!typed(rec,MODEL_SAMPLING_RECORDER_VPTR)||rec>UINT32_MAX-0x578u||
     !typed(rec+0x20u,MODEL_SAMPLING_RECORDER_SECONDARY_VPTR)||
     !typed(rec+0x28u,MODEL_SAMPLING_RECORDER_THIRD_VPTR)||

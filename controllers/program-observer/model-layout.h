@@ -8,6 +8,19 @@
 #endif
 #define MODEL_FIRMWARE_310 1
 #endif
+/* Sampler ownership fields are consumed outside the generated command map.
+ * The exact selected build profile also selects their native object layout. */
+#ifdef MODEL_FIRMWARE_310112
+#define MODEL_ROOT_QUANTISER 0x244u
+#define MODEL_ROOT_SAMPLER_MODE 0x618u
+#define MODEL_AUDIO_SAMPLING_RECORDER 0x3e8u
+#define MODEL_TMI_SAMPLER_BANNER 0x38d0u
+#else
+#define MODEL_ROOT_QUANTISER 0x23cu
+#define MODEL_ROOT_SAMPLER_MODE 0x608u
+#define MODEL_AUDIO_SAMPLING_RECORDER 0x3d8u
+#define MODEL_TMI_SAMPLER_BANNER 0x3720u
+#endif
 #ifdef MODEL_FIRMWARE_310
 #include "model-310-layout.h"
 #else

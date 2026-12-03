@@ -6,13 +6,13 @@ mkdir -p "$out"
 out=$(CDPATH= cd -- "$out" && pwd -P)
 profile=${MPCLEARN_FIRMWARE:-3.9.1}
 case "$profile" in
- 3.9.1) [ "$#" -le 1 ] || { echo 'A root filesystem requires explicit MPCLEARN_FIRMWARE=3.10' >&2; exit 2; } ;;
- 3.10)
-  base=${2:?The 3.10 collector requires its exact no-SSH root filesystem}
+ 3.9.1) [ "$#" -le 1 ] || { echo 'A root filesystem requires explicit MPCLEARN_FIRMWARE=3.10 or 3.10.1.12' >&2; exit 2; } ;;
+ 3.10|3.10.1.12)
+  base=${2:?The selected collector requires its exact no-SSH root filesystem}
   base=$(cd "$(dirname "$base")" && pwd -P)/$(basename "$base")
-  docker run --rm --network none -v "$repo:/src:ro" -v "$out:/out" -v "$base:/base.ext:ro" mpclearn-build:local sh -ec '
+  docker run --rm --network none -v "$repo:/src:ro" -v "$out:/out" -v "$base:/base.ext:ro" -e MPCLEARN_FIRMWARE="$profile" mpclearn-build:local sh -ec '
    python3 - <<"PY"
-import hashlib, importlib.util, shutil, subprocess, tempfile
+import hashlib, importlib.util, os, shutil, subprocess, tempfile
 from pathlib import Path
 out = Path("/out")
 spec = importlib.util.spec_from_file_location("model310", "/src/controllers/program-observer/model-310.py")
@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory() as td:
         if not (extracted / name).is_file():
             raise SystemExit(f"Missing diagnostic admission input: {path}")
     # Reuse the production CE admission and traced layout owner, without hooks.
-    model.prepare(extracted / "MPC", out / "unused", mirror_sites=[], command=True)
+    model.prepare(extracted / "MPC", out / "unused", mirror_sites=[], command=True, firmware=os.environ["MPCLEARN_FIRMWARE"])
     for name in ["MPC", "command-observer.so", "payload.sha256"]:
         shutil.copyfile(extracted / name, out / name)
 digest = lambda name: hashlib.sha256((out / name).read_bytes()).hexdigest()
@@ -51,7 +51,7 @@ PY
  *) echo "Unsupported diagnostic firmware: $profile" >&2; exit 2 ;;
 esac
 docker run --rm --network none -v "$repo:/src:ro" -v "$out:/out" mpclearn-controls-build sh -ec '
-if [ "$1" = 3.10 ]; then set -- -include /out/diagnostics-profile.h; else set --; fi
+if [ "$1" != 3.9.1 ]; then set -- -include /out/diagnostics-profile.h; else set --; fi
 arm-linux-gnueabihf-gcc -std=c11 -O2 -Wall -Wextra -Werror -marm "$@" /src/firmware/usb-diagnostics.c -o /out/usb-diagnostics
 file /out/usb-diagnostics
 arm-linux-gnueabihf-readelf -l /out/usb-diagnostics | sed -n "/interpreter/p"

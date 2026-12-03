@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "firmware_version": "3.10.1.12",
+  "generation": 1,
+  "purpose": "Exact stock inputs for explicit 3.10.1.12 preparation; not runtime admission or a CE patch manifest",
+  "source_url": "https://cdn.inmusicbrands.com/Software/MP3108CNOVOP/MPC-3.10.1-Gen1-update.img",
+  "image": {
+    "size": 168021920,
+    "sha256": "1df320c8b4f8a5ce4f212a6b89d6009bed3e794278a0ecb0ed609a5f0bf55364"
+  },
+  "rootfs": {
+    "size": 453051392,
+    "sha256": "f5f216bbea471678afa58f5502a9f9a4c07a8552c93173f59dc6af5103b03c2f"
+  },
+  "executable": {
+    "path": "/usr/bin/MPC",
+    "size": 117887164,
+    "sha256": "06cf5baa640c4550c2a831ce2828a852247d20a9bb385c55146e5b2baaef086f"
+  }
+}

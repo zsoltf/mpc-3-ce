@@ -1,5 +1,19 @@
 #ifndef MPCLEARN_NATIVE_PREFERENCES_PROFILE_H
 #define MPCLEARN_NATIVE_PREFERENCES_PROFILE_H
+/* Native Preferences overlay and constructor-frame layout. */
+#ifdef MODEL_FIRMWARE_310112
+#define NP_PREFERENCES_VECTOR 0x1bcu
+#define NP_PREFERENCES_SCROLL 0x1a8u
+#define NP_PREFERENCES_PARENT 0x1acu
+#define NP_PREFERENCES_HEIGHT 0x1ccu
+#define NP_PREFERENCES_FRAME_FLOATS 0x1a4u,0x1a0u,0x1acu,0x1b0u,0x1a8u
+#else
+#define NP_PREFERENCES_VECTOR 0x1b8u
+#define NP_PREFERENCES_SCROLL 0x1a4u
+#define NP_PREFERENCES_PARENT 0x1a8u
+#define NP_PREFERENCES_HEIGHT 0x1c8u
+#define NP_PREFERENCES_FRAME_FLOATS 0x198u,0x194u,0x1a0u,0x1a4u,0x19cu
+#endif
 /* The production adapter shares the command build selection. 3.10 values are
  * emitted only after exact stock/CE and native ABI preparation. */
 #ifdef MODEL_FIRMWARE_310

@@ -4,6 +4,11 @@ import hashlib, json, pathlib, subprocess, sys, tempfile
 
 mpc_310 = '--mpc-3.10' in sys.argv
 if mpc_310: sys.argv.remove('--mpc-3.10')
+mpc_310112 = '--mpc-3.10.1.12' in sys.argv
+if mpc_310112: sys.argv.remove('--mpc-3.10.1.12')
+if mpc_310 and mpc_310112:
+    raise SystemExit('select exactly one firmware profile')
+profile = '3.10.1.12' if mpc_310112 else '3.10' if mpc_310 else None
 prerelease = '--prerelease' in sys.argv
 if prerelease: sys.argv.remove('--prerelease')
 
@@ -21,10 +26,10 @@ old, new = map(inventory, sys.argv[1:3])
 expected = json.loads(pathlib.Path(sys.argv[3]).read_text())
 rootfs = sys.argv[4]
 mpc = json.loads(pathlib.Path(sys.argv[5]).read_text()) if len(sys.argv) == 6 else None
-if mpc_310 and not mpc:
-    raise SystemExit('3.10 composition requires its exact CE executable delta')
+if profile and not mpc:
+    raise SystemExit(profile + ' composition requires its exact CE executable delta')
 if mpc:
-    admitted = json.loads(pathlib.Path(__file__).with_name('mpc-ce-3.10.json' if mpc_310 else 'mpc-ce.json').read_text())
+    admitted = json.loads(pathlib.Path(__file__).with_name('mpc-ce-' + profile + '.json' if profile else 'mpc-ce.json').read_text())
     assert mpc['version'] == admitted['version'] == 2 and mpc['path'] == '/usr/bin/MPC'
     for key in ['size', 'input_sha256', 'output_sha256', 'slots']:
         assert mpc[key] == admitted[key], ('unadmitted MPC expectation', key)
@@ -52,8 +57,9 @@ assert expected[dropin] == {'type':'directory','mode':0o40755} and dropin not in
 # relies on this unit (Type=simple, Restart=always). Pinned at build time only.
 STOCK_310 = {'/usr/bin/az01-launch-MPC':'b0827fe316795c2eb2dc522f1e3120b85c54802cd5de526512854e971e2374b4',
              '/usr/lib/systemd/system/acvs.service':'df9051335e570be0cf44c1fa679b1bffca3642a68771f2f2231ff1f7461a8203'}
-if mpc_310:
-    for name, digest in STOCK_310.items():
+STOCK_310112 = dict(STOCK_310, **{'/usr/lib/systemd/system/acvs.service':'878c66bc28e06d5ba42412caae65f799ed64177d3c6684d346e2936bf0522b66'})
+if profile:
+    for name, digest in (STOCK_310112 if mpc_310112 else STOCK_310).items():
         assert dict(x.split(':',1) for x in new[name].split())['sha256'] == digest, ('stock 3.10 launcher or acvs unit differs from the pin', name)
     assert '/usr/bin/systemd-inhibit' not in new and not any(n.startswith('/etc/systemd/system/acvs.service.d') for n in new), 'unexpected acvs launch override in the stock root'
 for name, mode in modes.items():
@@ -105,5 +111,5 @@ with tempfile.TemporaryDirectory() as temp:
             after = bytes.fromhex(slot['after_hex'])
             assert data[slot['offset']:slot['offset']+len(after)] == after
 suffix = '; exact admitted CE label and Az01 EHCI CPU deltas and all other stock content unchanged' if mpc else '; stock MPC and all other stock content unchanged'
-pins = '; stock 3.10 az01-launch-MPC and acvs.service match their pins' if mpc_310 else ''
+pins = '; stock ' + profile + ' az01-launch-MPC and acvs.service match their pins' if profile else ''
 print('PASS: exact MCU payload bytes/owners and shipped modes (executables 0700, payload folder 0700), acvs drop-in (folder 0755, file 0644, root); only added paths and parent links changed'+suffix+pins)

@@ -2,6 +2,7 @@
 """Add standalone Instrument Edit lifecycle admission to the native host."""
 from pathlib import Path
 import shutil
+import os
 import sys
 
 kit = Path(__file__).resolve().parent
@@ -13,7 +14,9 @@ shutil.copyfile(kit / "track-host-profile.h", stage / "ui/examples/track-host-pr
 shutil.copyfile(host / "qlink-order.h", stage / "ui/examples/qlink-order.h")
 # MPC 3.10 admission reads the same owners from traced coordinates; the
 # exact 3.10 Preferences preparation merges them with its own.
-shutil.copyfile(kit / "track-host-310-coordinates.json", host / "track-host-310-coordinates.json")
+profile = os.environ.get("MPCLEARN_FIRMWARE", "3.9.1")
+suffix = "310112" if profile == "3.10.1.12" else "310"
+shutil.copyfile(kit / f"track-host-{suffix}-coordinates.json", host / f"track-host-{suffix}-coordinates.json")
 
 
 def replace(text, before, after):
@@ -116,7 +119,7 @@ path = host / "native-preferences-310.py"
 text = path.read_text()
 text = replace(text, "        raise SystemExit('native Preferences requires its four existing hook owners')\n",
 """        raise SystemExit('native Preferences requires its four existing hook owners')
-    editors = json.loads((here / 'track-host-310-coordinates.json').read_text())
+    editors = json.loads((here / f'track-host-{suffix}-coordinates.json').read_text())
     if editors['stock_sha256'] != identity['input_sha256']:
         raise SystemExit('track editor coordinate source pin differs')
     # Hook order is the dispatch kind: Instrument active/destroy, tabset,

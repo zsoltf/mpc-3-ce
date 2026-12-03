@@ -18,12 +18,12 @@ import time
 REPO = pathlib.Path(__file__).resolve().parents[1]
 SOURCE = REPO / "firmware/usb-diagnostics.c"
 MARKER = "MPCLEARN-DIAGNOSTICS"
-PROFILE_310 = os.environ.get("MPCLEARN_FIRMWARE") == "3.10"
+PROFILE_310 = os.environ.get("MPCLEARN_FIRMWARE") in ("3.10", "3.10.1.12")
 if PROFILE_310:
     BUILD = pathlib.Path(os.environ["MPCLEARN_DIAGNOSTIC_BUILD"])
     PAYLOAD = pathlib.Path(os.environ["MPCLEARN_DIAGNOSTIC_PAYLOAD"])
     EXECUTABLE = BUILD / "MPC"
-    CURSOR_SLOT = 0x06F35FD4
+    CURSOR_SLOT = 0x0708921C if os.environ.get("MPCLEARN_FIRMWARE") == "3.10.1.12" else 0x06F35FD4
 else:
     PAYLOAD = REPO / "artifacts/mcu-v0_2_6"
     EXECUTABLE = REPO / "build/v0_2_6/MPC"

@@ -4,7 +4,9 @@ static void native_resolver_checks(){
  const uint32_t bias=0x10000u;
  configure_host(bias);
  require(image_bias==bias,"resolver retains actual nonzero load bias");
-#ifdef MODEL_FIRMWARE_310
+#if defined(MODEL_FIRMWARE_310112)
+#include "native-preferences-resolver-310112.inc"
+#elif defined(MODEL_FIRMWARE_310)
 #include "native-preferences-resolver-310.inc"
 #else
  require((uintptr_t)core.allocate==bias+0x037fa0e0u,"native resolver core.allocate");

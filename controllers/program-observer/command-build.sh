@@ -12,6 +12,7 @@ mkdir -p package/command
 case "${MPCLEARN_FIRMWARE:-3.9.1}" in
  3.9.1) prepare_mode=--command;;
  3.10) prepare_mode=--command-3.10;;
+ 3.10.1.12) prepare_mode=--command-3.10.1.12;;
  *) echo 'Unsupported explicit firmware profile' >&2;exit 2;;
 esac
 python3 -B model-prepare.py "$1" package/command/pinned.h "$prepare_mode"

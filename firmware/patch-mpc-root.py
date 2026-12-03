@@ -14,11 +14,15 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('rootfs', type=pathlib.Path)
 parser.add_argument('executable', type=pathlib.Path)
 parser.add_argument('expectation', type=pathlib.Path)
-parser.add_argument('--mpc-3.10', dest='mpc_310', action='store_true',
+profiles = parser.add_mutually_exclusive_group()
+profiles.add_argument('--mpc-3.10', dest='mpc_310', action='store_true',
                     help='explicit MPC 3.10 / CE 0.4.5 data slots; no runtime payload qualification')
+profiles.add_argument('--mpc-3.10.1.12', dest='mpc_310112', action='store_true',
+                    help='exact MPC 3.10.1.12 data slots; no runtime payload qualification')
 args = parser.parse_args()
 rootfs, executable, expectation = args.rootfs, args.executable, args.expectation
-spec = json.loads((repo / 'firmware' / ('mpc-ce-3.10.json' if args.mpc_310 else 'mpc-ce.json')).read_text())
+profile = '3.10.1.12' if args.mpc_310112 else '3.10' if args.mpc_310 else None
+spec = json.loads((repo / 'firmware' / ('mpc-ce-' + profile + '.json' if profile else 'mpc-ce.json')).read_text())
 slots = spec["slots"]
 
 
