@@ -35,6 +35,19 @@ Serve `builder/dist/` as ordinary static files over HTTPS. The page requires
 WebAssembly, Web Worker, File and Blob APIs. Allow at least 2.5 GB of free
 memory while it builds the image.
 
+For the full worker memory regression, use Node.js and the exact stock image
+plus the SHA-256 of an independently verified output:
+
+```sh
+node --wasm-max-mem-pages=24576 check-wasm.cjs dist OFFICIAL.img EXPECTED_SHA256 owner.pub
+```
+
+Omit the key for the standard no-SSH image, or use `--diagnostics` instead for
+the Debug build. The 1.5 GiB cap covers WebAssembly memory, not total browser
+memory. This check does not replace downloading through a real browser.
+Run `node check-page.cjs` for the page's interrupted-build and terminal-error
+regressions; it needs no firmware input.
+
 ## GitHub Pages
 
 Public site: https://mpc3ce.com/

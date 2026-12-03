@@ -9,6 +9,10 @@ import (
 )
 
 func main() {
+	// WebAssembly memory cannot shrink. Collect temporary decode/JSON buffers
+	// before they push the browser's high-water mark up by another image size.
+	// This is a soft Go heap budget, not a limit on total browser memory.
+	debug.SetMemoryLimit(768 << 20)
 	js.Global().Set("mpclearnBuild", js.FuncOf(startWebBuild))
 	js.Global().Call("postMessage", map[string]any{"type": "ready"})
 	select {}

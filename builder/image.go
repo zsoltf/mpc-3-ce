@@ -230,10 +230,15 @@ func decodeRootBytes(image []byte, layout imageLayout, progress func(done int64)
 }
 
 func encodeImageBytes(root []byte, layout imageLayout, progress func(done int64)) ([]byte, string, error) {
-	var compressed bytes.Buffer
-	compressed.Grow(len(root) / 3)
+	// Compress straight into the finished image. The previous root/3 buffer
+	// grew to twice its size and was then copied into another full image.
+	// Half the root size accommodates the qualified images without growth;
+	// bytes.Buffer can still grow if a future image needs more space.
+	var output bytes.Buffer
+	output.Grow(len(root) / 2)
+	output.Write(layout.Header)
 	compressedHash := sha1.New()
-	encoder, err := (xz.WriterConfig{CheckSum: xz.CRC32}).NewWriter(io.MultiWriter(&compressed, compressedHash))
+	encoder, err := (xz.WriterConfig{CheckSum: xz.CRC32}).NewWriter(io.MultiWriter(&output, compressedHash))
 	if err != nil {
 		return nil, "", fmt.Errorf("start root filesystem compression: %w", err)
 	}
@@ -243,15 +248,14 @@ func encodeImageBytes(root []byte, layout imageLayout, progress func(done int64)
 	if err := encoder.Close(); err != nil {
 		return nil, "", fmt.Errorf("finish root filesystem compression: %w", err)
 	}
-	header := append([]byte(nil), layout.Header...)
-	binary.LittleEndian.PutUint64(header[272:280], uint64(compressed.Len()))
+	compressedSize := output.Len() - int(payloadOffset)
+	header := output.Bytes()[:payloadOffset]
+	binary.LittleEndian.PutUint64(header[272:280], uint64(compressedSize))
 	copy(header[320:340], compressedHash.Sum(nil))
-	end := int(payloadOffset) + compressed.Len()
-	padding := (8 - end%8) % 8
-	result := make([]byte, end+padding+len(layout.Footer))
-	copy(result, header)
-	copy(result[payloadOffset:], compressed.Bytes())
-	copy(result[end+padding:], layout.Footer)
+	padding := (8 - output.Len()%8) % 8
+	output.Write(make([]byte, padding))
+	output.Write(layout.Footer)
+	result := output.Bytes()
 	digest := sha256.Sum256(result)
 	return result, hex.EncodeToString(digest[:]), nil
 }

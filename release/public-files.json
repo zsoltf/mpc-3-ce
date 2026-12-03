@@ -19,6 +19,8 @@
   "builder/build-web.sh": "builder/build-web.sh",
   "builder/build.go": "builder/build.go",
   "builder/build_memory.go": "builder/build_memory.go",
+  "builder/check-wasm.cjs": "builder/check-wasm.cjs",
+  "builder/check-page.cjs": "builder/check-page.cjs",
   "builder/go.mod": "builder/go.mod",
   "builder/go.sum": "builder/go.sum",
   "builder/image.go": "builder/image.go",

@@ -221,8 +221,37 @@ let selectedFile = null;
 let selectedKey = null;
 let workerReady = false;
 let downloads = [];
-const worker = new Worker('worker.js');
+const buildMarker = 'mpc-ce-build-in-progress';
+let interruptedBuild = null;
+try {
+  interruptedBuild = sessionStorage.getItem(buildMarker);
+  sessionStorage.removeItem(buildMarker);
+} catch (_) { /* Storage can be unavailable in private browser contexts. */ }
+const interruptionNotice = interruptedBuild
+  ? 'The previous build was interrupted while ' + interruptedBuild.replace(/\.+$/, '') + '. The tab was closed or reloaded, possibly because the browser ran out of memory. Close other memory-heavy tabs, then select your files and try again.'
+  : '';
+function rememberBuild(stage) {
+  try { sessionStorage.setItem(buildMarker, stage); } catch (_) {}
+}
+function forgetBuild() {
+  try { sessionStorage.removeItem(buildMarker); } catch (_) {}
+}
+let worker = null;
+let terminalEngineError = '';
+function engineStopped(text) {
+  workerReady = false;
+  if (worker) worker.terminate();
+  terminalEngineError = text + ' Reload this page to retry.' + (interruptionNotice ? ' ' + interruptionNotice : '');
+  showError('');
+  finishBusy();
+}
+try {
+  worker = new Worker('worker.js');
+} catch (error) {
+  engineStopped('Could not start the image engine: ' + error.message);
+}
 
+if (worker) {
 worker.onmessage = event => {
   const data = event.data;
   if (data.type === 'ready') {
@@ -232,6 +261,9 @@ worker.onmessage = event => {
   } else if (data.type === 'progress') {
     bar.value = data.progress;
     message.textContent = data.message;
+    rememberBuild(data.message);
+  } else if (data.type === 'fatal') {
+    engineStopped(data.message);
   } else if (data.type === 'error') {
     showError(data.message);
     finishBusy();
@@ -239,7 +271,13 @@ worker.onmessage = event => {
     standardImageName = imageNames[data.firmware] || standardImageName;
     diagnosticImageName = debugNames[data.firmware] || diagnosticImageName;
     document.querySelector('#installImageName').textContent = data.diagnostics ? diagnosticImageName : standardImageName;
-    setDownload('imageDownload', data.image, data.diagnostics ? diagnosticImageName : standardImageName, 'application/octet-stream');
+    try {
+      setDownload('imageDownload', data.image, data.diagnostics ? diagnosticImageName : standardImageName, 'application/octet-stream');
+    } catch (error) {
+      showError('Could not prepare the download: ' + error.message);
+      finishBusy();
+      return;
+    }
     resultTitle.textContent = data.diagnostics ? 'Debug build ready' : 'Standard image ready';
     document.querySelector('#imageSHA').textContent = data.imageSHA256;
     sshResult.textContent = data.sshEnabled
@@ -254,9 +292,10 @@ worker.onmessage = event => {
   }
 };
 worker.onerror = event => {
-  showError('The image engine stopped: ' + (event.message || 'unknown browser error'));
-  finishBusy();
+  engineStopped('The image engine stopped: ' + (event.message || 'unknown browser error'));
 };
+worker.onmessageerror = () => engineStopped('The browser could not receive the image engine result.');
+}
 
 select.onclick = () => picker.click();
 picker.onchange = () => {
@@ -307,6 +346,7 @@ create.onclick = async () => {
   imageTypes.forEach(input => input.disabled = true);
   bar.value = 1;
   message.textContent = 'Reading the selected image';
+  rememberBuild(message.textContent);
   try {
     const image = await selectedFile.arrayBuffer();
     const ownerKey = selectedKey ? await selectedKey.arrayBuffer() : new ArrayBuffer(0);
@@ -325,9 +365,10 @@ function setDownload(id, bytes, name, type) {
 }
 function clearDownloads() { downloads.forEach(URL.revokeObjectURL); downloads = []; }
 function invalidateResult() { clearDownloads(); result.style.display = 'none'; document.querySelector('#imageSHA').textContent = ''; }
-function finishBusy() { select.disabled = clearKey.disabled = false; imageTypes.forEach(input => input.disabled = false); selectKey.disabled = diagnosticsSelected(); create.disabled = !(selectedFile && workerReady); }
-function showError(text) { errorBox.textContent = text; errorBox.style.display = text ? 'block' : 'none'; }
+function finishBusy() { forgetBuild(); select.disabled = clearKey.disabled = false; imageTypes.forEach(input => input.disabled = false); selectKey.disabled = diagnosticsSelected(); create.disabled = !(selectedFile && workerReady); }
+function showError(text) { const visibleError = terminalEngineError || text; errorBox.textContent = visibleError; errorBox.style.display = visibleError ? 'block' : 'none'; }
 function formatBytes(value) { return (value / (1024 * 1024)).toFixed(1) + ' MB'; }
+if (interruptionNotice) showError(interruptionNotice);
 </script>
 </body>
 </html>
