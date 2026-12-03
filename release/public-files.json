@@ -519,5 +519,6 @@
   "release/public-source-v0.4.5.json": "release/public-source-v0.4.5.json",
   "firmware/v0.4.6-runtime.sha256": "firmware/v0.4.6-runtime.sha256",
   "firmware/v0.4.6-payload.sha256": "firmware/v0.4.6-payload.sha256",
-  "builder/web/README.md": "builder/web/README.md"
+  "builder/web/README.md": "builder/web/README.md",
+  "release/v0.4.6-source-inputs.json": "release/v0.4.6-source-inputs.json"
 }

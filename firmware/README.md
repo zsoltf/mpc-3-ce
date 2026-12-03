@@ -1,8 +1,8 @@
 # MPC 3 CE firmware
 
-CE v0.4.5 uses MPC 3.10 Gen1. The browser builder also retains CE v0.3.0
-for MPC 3.9.1 Gen1. MPC Live II is the tested model; other Gen1 models are
-untested. Gen2 and Force are not supported.
+CE v0.4.6 uses MPC 3.10.1.12 Gen1. The browser builder retains CE v0.4.5
+for MPC 3.10.0 and CE v0.3.0 for MPC 3.9.1 Gen1. MPC Live II is the tested
+model; other Gen1 models are untested. Gen2 and Force are not supported.
 
 For installation, use the [image builder](https://mpc3ce.com/builder.html)
 and the [installation instructions](../README.md#install). The builder creates
@@ -14,12 +14,12 @@ containing Akai's software are not distributed by this repository.
 The CE image adds the controller runtime, Controllers preferences, Global MIDI
 Learn editor, mouse and wheel editing, and integration for the optional Pd and
 Cardinal plugins. The runtime runs from `/usr/share/mpclearn/mcu` and starts
-automatically. See the [release notes](../docs/releases/v0.4.5.md) for features
+automatically. See the [release notes](../docs/releases/v0.4.6.md) for features
 and known limits.
 
 Pd Sketch Synth, Pd Sketch FX, Cardinal Synth and Cardinal FX also need the
 [SD plugin bundle](plugin-setup/README.md). The same v0.4.0 bundle works with
-CE v0.4.5. Keep its SD card inserted while using the plugins.
+CE v0.4.5 and v0.4.6. Keep its SD card inserted while using the plugins.
 
 SSH is disabled by default. Selecting your own Ed25519 public key in the
 builder enables root login with that key. Private keys are never needed by
@@ -28,18 +28,22 @@ login is disabled. Do not share a personalized firmware image.
 
 ## Build from source
 
-Follow [Build from source](../docs/BUILDING.md#mpc-310-candidate-runtime) for
-MPC 3.10 extraction, runtime composition and image packaging. That workflow
+Follow [Build from source](../docs/BUILDING.md#exact-mpc-310112-input-preparation) for
+MPC 3.10.1.12 extraction, runtime composition and image packaging. That workflow
 includes the Pd/Cardinal editors and GPU presenter. Building the
 [browser site](../builder/README.md) uses the checked-in patch recipes and does
 not require rebuilding the runtime.
 
 [release/public-source.json](../release/public-source.json) identifies the
-v0.4.5 runtime, payload checksums and SSH, no-SSH and Debug recipes. Its image
-revision is `v0_4_5`, runtime format is CMD32/MMV24, and installed Info label is
-`MPC 3 CE 0.4.5`. The runtime's `BUILD.json` records its original build; later
-documentation updates do not change those release bytes.
+v0.4.6 runtime, payload checksums and SSH, no-SSH and Debug recipes. Its image
+revision is `v0_4_6`, runtime format is CMD3201/MMV24, and installed Info label is
+`MPC 3 CE 0.4.6`. The runtime's `BUILD.json` records its original build; later
+documentation updates do not change those release bytes. The metadata's
+`public_reproduction` section names the public source commit and inventory
+for reproducing the native host, separately from the original staging record.
 
+The retained 3.10.0 build uses [v0.4.5 metadata](../release/public-source-v0.4.5.json),
+revision `v0_4_5` and format CMD32/MMV24.
 The retained 3.9.1 build has separate
 [metadata](../release/public-source-v0.3.0.json) and
 [build instructions](../docs/BUILDING.md#mpc-391-runtime-and-historical-v030-build).
@@ -62,8 +66,22 @@ git clone https://github.com/TheKikGen/MPC-LiveXplore.git ../MPC-LiveXplore
 sh firmware/prepare-upstream.sh ../MPC-LiveXplore
 ```
 
-For MPC 3.10, continue with `build-310-candidate.sh` and
-`build-310-recipes.sh` as described in the linked build instructions.
+For MPC 3.10.1.12, select `MPCLEARN_FIRMWARE=3.10.1.12` for both
+`build-310-candidate.sh` and `build-310-recipes.sh`. The default remains 3.10.0.
+The recipe generator also needs a disposable, comment-free Ed25519 public key
+at `inputs/placeholder.pub`: exactly one 81-byte line including its newline.
+This is a replacement slot for the browser user's key, not a login key to use
+on a device. Generate it locally before building recipes:
+
+```sh
+recipe_key_dir=$(mktemp -d)
+ssh-keygen -q -t ed25519 -N '' -C '' -f "$recipe_key_dir/key"
+awk '{print $1 " " $2}' "$recipe_key_dir/key.pub" > inputs/placeholder.pub
+wc -c inputs/placeholder.pub  # must print 81
+```
+
+Keep `inputs/owner.pub` for the local candidate image. Neither input key belongs
+in a source export or release archive.
 
 ### Retained v0.3.0 image packaging
 

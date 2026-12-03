@@ -1,7 +1,8 @@
 # MPC 3 CE browser image builder
 
 This static browser app creates a personal MPC 3 CE image from Akai's official
-Gen1 update: v0.4.5 from MPC 3.10, or v0.3.0 from MPC 3.9.1. It recognises the
+Gen1 update: v0.4.6 from MPC 3.10.1.12, v0.4.5 from MPC 3.10.0, or
+v0.3.0 from MPC 3.9.1. It recognises the
 file by its checksum. Firmware and keys stay in the browser; the app does not
 connect to or flash an MPC.
 
@@ -16,7 +17,10 @@ are maintained alongside `docs/xtouch-cheatsheet.md`. The build publishes
 SSH is disabled unless the user selects their own Ed25519 OpenSSH `.pub` file.
 Private keys are not needed.
 
-The 3.10 recipes in `resources/310` come from `firmware/build-310-recipes.sh`.
+The 3.10.1.12 recipes in `resources/310112` and retained 3.10.0 recipes in
+`resources/310` come from `firmware/build-310-recipes.sh`. See the
+[image packaging prerequisites](../firmware/README.md#image-packaging-prerequisites)
+for the selected firmware and local placeholder key.
 
 ## Build the static site
 

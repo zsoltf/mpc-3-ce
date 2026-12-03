@@ -317,7 +317,9 @@ The current toolchain can vary a temporary assembler object name in the
 observer's non-loaded `.strtab` section. A different whole-file hash is a new
 candidate even when loaded bytes match; do not bypass the package gate.
 
-For v0.4.6 browser recipes, pass the resulting candidate directory to
+For v0.4.6 browser recipes, first prepare `inputs/placeholder.pub` as described
+in the [image packaging prerequisites](../firmware/README.md#image-packaging-prerequisites),
+then pass the resulting candidate directory to
 `MPCLEARN_FIRMWARE=3.10.1.12 ./firmware/build-310-recipes.sh CANDIDATE_DIRECTORY`.
 This writes only `builder/resources/310112`; the retained 3.10.0 and 3.9.1
 recipes stay unchanged. Run `builder/build-web.sh` to embed all three profiles.
