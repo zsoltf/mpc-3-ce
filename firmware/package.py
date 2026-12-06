@@ -36,7 +36,7 @@ elif args.source_commit or args.source_inputs:
 # This legacy prerelease metadata stays paired with the frozen 3.9 runtime pins.
 # The explicit 3.10 candidate overrides its build identity below.
 release = json.loads((repo/'release/public-source-v0.3.0.json').read_text()) if args.prerelease else {}
-candidate_release = 'v0.4.6' if args.candidate_310112 else 'v0.4.5'
+candidate_release = 'v0.4.7' if args.candidate_310112 else 'v0.4.5'
 RUNTIME_SOURCE = candidate_release if candidate_manifest else release['release'] if args.prerelease else 'v0.2.6'
 source, output = args.source, args.output
 names = 'command-observer.so command-client mirror-input mirror-read config.h mcu-session.sh mcu mpclearn-controls main-button'.split()

@@ -173,7 +173,7 @@ label_off = new.offset(0x04f0ef84, 12)
 cpu_off = new.offset(0x06dfd7f8, 4)
 assert label_off == 0x04f0ef84 and cpu_off == 0x06dfc7f8
 patched = bytearray(new.raw)
-patched[label_off:label_off+12] = b' CE 0.4.6\0\0\0'
+patched[label_off:label_off+12] = b' CE 0.4.7\0\0\0'
 patched[cpu_off:cpu_off+4] = bytes(4)
 changed = [i for i, (a,b) in enumerate(zip(new.raw, patched)) if a != b]
 assert changed == list(range(label_off+1, label_off+9)) + [cpu_off]
@@ -183,7 +183,7 @@ assert spec['input_sha256'] == hashlib.sha256(new.raw).hexdigest()
 assert spec['output_sha256'] == hashlib.sha256(patched).hexdigest()
 assert [(s['offset'], bytes.fromhex(s['before_hex']), bytes.fromhex(s['after_hex']), s['unique'])
         for s in spec['slots']] == [
-            (label_off, b' Firmware\0\0\0', b' CE 0.4.6\0\0\0', True),
+            (label_off, b' Firmware\0\0\0', b' CE 0.4.7\0\0\0', True),
             (cpu_off, b'\x02\0\0\0', bytes(4), False)]
 print('PASS: exact 3.10.1.12 CE label and IRQ-policy slots, RTTI owners, '
       'nine-byte append, table row and native writer; paired scalar instructions and PLT calls')

@@ -15,7 +15,7 @@
     "EDITOR_VPTR": 116078840,
     "EDITOR_SECONDARY_VPTR": 116079288,
     "ROOT_AUDIO": 788,
-    "AUDIO_MIXER": 612,
+    "AUDIO_MIXER": 628,
     "AUDIO_TIMELINE": 964,
     "AUDIO_TIME": 960,
     "AUDIO_SEQUENCER": 988,
@@ -6343,6 +6343,11 @@
   ],
   "calls": [
     {
+      "address": "0x1aaa514",
+      "target": "0x1a9638c",
+      "provenance": "AudioEngine constructs its embedded Mixer with the receiver offset checked against AUDIO_MIXER in model-310.py."
+    },
+    {
       "address": "0x12969b8",
       "target": "0x2f34be0",
       "provenance": "Retained 3.10.0 contract: Application factory constructs Editor then publishes at whole Application+948"
@@ -6851,6 +6856,7 @@
   "stock_sha256": "06cf5baa640c4550c2a831ce2828a852247d20a9bb385c55146e5b2baaef086f",
   "provenance": "Qualified containing native functions, typed slots and actual native caller edges; changed Engine/Application/Audio/TMI/TrackPool fields traced at construction and retirement. All original command guards, hook identities and call witnesses retained. Native execution remains a separate acceptance boundary.",
   "base_rvas": {
+    "0x1a8f6a4": "0x1aaa4e8",
     "0x3fbcadc": "0x405d7c4",
     "0x3fbc8bc": "0x405d5a4",
     "0x3fbca84": "0x405d76c",

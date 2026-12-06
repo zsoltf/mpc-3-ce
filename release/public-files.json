@@ -522,5 +522,8 @@
   "firmware/v0.4.6-runtime.sha256": "firmware/v0.4.6-runtime.sha256",
   "firmware/v0.4.6-payload.sha256": "firmware/v0.4.6-payload.sha256",
   "builder/web/README.md": "builder/web/README.md",
-  "release/v0.4.6-source-inputs.json": "release/v0.4.6-source-inputs.json"
+  "release/v0.4.6-source-inputs.json": "release/v0.4.6-source-inputs.json",
+  "docs/releases/v0.4.7.md": "docs/releases/v0.4.7.md",
+  "firmware/v0.4.7-runtime.sha256": "firmware/v0.4.7-runtime.sha256",
+  "firmware/v0.4.7-payload.sha256": "firmware/v0.4.7-payload.sha256"
 }

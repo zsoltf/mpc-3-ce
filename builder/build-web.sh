@@ -10,6 +10,6 @@ cp -R web/img dist/img
 
 cp ../docs/controller-programs.md dist/CONTROLLERS.md
 cp ../firmware/plugin-setup/README.md dist/PLUGIN-INSTALL.md
-cp ../docs/releases/v0.4.6.md dist/RELEASE-NOTES.md
+cp ../docs/releases/v0.4.7.md dist/RELEASE-NOTES.md
 
 cp web/README.md dist/README.md

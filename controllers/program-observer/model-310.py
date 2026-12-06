@@ -175,6 +175,16 @@ def prepare(path, output, mirror_sites=None, command=False, firmware="3.10"):
         if elf.at(rva(0x35a3a38),24).hex() != '003095e50c20d4e5d810d4e10500a0e1203093e533ff2fe1':
             raise SystemExit('3.10 panel callback argument shape changed')
     if mirror_sites is not None:
+        # AudioEngine constructs its embedded Mixer from this ADD r0,r5,#imm.
+        # A guarded constructor body alone cannot detect a stale layout constant.
+        w = struct.unpack('<I', elf.at(rva(0x1a8f6a4), 4))[0]
+        if w & 0xfffff000 != 0xe2850000:
+            raise SystemExit('AudioEngine Mixer receiver instruction changed')
+        rotate = ((w >> 8) & 15) * 2
+        immediate = w & 255
+        offset = ((immediate >> rotate) | (immediate << ((32 - rotate) % 32))) & 0xffffffff
+        if offset != spec['constants']['AUDIO_MIXER']:
+            raise SystemExit('AUDIO_MIXER disagrees with native AudioEngine constructor')
         for witness in extension['calls'] + command_extension['calls']:
             call(int(witness['address'], 16), int(witness['target'], 16),
                  witness.get('tail', False))

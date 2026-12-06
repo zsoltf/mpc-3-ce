@@ -6343,6 +6343,11 @@
   ],
   "calls": [
     {
+      "address": "0x1a8f6c0",
+      "target": "0x1a7b5cc",
+      "provenance": "AudioEngine constructs its embedded Mixer with the receiver offset checked against AUDIO_MIXER in model-310.py."
+    },
+    {
       "address": "0x1285d10",
       "target": "0x2ea7c18",
       "provenance": "Application factory constructs Editor then publishes at whole Application+948"

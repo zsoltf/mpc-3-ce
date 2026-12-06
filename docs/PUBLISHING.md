@@ -38,6 +38,16 @@ snapshots and deliberately replaces release qualification with pending candidate
 metadata; do not use it for the final release snapshot. Review the export and
 release archive checksums before performing the publication steps below.
 
+For a browser-builder change, exercise the three image variants through the
+actual worker under the memory cap documented in `builder/README.md`, and
+compare their complete output hashes with independently verified images.
+Download at least the keyed image through the built-in browser. Native CLI
+success alone does not qualify the browser's optional-key path. Run the page
+failure regression too: terminal errors must survive picker changes, and a
+reload must explain an interrupted build. Report WASM memory separately from
+total browser RAM and distinguish a constrained test from an observed browser
+crash.
+
 ## 1. Use the public GitHub repository
 
 The public repository is [zsoltf/mpc-3-ce](https://github.com/zsoltf/mpc-3-ce).
