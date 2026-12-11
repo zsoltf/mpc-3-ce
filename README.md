@@ -10,6 +10,8 @@ Build your image in your browser from Akai's official update. Nothing is uploade
 [Controller guide](docs/controller-programs.md) ·
 [Release notes](docs/releases/v0.4.8.md)
 
+https://github.com/user-attachments/assets/d2c28bb4-6c1e-4adf-b646-ca75fded7a5c
+
 ## What it adds
 
 - **Mixing:** adjust track volume and pan, select, mute, solo and arm tracks,
