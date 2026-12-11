@@ -76,8 +76,8 @@ python3 firmware/mpc-310112-slot-check.py build/mpc310/MPC build/mpc310112/MPC
 
 The stock executable SHA-256 is
 `06cf5baa640c4550c2a831ce2828a852247d20a9bb385c55146e5b2baaef086f`.
-The separate executable with the CE 0.4.7 label and EHCI CPU policy is
-`d7d00b5165d7a20701c2fe09ff105e525db7d7addbd75d8dcf7e5dd920f8b1cb`.
+The separate executable with the CE 0.4.8 label and EHCI CPU policy is
+`2e89a323b7dc2241bb381011019652d57c28a238b6279133bb631c25e9f7bacd`.
 These two data changes alone do not compose or admit the CE runtime.
 The slot check requires the pristine 3.10.0 executable from the preceding
 section; it checks both native data consumers without running MPC.
@@ -317,7 +317,7 @@ The current toolchain can vary a temporary assembler object name in the
 observer's non-loaded `.strtab` section. A different whole-file hash is a new
 candidate even when loaded bytes match; do not bypass the package gate.
 
-For v0.4.7 browser recipes, first prepare `inputs/placeholder.pub` as described
+For v0.4.8 browser recipes, first prepare `inputs/placeholder.pub` as described
 in the [image packaging prerequisites](../firmware/README.md#image-packaging-prerequisites),
 then pass the resulting candidate directory to
 `MPCLEARN_FIRMWARE=3.10.1.12 ./firmware/build-310-recipes.sh CANDIDATE_DIRECTORY`.

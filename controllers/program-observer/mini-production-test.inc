@@ -61,13 +61,13 @@ static CommandRequest mini_published(MirrorInput *in,MirrorBank *bank,const Copi
 }
 static void mini_production_checks(void){
  CommandState *commands=calloc(1,sizeof(*commands));MirrorState *state=calloc(1,sizeof(*state));need(commands&&state,"Mini fixtures");
- MirrorBank unused;MIRROR_COPY(snapshot);reset_fixture(commands,&input,&unused,&snapshot,20);collection_fixture_source(state);
+ MirrorBank unused;MIRROR_COPY(snapshot);reset_fixture(commands,&input,&unused,&snapshot,21);collection_fixture_source(state);
  snapshot.selection.bits=snapshot.tracks[0].track;snapshot.selected_serial=1;snapshot.tracks[1].fields[CF_MUTE].bits=1;snapshot.tracks[2].fields[CF_SOLO].bits=1;snapshot.tracks[3].fields[CF_ARM].bits=1;
  snapshot.tracks[11].vptr=MODEL_MIDIPROGRAM_VPTR;snapshot.tracks[11].fields[CF_ARM].bits=1;
  for(unsigned i=0;i<4;i++){CopiedTrack *ret=snapshot.tracks+16+i;ret->vptr=MODEL_SENDPROGRAM_VPTR;ret->bits=0x3f400000;snapshot.send_programs[i]=ret->program;snapshot.send_owners[i]=ret->program_owner;snapshot.tracks[0].fields[CF_SEND1+i].bits=0x3e800000;}
  snapshot.qlinks_available=1;snapshot.qlinks=(QLinkCopy){.epoch=1,.status=QL_SAMPLED,.root=1,.wrapper=2,.provider=3,.generation=4,.mode_valid=1,.mode_controller=9,.mode_generation=10,.mode_tick=100,.mode_revision=2,.mode_id=2,.mode_count=4};
  for(unsigned i=0;i<16;i++)snapshot.qlinks.slots[i]=(QLinkSlot){.sampled=1,.normalized_valid=1,.tick=100,.bits=i<8?0x3e800000:0x3f400000,.revision=2};
- snapshot.master=(CopiedField){.property=0x800a8,.owner_incarnation=100,.incarnation=101,.bits=0x3f000000,.revision=2,.available=1,.seed=1};snapshot.editor_owner=100;
+ master_output_fixture(&snapshot,20);snapshot.editor_owner=100;
  snapshot.record_mode=(CopiedField){.available=1,.owner_incarnation=101,.incarnation=102};snapshot.loop=(CopiedField){.available=1,.owner_incarnation=103,.incarnation=104};
  snapshot.effects_available=1;snapshot.effects=(EffectsCopy){.epoch=1,.serial=1,.track_owner=snapshot.tracks[0].track_owner,.program_owner=snapshot.tracks[0].program_owner,.status=EF_READY,.generation=2,.slot=EFFECT_LIST};
  snapshot.effects.slots[0]=(EffectSlot){.status=EF_READY,.count=16,.presentation_count=16,.key=11,.ap=12};snapshot.effects.slots[1].status=EF_EMPTY;
@@ -243,7 +243,7 @@ static void mini_production_checks(void){
  mini_clean_commands(in);MINI_TAP(94);(void)mini_published(in,bank,&snapshot,GLOBAL_PLAY);
  mini_clean_commands(in);snapshot.playing.bits=1;MINI_TAP(93);(void)mini_published(in,bank,&snapshot,GLOBAL_STOP);snapshot.playing.bits=0;mini_clean_commands(in);MINI_TAP(93);need(in->stop_home,"stopped Stop retains native return-to-start path");
  mini_clean_commands(in);MINI_FEED(0x90,91,127);need(in->jog_rewind,"ordinary Rewind retains repeat state");MINI_FEED(0x80,91,0);need(!in->jog_rewind,"Rewind release stops repeat");unsigned before_mode=mini_mode(bank);MINI_FEED(0x90,92,127);MINI_FEED(0x90,84,127);need(!in->jog_forward,"holding modifier stops an already-held transport gesture");MINI_FEED(0x80,84,0);MINI_FEED(0x80,92,0);need(mini_mode(bank)==before_mode,"navigation-first chord also consumes the Layer release");
- mini_clean_commands(in);MINI_FEED(0xe8,0,127);r=mini_published(in,bank,&snapshot,CF_MASTER);need(r.bits==0x3f800000,"Mini master retains calibrated full range");
+ mini_clean_commands(in);MINI_FEED(0xe8,0,127);r=mini_published(in,bank,&snapshot,CF_VOLUME);need(r.program_owner==snapshot.tracks[20].program_owner&&r.bits==0x3f800000,"Mini master retains calibrated full range");
  MINI_MENU(84,0);MINI_MENU(85,1);snapshot.tracks[1].fields[CF_MUTE].available=0;mini_feedback(surface,bank,&snapshot);need(!observed_led[top[1]],"unavailable track field has no light");mini_clean_commands(in);MINI_TAP(top[1]);need(!input_pending(in),"unavailable track field has no action");snapshot.tracks[1].fields[CF_MUTE].available=1;
  snapshot.ready=0;MINI_FEED(0x90,84,127);mini_feedback(surface,bank,&snapshot);need(!observed_ring[0]&&!observed_led[top[1]],"unready snapshot clears Mini feedback");snapshot.ready=1;MINI_FEED(0x80,84,0);need(mini_mode(bank)==0,"unready modifier press cannot cause delayed cycle");
  need(surfaces.banks[1].assignment==BA_TRACK&&!surfaces.banks[1].flip&&surface_encoder_field(surfaces.surfaces+1,surfaces.banks+1,0)==CF_PAN&&!surfaces.contexts[1].input.global_count,"Mini state does not leak into full X-Touch");

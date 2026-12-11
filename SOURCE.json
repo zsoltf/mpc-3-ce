@@ -2,31 +2,32 @@
   "firmware": "3.10.1.12 Gen1",
   "runtime_format": "CMD3201/MMV24",
   "runtime_location": "/usr/share/mpclearn/mcu",
-  "release": "v0.4.7",
-  "image_revision": "v0_4_7",
-  "native_info_label": "MPC 3 CE 0.4.7",
-  "status": "release-candidate",
-  "qualified_hardware": "MPC Live II: master-fader development runtime; exact v0.4.7 image not flashed",
+  "release": "v0.4.8",
+  "image_revision": "v0_4_8",
+  "native_info_label": "MPC 3 CE 0.4.8",
+  "status": "release-preparation",
+  "qualified_hardware": "Pending packaged-runtime comparison and review",
   "image_flash_tested": false,
   "debug_image_flash_tested": false,
-  "release_artifacts_current_for_source": true,
-  "product_candidate": "7085f6283cc87e3c7b2f57350a885dc9d9eb6991",
-  "development_source_base": "7085f6283cc87e3c7b2f57350a885dc9d9eb6991",
-  "recipe_source_commit": "7085f6283cc87e3c7b2f57350a885dc9d9eb6991",
-  "runtime_checksums": "firmware/v0.4.7-runtime.sha256",
-  "payload_checksums": "firmware/v0.4.7-payload.sha256",
-  "build_metadata": "BUILD.json is the immutable build-time record. Release qualification below distinguishes the development repair from the new image.",
+  "release_artifacts_current_for_source": false,
+  "product_candidate": "577049b9b7149c824e1084f73b43d10dff33d92d",
+  "development_source_base": "577049b9b7149c824e1084f73b43d10dff33d92d",
+  "recipe_source_commit": "577049b9b7149c824e1084f73b43d10dff33d92d",
+  "runtime_checksums": "firmware/v0.4.8-runtime.sha256",
+  "payload_checksums": "firmware/v0.4.8-payload.sha256",
+  "build_metadata": "BUILD.json records the original composition and packaging. The qualification record describes the Live II development trial.",
   "diagnostics_status": "Native Debug flash unqualified",
   "master_fader_qualification": {
-    "date": "2026-12-06",
+    "date": "2026-12-10",
     "hardware": "MPC Live II + full X-Touch MC/USB",
-    "source_commit": "2b4411332d1da64fd9b8815068d10312279baf73",
-    "evidence_commit": "2eb518c4513c5fab50ad9cba946c043626e181a0",
+    "source_commit": "4848685b73a8674f43350ff2241c1d63aa1fbf70",
+    "evidence_commit": "cfcdca8efe1941a8738d3c1d889edb9289b267b1",
     "runtime_location": "/data/mpclearn/dev",
     "observer_sha256": "5bae915303760c574f634290a44003f11e16bbfd7f65502385bc9379ff3f51fc",
-    "observations": "Native master source and commands, USB motor output, six settled updates from the physical fader, exact original volume restoration.",
-    "limits": "Development override with CE 0.4.6 admission. No v0.4.7 image flash or fresh listening acceptance.",
-    "release_comparison": "Image-location comparison composed from the identical M50 source inventory changes only observer location and alignment, three string-address literals, config path and derived build identity/manifest. From that image-location control, v0.4.7 changes only the MPC label byte, admitted executable hash, linker build IDs and derived manifests; every instruction is identical."
+    "bridge_sha256": "a2981df23ec0ad3ad8c97e137c6dfac86351133e853806e4d2b0357f0622eeea",
+    "observations": "Physical X-Touch master input updated native Out 1/2 volume. Touchscreen changes produced channel-9 USB feedback and the owner confirmed physical motor movement. Original gains and the pre-trial runtime were restored.",
+    "limits": "Development override admitted against CE 0.4.6. No v0.4.8 image flash or fresh listening acceptance.",
+    "release_comparison": "The observer changes only in runtime path, path alignment, three string-address literals, executable admission and build ID. The bridge and command client change only in executable admission and build ID. The shipped MPC executable differs from the trial executable only in the version digit."
   },
   "prior_listening_qualification": {
     "date": "2026-12-03",
@@ -36,13 +37,13 @@
     "reused_observations": "Sampler and mode round trip were observed at source 51685be67788512fe32c35712c54a5fbc0b4ce28, image 9073df2abfe44efcf139e1dc68cbb9d37bc2289057282cd0e7e9a605e27738a6; attributed through the v0.4.6 label/admission-only runtime comparison, not repeated on the December 3 v0.4.6 image.",
     "limits": "Native Debug image remains untested. Qualification covers this Live II and retained project; it is not general hardware or workload coverage."
   },
-  "payload_checksums_sha256": "b74b080c9409a266a076d6409d680555d073c73b519390ec2ad306ca2522e153",
+  "payload_checksums_sha256": "902d76a2fc91ccd844d52446cc1301944828519595b5c7ba1062b126e4a71474",
   "prepared_image": {
-    "image_sha256": "a6d05b65928036a7e2905d92d45003766983a4ecdaafe2b356ca7dbd595a1ac0",
-    "image_bytes": 168711176,
-    "rootfs_sha256": "5ef060045184fdc6272b510185143c01658917a416ce0e9fa963ec6ee19d93ee",
+    "image_sha256": "8b409031c3c693488dce4f05f4b3fe342d78681f407132750912f6615f12c229",
+    "image_bytes": 168675512,
+    "rootfs_sha256": "d17f067b3bb779f2f0bc18a710c356bdb235e07aea8e217b4a6e7d41c67e293b",
     "rootfs_bytes": 453051392,
-    "compressed_bytes": 168710816,
+    "compressed_bytes": 168675152,
     "compatible": [
       "inmusic,acv5",
       "inmusic,acv8",
@@ -56,64 +57,19 @@
   },
   "recipes": {
     "ssh": {
-      "manifest_sha256": "dd1ad751cb187e0e5fbd0988e7aa4a0156da82fe07a1a00772534cdef1e48457",
-      "patch_sha256": "22a978da74e089ce2b65b3da3a6b36ef0ffc10dda2ff5affbb101b7d075c5dda",
-      "root_sha256": "2c46a24db9b37195cf0aa4f265b7a5f3a7627b9c614b354d696f9fdc792c6c80"
+      "manifest_sha256": "cbc1e0687d03a1e4f74390755c5d49189d07a17bf7d193a9b6ba03615a70855f",
+      "patch_sha256": "a9d54e2be36041dd38ad44ac5c147f90e2def15ad039676d64ca04dbe1781027",
+      "root_sha256": "2e9842511a60ed3b7883f9ce406822cf6afd10544c7f350d035c5408f07f52b1"
     },
     "no-ssh": {
-      "manifest_sha256": "39fb798f82712799509e989d140789e923b86a3c6e1a3d4b07f1e586205fbd53",
-      "patch_sha256": "54cb87e1805f8a51e766fa6a1b822d86d3d0b88c289b48a2c7398591486c6e4e",
-      "root_sha256": "a0295b2743a3e299868e93606ba7922e6c9ae1e1f4b455d70b2bea8fc4367116"
+      "manifest_sha256": "085f80ab3ee5d55125b88a8cd189e43f91d4d2b39da84ccfe0eb2758a1a5befa",
+      "patch_sha256": "7f94e6076e7bb5176c66f19307dd783354c07c0da09cdd9aaa43459ead82a954",
+      "root_sha256": "54dac94c0901bbd1fcb6e0c8650d0ac6e120c967028a129fd6fa43c2076074a5"
     },
     "diagnostics": {
-      "manifest_sha256": "59e2e4289470485911460b1a3dfb36dbfe6f97dd5335b632e848e6e8ef1c1364",
-      "patch_sha256": "afed6af3c32147fce223dcf1a50cebe7c90867f730b5b914a67b20859bde0f6d",
-      "root_sha256": "b06a5ee6a68d332c49407e6ab4289d3532f00cdc6048af287b48d623c3e31d4b"
-    }
-  },
-  "public_reproduction": {
-    "source_commit": "6a35bd87d2fdfd342f228aab731806cf2ce05103",
-    "source_repository": "https://github.com/zsoltf/mpc-3-ce",
-    "source_inputs": "release/v0.4.7-source-inputs.json",
-    "source_inputs_sha256": "abb29c263eb9de0e33ce190422b18c294187e6633fd9ceeb44265a9b77e49ab5",
-    "payload_checksums_sha256": "b74b080c9409a266a076d6409d680555d073c73b519390ec2ad306ca2522e153",
-    "recomposed_mpc": {
-      "sha256": "d7d00b5165d7a20701c2fe09ff105e525db7d7addbd75d8dcf7e5dd920f8b1cb",
-      "bytes": 117887164
-    },
-    "scope": "The ten host files and CE executable were recomposed byte for byte from the public source commit. The nine files in payload_files_reproduced also match the archive; the host session manifest is regenerated during packaging. Other packaged files are identified by payload_checksums, not claimed as outputs of this composition.",
-    "original_build_inventory": {
-      "source_inputs_sha256": "659d4ce8a91a2ece13094b8310b26c7a3fd6ba41923f14c9c3d6f4dccdc61ffb",
-      "scope": "Broader private staging inventory recorded by immutable BUILD.json; public reproduction uses the separate allowlisted inventory above."
-    },
-    "recomposed_host_files": {
-      "command-client": "829ebb189ad8a7362c75ac95763e1c5dfc8ead674a358413efc3da70c8d71d16",
-      "command-observer.so": "a4319431068919ce73cbc2f45b09c4b5717092a0cc4c198aa7074ef7eb66c00e",
-      "config.h": "c736504873120d0db5dc390405b0da20f2260c6ffbfd4306ad045c42c40e9980",
-      "main-button": "f958fc7d0e1c6efd84526cf14efff86e2073fff49d1416daa059402799b65646",
-      "mcu": "722874162eb616e761731a07134097dfb79827cc75e6983e550ff6d1c792cf0e",
-      "mcu-session.sh": "9bf2ef1d858c0f4f2fbddd583dc1be247867ed153169760efa2554307bf0efef",
-      "mirror-input": "03cfd6b11e84ba9500bcaa6dca1a40e45b2c0bf3b7491b01f8a458d9dd950351",
-      "mirror-read": "211554ffd6ae0ae00ee49c889955cc86ca1854e9f82e5c317d7b4322f8296392",
-      "mpclearn-controls": "fe1ec6f7e4527d45434b5f0d4b7d092989bf57f7eb2986fe76d04fd2f980b110",
-      "session-package.sha256": "c740699ad9c4b2f08de58fc2edf9d8399024b7009ac6b1747983ddb19542c71e"
-    },
-    "payload_files_reproduced": [
-      "command-client",
-      "command-observer.so",
-      "config.h",
-      "main-button",
-      "mcu",
-      "mcu-session.sh",
-      "mirror-input",
-      "mirror-read",
-      "mpclearn-controls"
-    ],
-    "packaging_manifest": {
-      "path": "session-package.sha256",
-      "host_sha256": "c740699ad9c4b2f08de58fc2edf9d8399024b7009ac6b1747983ddb19542c71e",
-      "payload_sha256": "b314c60c8f03cbb066016a20e0f908465752b23ae448632cbcd5f1667475c832",
-      "scope": "Packaging regenerates the session manifest after adding plugin-setup and plugin-bundle.json."
+      "manifest_sha256": "cc0664810a9e044d10d18971abe0eb2fb0ae1ef4f4333afd2465e0cb1b0fb908",
+      "patch_sha256": "b174bf67a5c8a159f55c9f79903c01ad0abfa755438a758b994f20d7c9925693",
+      "root_sha256": "fb998de46f9fad2d2e209acdb9614a1e65f535efe8779c581f89af1c127093e3"
     }
   }
 }

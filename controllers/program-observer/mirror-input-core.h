@@ -38,7 +38,7 @@ typedef struct {
 } InputFlight;
 typedef struct {MotorIdentity identity;CommandRequest request;unsigned pending,relative;float shift,lower,upper;} InputEffect;
 typedef struct {CommandRequest request;unsigned pending,relative,wait_tick,barriers[COMMAND_LANES],order;float shift,lower,upper;} InputQLink;
-typedef struct {uint32_t epoch,owner,incarnation,bits,expires;unsigned held,valid,reported,pending;int physical;} InputMaster;
+typedef struct {InputGesture desire;unsigned held,valid,reported;int physical;} InputMaster;
 #define INPUT_JOG_EVENTS 64u
 typedef struct {uint32_t operation,bits,epoch,owner,field,expires;uint64_t order;} InputGlobalEvent;
 typedef struct {CommandRequest request;uint64_t order;uint32_t clip_feedback_generation;} InputStepEvent;
@@ -103,17 +103,27 @@ static inline unsigned input_same_target(const MotorIdentity *a,const MotorIdent
  * keyed across the whole command owner, including project-global Select. */
 static inline void input_coalesce(MirrorInput *in,InputGesture *g,unsigned field){
  g->order=input_order(in);
- if(!in->coordinator)return;
- for(unsigned o=0;o<in->coordinator->count;o++)for(unsigned i=0;i<MIRROR_BANK;i++){
-  InputGesture *other=&in->coordinator->origins[o]->desires[i][field];
-  if(other!=g&&other->pending&&input_same_target(&other->identity,&g->identity,field))other->pending=0;
+ unsigned count=in->coordinator?in->coordinator->count:1;
+ for(unsigned o=0;o<count;o++){
+  MirrorInput *peer=in->coordinator?in->coordinator->origins[o]:in;
+  if(field==CF_VOLUME){
+   InputGesture *other=&peer->master.desire;
+   if(other!=g&&other->pending&&input_same_target(&other->identity,&g->identity,field))other->pending=0;
+  }
+  for(unsigned i=0;i<MIRROR_BANK;i++){
+   InputGesture *other=&peer->desires[i][field];
+   if(other!=g&&other->pending&&input_same_target(&other->identity,&g->identity,field))other->pending=0;
+  }
  }
 }
 static inline uint32_t input_pending_bits(MirrorInput *in,const MotorIdentity *id,unsigned field,uint32_t fallback){
- if(!in->coordinator)return fallback;
  uint64_t order=0;
- for(unsigned o=0;o<in->coordinator->count;o++){
-  const MirrorInput *peer=in->coordinator->origins[o];
+ unsigned count=in->coordinator?in->coordinator->count:1;
+ for(unsigned o=0;o<count;o++){
+  const MirrorInput *peer=in->coordinator?in->coordinator->origins[o]:in;
+  const InputGesture *master=&peer->master.desire;
+  if(field==CF_VOLUME&&master->pending&&master->order>=order&&input_same_target(&master->identity,id,field)){fallback=master->bits;order=master->order;}
+  if(!in->coordinator)break;
   for(unsigned i=0;i<MIRROR_BANK;i++){const InputGesture *g=&peer->desires[i][field];if(g->pending&&g->order>=order&&input_same_target(&g->identity,id,field)){fallback=g->bits;order=g->order;}}
   for(unsigned i=0;i<peer->edge_count;i++){const InputEdge *e=&peer->edges[(peer->edge_head+i)%INPUT_EDGES];if(e->field==field&&e->desire.pending&&e->desire.order>=order&&input_same_target(&e->desire.identity,id,field)){fallback=e->desire.bits;order=e->desire.order;}}
  }
@@ -229,12 +239,13 @@ static inline int input_health(MirrorInput *in){
  if(!s||!atomic_load_explicit(&s->alive,memory_order_acquire)||atomic_load(&s->closed)||atomic_load(&s->error)||atomic_load(&s->trace_error)){in->error=C_SOURCE_FAILURE;return 0;}
  return !in->error;
 }
-static inline void input_master_invalidate(MirrorInput *in){in->master.pending=in->master.valid=in->master.reported=0;}
+static inline void input_master_invalidate(MirrorInput *in){in->master.desire.pending=in->master.valid=in->master.reported=0;}
 static inline void input_master_discard(MirrorInput *in){memset(&in->master,0,sizeof(in->master));}
 static inline void input_master_sync(MirrorInput *in,const CopiedMirror *s){
- InputMaster *m=&in->master;const CopiedField *f=&s->master;
- if(!s->ready||!s->alive||s->error||!f->available){input_master_invalidate(in);return;}
- if(m->epoch!=s->epoch||m->owner!=f->owner_incarnation||m->incarnation!=f->incarnation){input_master_invalidate(in);m->epoch=s->epoch;m->owner=f->owner_incarnation;m->incarnation=f->incarnation;}
+ InputMaster *m=&in->master;const CopiedTrack *t=copied_master_output(s);
+ if(!t){input_master_invalidate(in);return;}
+ MotorIdentity target=bank_identity(s,t);
+ if(memcmp(&m->desire.identity,&target,sizeof(target))){input_master_invalidate(in);m->desire.identity=target;}
  if(!m->held)m->valid=1;
 }
 static inline void input_master_touch(MirrorInput *in,const CopiedMirror *s,int down){
@@ -247,13 +258,30 @@ static inline void input_master_pitch(MirrorInput *in,const CopiedMirror *s,int 
  /* Touch can report a stale physical position before any travel, including
   * one different from the latest source/motor target. It is a baseline only. */
  if(m->held&&!m->reported){m->reported=1;m->physical=position;return;}
- m->reported=1;m->physical=position;float value=position/16383.0f;memcpy(&m->bits,&value,4);m->expires=now+120000;m->pending=1;
- if(in->coordinator)for(unsigned i=0;i<in->coordinator->count;i++)if(in->coordinator->origins[i]!=in)in->coordinator->origins[i]->master.pending=0;
+ m->reported=1;m->physical=position;float value=position/16383.0f;
+ InputGesture *g=&m->desire;memcpy(&g->bits,&value,4);g->expires=now+120000;g->pending=1;input_coalesce(in,g,CF_VOLUME);
 }
-static inline int input_master_blocked(const MirrorInput *in){
- if(in->master.held||in->master.pending)return 1;
- for(unsigned i=0;i<COMMAND_SLOTS;i++)if(in->flights[i].flight&&in->flights[i].field==CF_MASTER&&!in->flights[i].acknowledged)return 1;
+/* The output strip and ninth fader can address the same Program, on one
+ * surface or on different surfaces. Neither motor chases an unsettled edit. */
+static inline int input_output_busy(const MirrorInput *in,const MotorIdentity *target){
+ unsigned count=in->coordinator?in->coordinator->count:1;
+ for(unsigned o=0;o<count;o++){
+  const MirrorInput *peer=in->coordinator?in->coordinator->origins[o]:in;
+  const InputGesture *master=&peer->master.desire;
+  if(master->pending&&input_same_target(target,&master->identity,CF_VOLUME))return 1;
+  for(unsigned i=0;i<MIRROR_BANK;i++){
+   const InputGesture *g=&peer->desires[i][CF_VOLUME];
+   if(g->pending&&input_same_target(target,&g->identity,CF_VOLUME))return 1;
+  }
+ }
+ for(unsigned i=0;i<COMMAND_SLOTS;i++){
+  const InputFlight *tx=in->flights+i;
+  if(tx->flight&&!tx->acknowledged&&tx->field==CF_VOLUME&&input_same_target(target,&tx->target,CF_VOLUME))return 1;
+ }
  return 0;
+}
+static inline int input_master_blocked(const MirrorInput *in,const MotorIdentity *target){
+ return in->error||in->master.held||in->master.desire.pending||input_output_busy(in,target);
 }
 static inline void input_jog_discard(MirrorInput *in){in->wheel_delta=0;in->wheel_operation=JOG_DATA;in->wheel_press=0;in->jog_head=in->jog_count=0;in->global_head=in->global_count=0;in->jog_rewind=in->jog_forward=in->jog_shift=0;in->jog_repeat_tick=0;in->jog_wait=0;in->stop_down=in->play_down=in->stop_play_wait=in->stop_home=0;}
 /* A project reload discards the old project's banked jog work, but Shift is a
@@ -1210,7 +1238,10 @@ static inline void input_settle(MirrorInput *in,MirrorBank *bank,const CopiedMir
    if(!command_publish_settlement(in->commands,tx->flight)){in->error=C_CLOSED;return;}
    /* Settlement does not change the controller's last received target. Keep
     * servo/host dedup intact; only a different actual MPC value needs output. */
-   MirrorFader *f=bank->faders+tx->strip;if(tx->field==bank_field(bank,tx->strip)&&!memcmp(&f->identity,&tx->target,sizeof(tx->target))){f->wait=1;f->barrier=now;}
+   if(tx->strip<MIRROR_BANK){
+    MirrorFader *f=bank->faders+tx->strip;
+    if(tx->field==bank_field(bank,tx->strip)&&!memcmp(&f->identity,&tx->target,sizeof(tx->target))){f->wait=1;f->barrier=now;}
+   }
    INPUT_LOG("SETTLED request=%u fader=%u epoch=%u track=%u binding=%u incarnation=%u commit_revision=%u current_revision=%u current_bits=%u field=%u tick=%u commit_tick=%u done_tick=%u\n",tx->flight,tx->strip+1,tx->target.epoch,tx->target.serial,tx->target.binding,tx->target.incarnation,tx->commit_revision,field->revision,field->bits,tx->field,now,tx->commit_tick,tx->done_tick);
    tx->acknowledged=1;in->settled++;
   }
@@ -1347,24 +1378,15 @@ static inline void input_submit(MirrorInput *in,MirrorBank *bank,const CopiedMir
   }
  }
  input_master_sync(in,s);
- if(in->master.pending){
-  InputMaster *m=&in->master;unsigned busy=0;for(unsigned i=0;i<COMMAND_SLOTS;i++)busy|=in->flights[i].flight&&in->flights[i].field==CF_MASTER;
-  if(now>m->expires){in->error=C_EXPIRED;return;}
-  float current;memcpy(&current,&s->master.bits,4);if((int)(current*16383.0f+0.5f)==m->physical)m->pending=0;
-  if(!busy&&m->pending){unsigned at=command_free(in->commands);if(at<COMMAND_SLOTS&&!INPUT_STOPPED()){
-   CommandState *c=in->commands;unsigned seq=atomic_load(&c->published)+1;
-   CommandRequest r={.seq=seq,.pid=c->pid,.start_lo=c->start_lo,.start_hi=c->start_hi,.origin_sec=c->origin_sec,.origin_nsec=c->origin_nsec,.epoch=s->epoch,.bits=m->bits,.created=now,.expires=m->expires,.before_bits=s->master.bits,.before_revision=s->master.revision,.reserved=CF_MASTER,.field_incarnation=m->incarnation,.project_owner=s->project_owner,.global_owner=m->owner};
-   InputFlight *tx=in->flights+at;input_flight_init(in,tx);tx->flight=seq;tx->field=CF_MASTER;tx->bits=r.bits;tx->expires=r.expires;tx->global_owner=r.global_owner;tx->global_epoch=r.epoch;tx->field_incarnation=r.field_incarnation;tx->property=s->master.property;tx->before_revision=r.before_revision;
-   if(!command_publish_request_at(c,&r,at)){memset(tx,0,sizeof(*tx));if(!atomic_load(&c->new_project_intent))in->error=C_CLOSED;return;}m->pending=0;in->submitted++;INPUT_LOG("MASTER_SUBMIT request=%u owner=%u field_incarnation=%u bits=%u epoch=%u tick=%u\n",seq,r.global_owner,r.field_incarnation,r.bits,r.epoch,now);
-  }}
- }
+ /* The ninth fader contributes one volume desire to the same round robin. */
+ const unsigned continuous=MIRROR_BANK*CF_COUNT+1;
  unsigned start=in->next_strip,edges=in->edge_count,edges_submitted=0;
- for(unsigned step=0;step<edges+MIRROR_BANK*CF_COUNT;step++){
-  unsigned at=(start+(step<edges?0:step-edges))%(MIRROR_BANK*CF_COUNT),strip=at/CF_COUNT,field_id=at%CF_COUNT;
+ for(unsigned step=0;step<edges+continuous;step++){
+  unsigned at=(start+(step<edges?0:step-edges))%continuous,strip=at/CF_COUNT,field_id=at%CF_COUNT;
   InputGesture *g;
   if(step<edges){if(edges_submitted==8)continue;InputEdge *e=in->edges+(in->edge_head+step)%INPUT_EDGES;strip=e->strip;field_id=e->field;g=&e->desire;
    if(!bank->ready||memcmp(&g->identity,&bank->strips[strip],sizeof(g->identity))){g->pending=0;continue;}
-  }else g=&in->desires[strip][field_id];
+  }else g=strip==MIRROR_BANK?&in->master.desire:&in->desires[strip][field_id];
   if(!g->pending)continue;
   if(step<edges&&!input_order_admit(in,g->order))continue;
   if(input_existing(in,&g->identity,field_id))continue;
@@ -1388,7 +1410,7 @@ static inline void input_submit(MirrorInput *in,MirrorBank *bank,const CopiedMir
   InputFlight *tx=in->flights+slot;input_flight_init(in,tx);
   tx->flight=n+1;tx->target=g->identity;tx->strip=strip;tx->bits=g->bits;tx->expires=g->expires;tx->before_revision=field->revision;tx->field=field_id;tx->field_incarnation=field->incarnation;tx->property=field->property;tx->phase=tx->commit_revision=tx->commit_tick=tx->done_tick=0;
   memset(tx->cursor,0,sizeof(tx->cursor));if(!command_publish_request_at(c,&r,slot)){memset(tx,0,sizeof(*tx));if(!atomic_load(&c->new_project_intent))in->error=C_CLOSED;return;}
-  g->pending=0;in->submitted++;if(step<edges)edges_submitted++;if(step>=edges)in->next_strip=(at+1)%(MIRROR_BANK*CF_COUNT);
+  g->pending=0;in->submitted++;if(step<edges)edges_submitted++;if(step>=edges)in->next_strip=(at+1)%continuous;
   INPUT_LOG("SUBMIT request=%u fader=%u epoch=%u track=%u binding=%u incarnation=%u bits=%u field=%u tick=%u continuous; awaiting source settlement\n",n+1,strip+1,r.epoch,r.serial,r.binding,r.incarnation,r.bits,r.reserved,now);
  }
  while(in->edge_count&&!in->edges[in->edge_head].desire.pending){in->edge_head=(in->edge_head+1)%INPUT_EDGES;in->edge_count--;}

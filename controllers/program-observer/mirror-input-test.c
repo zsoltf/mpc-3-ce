@@ -162,6 +162,13 @@ static void snapshot_fixture(CopiedMirror *s,unsigned n){
  for(unsigned i=0;i<n;i++)s->tracks[i]=(CopiedTrack){.serial=i+1,.track=0x10000+i*0x1000,.program=0x90000+i*0x1000,.incarnation=i+1,.binding=i+1,.vptr=MODEL_DRUMPROGRAM_VPTR,.revision=2,.bits=0x3f000000,.seed=1,.available=1,.track_owner=2+i*2,.program_owner=3+i*2};
  for(unsigned i=0;i<n;i++)for(unsigned f=CF_PAN;f<CF_COUNT;f++)s->tracks[i].fields[f]=(CopiedField){.property=(channel_kind(f)==CO_TRACK?s->tracks[i].track:s->tracks[i].program)+channel_offset(f),.incarnation=10+i*CF_COUNT+f,.owner_incarnation=channel_kind(f)==CO_TRACK?s->tracks[i].track_owner:s->tracks[i].program_owner,.revision=2,.bits=f==CF_PAN?0x3f000000:0,.available=1,.seed=1};
 }
+/* Keep the Toolbar field live at a different level from mixer Out 1/2. */
+static void master_output_fixture(CopiedMirror *s,unsigned row){
+ need(row<s->count,"master fixture has an inventory row");
+ s->tracks[row].kind=9;s->tracks[row].vptr=MODEL_MASTEROUTPUTPROGRAM_VPTR;
+ copy_master_output_row(s,row);
+ s->master=(CopiedField){.available=1,.bits=0x3e000000,.owner_incarnation=700,.incarnation=701,.revision=2};
+}
 static void reset_fixture(CommandState *commands,MirrorInput *in,MirrorBank *bank,CopiedMirror *s,unsigned n){
  following.enabled=1;motor_follow_reset(&following);memset(commands,0,sizeof(*commands));memset(&command_coordinator,0,sizeof(command_coordinator));commands->seconds=900;commands->owner_token=123;atomic_store(&commands->alive,1);need(input_begin(in,commands,coordinator_flights),"fresh synthetic input state");bank_init(bank);snapshot_fixture(s,n);bank_apply(bank,s,100);
 }
@@ -245,13 +252,21 @@ static void collection_production_checks(void){
  saved.records[2]=saved.records[0];saved.records[2].enabled=0;
  char directory[]="/tmp/mpclearn-two-surface-XXXXXX";need(mkdtemp(directory)!=NULL,"collection preference directory");char path[256],option[300];snprintf(path,sizeof(path),"%s/controller-preferences",directory);snprintf(option,sizeof(option),"--controller-preferences=%s",path);
  need(mcu_controller_preferences_write_collection(path,&saved),"persist exact three-record collection");char *args[]={(char*)"mirror-input",(char*)"/volume",(char*)"/command",option};need(servo_arguments(4,args)==3&&runtime_collection.count==3,"production arguments retain all persisted records, not just first enabled");
- collection_init(&surfaces,&runtime_collection);surfaces.seq=(snd_seq_t*)1;surfaces.sink=1;surfaces.source=2;fake_subscriptions=fake_unsubscriptions=fake_close_count=0;
+ inherited_holds=1u<<8;collection_init(&surfaces,&runtime_collection);surfaces.seq=(snd_seq_t*)1;surfaces.sink=1;surfaces.source=2;fake_subscriptions=fake_unsubscriptions=fake_close_count=0;
  const char *prior_adapter=stop_adapter_exe;stop_adapter_exe="/absent-adapter";fake_enumeration(NULL,0);relay_ports=0;
  need(collection_stop_ingress(&surfaces)&&surfaces.stop_sink==4&&relay_ports==1,"production private Stop ingress starts before adapter/MPC route exists");
  Surface relay={.seq=surfaces.seq};need(!surface_stop_route(&relay,state),"actual Stop delivery still rejects the absent exact adapter/MPC subscription");stop_adapter_exe=prior_adapter;
  const unsigned read=SND_SEQ_PORT_CAP_READ|SND_SEQ_PORT_CAP_SUBS_READ,write=SND_SEQ_PORT_CAP_WRITE;
  FakeClient clients[]={{"Surface A",SND_SEQ_USER_CLIENT,129,1,{{"From A",read,0}}},{"Feedback A",SND_SEQ_USER_CLIENT,130,1,{{"To A",write,1}}},{"Surface B",SND_SEQ_USER_CLIENT,131,1,{{"From B",read,2}}},{"Feedback B",SND_SEQ_USER_CLIENT,132,1,{{"To B",write,3}}}};
  fake_enumeration(clients,4);need(collection_topology(&surfaces,state)&&surfaces.connected==2&&fake_subscriptions==2,"production collection attaches both enabled split-port surfaces and ignores disabled duplicate");
+ /* A touch held before this bridge started belongs to the old gesture. */
+ master_output_fixture(&snapshot,15);
+ input_master_pitch(&surfaces.contexts[0].input,&snapshot,10240,1000);
+ need(surfaces.surfaces[0].master_touch&&surfaces.contexts[0].input.master.held&&!surfaces.contexts[0].input.master.desire.pending,"inherited master hold blocks input as well as motor motion");
+ input_master_touch(&surfaces.contexts[0].input,&snapshot,0);surfaces.surfaces[0].master_touch=0;
+ input_master_pitch(&surfaces.contexts[0].input,&snapshot,10240,1001);
+ need(surfaces.contexts[0].input.master.desire.pending,"release admits subsequent travel on the current output");
+ input_master_discard(&surfaces.contexts[0].input);
  need(surfaces.topology_scans==1&&surfaces.topology_rows==4,"one topology inventory for the entire collection");
  need(surfaces.contexts[0].input.flights==surfaces.contexts[1].input.flights&&surfaces.contexts[0].input.flights==input.flights,"all origins use sole coordinator flight storage");
  surfaces.focus=0;surfaces.banks[1].assignment=BA_EFFECT;need(collection_interest_view(&surfaces,BA_EFFECT)==surfaces.banks+1,"mixer interaction on A retains B's only effects demand");surfaces.banks[0].assignment=BA_EFFECT;need(collection_interest_view(&surfaces,BA_EFFECT)==surfaces.banks,"interaction chooses one competing expensive view");surfaces.banks[0].assignment=surfaces.banks[1].assignment=BA_TRACK;
@@ -749,15 +764,15 @@ static void profile_policy_checks(void){
  MINI_EVENT(push_up);need(surface_event(&mini_event,mini_address,&kind,&channel,&value)==1&&kind==5&&channel==32&&!value,"captured Mini V-Pot release uses existing MCU push semantics");
  MINI_EVENT(play_down);need(surface_event(&mini_event,mini_address,&kind,&channel,&value)==1&&kind==12&&channel==94&&value,"captured Mini Play press uses existing MCU transport semantics");
  MINI_EVENT(master_low);need(surface_event(&mini_event,mini_address,&kind,&channel,&value)==1&&kind==10&&channel==8&&value==0,"captured Mini master minimum maps to the existing command-domain minimum");
- s.master=(CopiedField){.property=0x800a8,.owner_incarnation=100,.incarnation=101,.bits=0x3f000000,.revision=2,.available=1,.seed=1};input_master_pitch(&in,&s,value,102);input_pump(&in,&b,&s,102);CommandRequest mini_request;need(command_request_read(c->slots,1,&mini_request)&&mini_request.reserved==CF_MASTER&&mini_request.bits==0,"captured Mini master minimum publishes an exact zero master request");
- reset_fixture(c,&in,&b,&s,8);s.master=(CopiedField){.property=0x800a8,.owner_incarnation=100,.incarnation=101,.bits=0x3f000000,.revision=2,.available=1,.seed=1};MINI_EVENT(master_high);need(surface_event(&mini_event,mini_address,&kind,&channel,&value)==1&&kind==10&&value==16383,"captured Mini raw maximum 16256 calibrates to the existing command-domain maximum");input_master_pitch(&in,&s,value,103);input_pump(&in,&b,&s,103);need(command_request_read(c->slots,1,&mini_request)&&mini_request.reserved==CF_MASTER&&mini_request.bits==0x3f800000,"captured Mini master maximum publishes exact unity");
+ master_output_fixture(&s,s.count-1);input_master_pitch(&in,&s,value,102);input_pump(&in,&b,&s,102);CommandRequest mini_request;need(command_request_read(c->slots,1,&mini_request)&&mini_request.reserved==CF_VOLUME&&mini_request.program_owner==s.tracks[s.count-1].program_owner&&mini_request.bits==0,"captured Mini master minimum publishes an exact zero master request");
+ reset_fixture(c,&in,&b,&s,8);master_output_fixture(&s,s.count-1);MINI_EVENT(master_high);need(surface_event(&mini_event,mini_address,&kind,&channel,&value)==1&&kind==10&&value==16383,"captured Mini raw maximum 16256 calibrates to the existing command-domain maximum");input_master_pitch(&in,&s,value,103);input_pump(&in,&b,&s,103);need(command_request_read(c->slots,1,&mini_request)&&mini_request.reserved==CF_VOLUME&&mini_request.program_owner==s.tracks[s.count-1].program_owner&&mini_request.bits==0x3f800000,"captured Mini master maximum publishes exact unity");
  MINI_EVENT(master_outside);need(surface_event(&mini_event,mini_address,&kind,&channel,&value)<0,"Mini rejects master input above its captured physical range instead of extrapolating");
  MINI_EVENT(strip_pitch);need(!surface_event(&mini_event,mini_address,&kind,&channel,&value),"Mini profile ignores absent strip faders");MINI_EVENT(master_touch);need(!surface_event(&mini_event,mini_address,&kind,&channel,&value),"Mini profile ignores absent touch sensing");MINI_EVENT(jog);need(!surface_event(&mini_event,mini_address,&kind,&channel,&value),"Mini profile ignores absent jog wheel");
 #undef MINI_EVENT
  snd_midi_event_free(codec);
  unsigned mini_pitch=0,mini_lcd=observed_lcd_count,mini_time=observed_position_count,mini_meter=0,mini_colors=observed_color_count,mini_rings=0;for(unsigned i=0;i<9;i++)mini_pitch+=observed_pitch_count[i];for(unsigned i=0;i<8;i++){mini_meter+=observed_press_count[i];mini_rings+=observed_ring_count[i];}
  Surface mini_surface={.source=3,.full=mini_address};unsigned mini_echo_count=output_count;need(surface_servo(&mini_surface,&b,0,12000,109)&&output_count==mini_echo_count,"Mini suppresses raw pitch echo even when the diagnostic echo option was requested");reset_fixture(c,&in,&b,&s,0);s.ready=0;s.epoch=0;s.heartbeat=110;fixture_motor_pass(&mini_surface,&b,&s,110);need(mini_surface.chooser_cleared,"Mini chooser output completes without motor feedback");
- reset_fixture(c,&in,&b,&s,8);s.master=(CopiedField){.property=0x800a8,.owner_incarnation=100,.incarnation=101,.bits=0x3f800000,.revision=2,.available=1,.seed=1};for(unsigned i=0;i<8;i++)fixture_motor_pass(&mini_surface,&b,&s,120+i);
+ reset_fixture(c,&in,&b,&s,8);master_output_fixture(&s,s.count-1);for(unsigned i=0;i<8;i++)fixture_motor_pass(&mini_surface,&b,&s,120+i);
  unsigned mini_after_pitch=0,mini_after_meter=0,mini_after_rings=0;for(unsigned i=0;i<9;i++)mini_after_pitch+=observed_pitch_count[i];for(unsigned i=0;i<8;i++){mini_after_meter+=observed_press_count[i];mini_after_rings+=observed_ring_count[i];need(!following.motors[i].bound,"Mini skips strip motor eligibility and due state");}
  need(mini_after_pitch==mini_pitch&&!following.motors[8].bound,"Mini emits no chooser, source-following, master or strip motor pitch output");need(observed_lcd_count==mini_lcd&&observed_position_count==mini_time&&mini_after_meter==mini_meter&&observed_color_count==mini_colors,"Mini suppresses LCD, time, meters and vendor color feedback");need(mini_after_rings>mini_rings&&observed_led[93]==127,"Mini retains production V-Pot ring and global button feedback");
 
@@ -1503,19 +1518,74 @@ static void stop_relay_checks(void){
 }
 static void master_policy_checks(void){
  CommandState *c=calloc(1,sizeof(*c));need(c!=NULL,"master input fixture");MirrorInput in;MirrorBank bank;MIRROR_COPY(s);reset_fixture(c,&in,&bank,&s,2);
- s.master=(CopiedField){.property=0x800a8,.owner_incarnation=100,.incarnation=101,.bits=0x3f000000,.revision=2,.available=1,.seed=1};
+ master_output_fixture(&s,s.count-1);
  snd_midi_event_t *codec;need(!snd_midi_event_new(16,&codec),"master raw MIDI codec");snd_seq_addr_t full={32,0};unsigned char down[]={0x90,112,127},pitch[]={0xe8,0,96},travel[]={0xe8,0,80},up[]={0x90,112,0};unsigned outputs=output_count;
  raw_input(codec,down,full,&in,&bank,&s,101);raw_input(codec,pitch,full,&in,&bank,&s,102);input_pump(&in,&bank,&s,102);
- need(in.master.held&&!in.master.pending&&!in.submitted&&input_master_blocked(&in)&&output_count==outputs,"first touched master pitch establishes stale physical baseline without source write or echo");
+ need(in.master.held&&!in.master.desire.pending&&!in.submitted&&input_master_blocked(&in,&in.master.desire.identity)&&output_count==outputs,"first touched master pitch establishes stale physical baseline without source write or echo");
  raw_input(codec,down,full,&in,&bank,&s,102);raw_input(codec,pitch,full,&in,&bank,&s,102);input_pump(&in,&bank,&s,102);need(!in.submitted,"duplicate touch and stationary baseline do not create master travel");
- raw_input(codec,travel,full,&in,&bank,&s,103);need(in.master.pending,"later touched master travel is admitted");input_pump(&in,&bank,&s,103);
- CommandRequest r;need(command_request_read(c->slots,1,&r)&&r.reserved==CF_MASTER&&r.global_owner==100&&r.field_incarnation==101&&!r.serial&&!r.binding&&!r.incarnation&&!r.track_owner&&!r.program_owner,"master request uses actual global owner, never a fabricated Track identity");
- raw_input(codec,up,full,&in,&bank,&s,104);need(input_master_blocked(&in),"call submission and touch release never certify master outcome");
- reset_fixture(c,&in,&bank,&s,9);s.master=(CopiedField){.property=0x800a8,.owner_incarnation=100,.incarnation=101,.bits=0x3f000000,.revision=2,.available=1,.seed=1};
- raw_input(codec,down,full,&in,&bank,&s,101);raw_input(codec,pitch,full,&in,&bank,&s,102);raw_input(codec,travel,full,&in,&bank,&s,102);input_bank_discard(&in);bank_navigate(&bank,1,103);input_pump(&in,&bank,&s,104);need(in.submitted==1,"bank remap preserves global master intent");
- reset_fixture(c,&in,&bank,&s,2);s.master=(CopiedField){.property=0x800a8,.owner_incarnation=100,.incarnation=101,.bits=0x3f000000,.revision=2,.available=1,.seed=1};raw_input(codec,down,full,&in,&bank,&s,101);raw_input(codec,pitch,full,&in,&bank,&s,102);raw_input(codec,travel,full,&in,&bank,&s,102);s.epoch++;input_pump(&in,&bank,&s,103);need(!in.submitted&&!in.master.valid&&!in.master.pending,"reload cancels unsent held master and forbids retargeting");
- raw_input(codec,pitch,full,&in,&bank,&s,104);need(!in.master.pending,"held old master remains invalid until physical release");raw_input(codec,up,full,&in,&bank,&s,105);raw_input(codec,pitch,full,&in,&bank,&s,106);need(in.master.pending,"fresh touchless movement binds current master after release");input_master_discard(&in);need(!in.master.held&&!in.master.pending&&!in.master.valid,"disconnect drops unsent master state");
+ raw_input(codec,travel,full,&in,&bank,&s,103);need(in.master.desire.pending,"later touched master travel is admitted");input_pump(&in,&bank,&s,103);
+ const CopiedTrack *out=s.tracks+1;CommandRequest r;
+ need(command_request_read(c->slots,1,&r)&&r.reserved==CF_VOLUME&&r.serial==out->serial&&r.binding==out->binding&&r.incarnation==out->incarnation&&r.track_owner==out->track_owner&&r.program_owner==out->program_owner&&r.before_bits==out->bits&&!r.global_owner,"master input binds the visible output Program volume");
+
+ raw_input(codec,up,full,&in,&bank,&s,104);need(input_master_blocked(&in,&in.master.desire.identity),"call submission and touch release never certify master outcome");
+ reset_fixture(c,&in,&bank,&s,12);master_output_fixture(&s,4);
+ raw_input(codec,down,full,&in,&bank,&s,101);raw_input(codec,pitch,full,&in,&bank,&s,102);raw_input(codec,travel,full,&in,&bank,&s,102);input_bank_discard(&in);bank_navigate(&bank,1,103);input_pump(&in,&bank,&s,104);need(in.submitted==1&&command_request_read(c->slots,1,&r)&&r.serial==s.tracks[4].serial,"bank remap preserves master output intent");
+ reset_fixture(c,&in,&bank,&s,2);master_output_fixture(&s,s.count-1);raw_input(codec,down,full,&in,&bank,&s,101);raw_input(codec,pitch,full,&in,&bank,&s,102);raw_input(codec,travel,full,&in,&bank,&s,102);s.epoch++;input_pump(&in,&bank,&s,103);need(!in.submitted&&!in.master.valid&&!in.master.desire.pending,"reload cancels unsent held master and forbids retargeting");
+ raw_input(codec,pitch,full,&in,&bank,&s,104);need(!in.master.desire.pending,"held old master remains invalid until physical release");raw_input(codec,up,full,&in,&bank,&s,105);raw_input(codec,pitch,full,&in,&bank,&s,106);need(in.master.desire.pending,"fresh touchless movement binds current master after release");input_master_discard(&in);need(!in.master.held&&!in.master.desire.pending&&!in.master.valid,"disconnect drops unsent master state");
  snd_midi_event_free(codec);free(c);puts("PASS raw master E8/touch112 stale baseline, later held travel and touchless input to typed request, no echo, pending motor suppression, bank independence and reload/disconnect cancellation (source snapshot/ALSA output substituted)");
+}
+static void master_output_checks(void){
+ MirrorState *state=calloc(1,sizeof(*state));CommandState *commands=calloc(1,sizeof(*commands));
+ need(state&&commands,"master output fixtures");
+ MIRROR_COPY(s);MirrorBank unused;reset_fixture(commands,&input,&unused,&s,0);collection_fixture_source(state);
+ /* An ordinary output precedes Out 1/2. Their tracks and the selected track
+  * carry different identities. Rotate through the actual copied inventory. */
+ const unsigned row=11;MirrorBinding *out=state->tracks+row,*other=state->tracks+2;
+ atomic_store(&other->kind,9);atomic_store(&other->vptr,MODEL_OUTPUTPROGRAM_VPTR);
+ atomic_store(&out->kind,9);atomic_store(&out->vptr,MODEL_MASTEROUTPUTPROGRAM_VPTR);
+ atomic_store(&state->heartbeat,100);
+ need(copy_mirror_view(state,&s,0)&&copied_master_output(&s)==s.tracks+row,"copy resolves the typed output independently of its bank position");
+ McuControllerCollection saved={.count=2};mcu_controller_default(saved.records);mcu_controller_default(saved.records+1);
+ collection_init(&surfaces,&saved);
+ Surface *surface=surfaces.surfaces;MirrorBank *bank=surfaces.banks,*outputs=bank+1;
+ MirrorInput *a=&surfaces.contexts[0].input,*b=&surfaces.contexts[1].input;
+ bank_view(outputs,BV_OUTPUT,100);bank_apply(outputs,&s,100);
+ need(outputs->strips[1].serial==row+1,"Out 1/2 is the second output strip");
+ s.master=(CopiedField){.available=1,.bits=0x3f800000,.incarnation=77,.revision=2,.owner_incarnation=88};
+ unsigned count=observed_pitch_count[8];
+ bank_apply(bank,&s,100);need(channel_output(surface,bank,&s,100)&&observed_pitch_count[8]==count+1&&observed_pitch[8]==4096,"MCU channel 9 reports Out 1/2 while the Toolbar gain is unity");
+ s.master.bits=0;s.master.revision+=2;s.heartbeat=110;bank_apply(bank,&s,110);
+ need(channel_output(surface,bank,&s,110)&&observed_pitch_count[8]==count+1,"Toolbar gain changes leave the master motor at the mixer level");
+ atomic_store(&state->cells[row].bits,0x3f400000);atomic_store(&state->cells[row].revision,4);atomic_store(&state->heartbeat,120);
+ need(copy_mirror_view(state,&s,0),"copy new output Program revision");bank_apply(bank,&s,120);
+ need(channel_output(surface,bank,&s,120)&&observed_pitch_count[8]==count+2&&observed_pitch[8]==12287,"a fresh output volume change reaches MCU channel 9");
+ input_master_pitch(a,&s,4000,121);input_control(b,outputs,&s,1,CF_VOLUME,1,0,122);
+ float relative;memcpy(&relative,&b->desires[1][CF_VOLUME].bits,4);
+ need(!a->master.desire.pending&&relative==4000.f/16383.f+1.f/127.f,"output encoder on a peer continues the pending master edit");
+ input_master_pitch(a,&s,6000,123);
+ need(!b->desires[1][CF_VOLUME].pending&&a->master.desire.pending,"master supersedes pending output strip edit on another surface");
+ input_submit(b,outputs,&s,123);input_submit(a,bank,&s,123);
+ CommandRequest r;need(command_request_read(commands->slots,1,&r)&&r.reserved==CF_VOLUME&&r.serial==row+1&&r.before_revision==4&&!r.global_owner,"one output Program volume request across both surfaces");
+ input_pitch(b,outputs,1,10000,124);input_submit(b,outputs,&s,124);
+ need(atomic_load(&commands->published)==1&&b->desires[1][CF_VOLUME].pending&&input_output_busy(a,&a->master.desire.identity),"output strip waits for in-flight master volume before the next command");
+ complete(commands,1,125);s.tracks[row].bits=r.bits;s.tracks[row].revision=6;s.heartbeat=126;
+ input_settle(&input,bank,&s,126);need(a->settled==1&&!input.error&&!a->error,"ninth fader settles through the normal Program volume receipt");
+ reclaim_fixture(commands,1);input_settle(&input,bank,&s,127);input_submit(b,outputs,&s,127);
+ need(command_request_read(commands->slots,2,&r)&&r.reserved==CF_VOLUME&&r.serial==row+1&&r.before_revision==6,"output strip submits against settled source revision");
+ complete(commands,2,128);s.tracks[row].bits=r.bits;s.tracks[row].revision=8;s.heartbeat=129;
+ input_settle(&input,bank,&s,129);need(b->settled==1,"output strip settles on its own origin");
+ reclaim_fixture(commands,2);input_settle(&input,bank,&s,130);need(input_drained(&input),"both output edits reclaimed");
+ atomic_store(&other->vptr,MODEL_MASTEROUTPUTPROGRAM_VPTR);
+ need(copy_mirror_view(state,&s,0)&&!copied_master_output(&s),"ambiguous master output unavailable");
+ count=observed_pitch_count[8];bank_apply(bank,&s,130);
+ need(channel_output(surface,bank,&s,130)&&observed_pitch_count[8]==count,"ambiguous source emits no master feedback");
+ input_master_pitch(a,&s,13000,130);need(!a->master.valid&&!a->master.desire.pending,"ambiguous source cancels master input");
+ atomic_store(&other->vptr,MODEL_OUTPUTPROGRAM_VPTR);atomic_store(&state->cells[row].live,0);
+ need(copy_mirror_view(state,&s,0)&&!copied_master_output(&s),"retired volume is unavailable despite retained typed row");
+ atomic_store(&out->vptr,MODEL_OUTPUTPROGRAM_VPTR);atomic_store(&state->cells[row].live,1);
+ need(copy_mirror_view(state,&s,0)&&!copied_master_output(&s),"ordinary outputs cannot replace the master");
+ free(commands);free(state);memset(&input,0,sizeof(input));
+ puts("PASS copied master output -> channel 9, distinct Toolbar gain, typed volume edits, shared output-strip settlement and absent/ambiguous/retired source (MPC state, native execution and ALSA endpoints substituted)");
 }
 static void drum_surface_checks(void){
  CommandState *c=calloc(1,sizeof(*c));need(c!=NULL,"pad surface command state");MirrorInput in;MirrorBank b;MIRROR_COPY(s);reset_fixture(c,&in,&b,&s,1);s.selection.bits=s.tracks[0].track;s.selected_serial=s.tracks[0].serial;s.pad_count=128;
@@ -1579,7 +1649,7 @@ static void binding_sync_checks(void){
  memset(observed_pitch_count,0,sizeof(observed_pitch_count));snapshot.heartbeat=110;fixture_motor_pass(&surface,&bank,&snapshot,110);snapshot.heartbeat=111;fixture_motor_pass(&surface,&bank,&snapshot,111);
  for(unsigned i=0;i<9;i++)need(observed_pitch_count[i]==1&&observed_pitch[i]==0&&following.motors[i].last_sent==0,"chooser establishes actual emitted zero");
  bank_touch(&bank,0,1,115);input.desires[1][CF_VOLUME].pending=1;surface.master_touch=1;following.enabled=0;
- snapshot_fixture(&snapshot,16);snapshot.master=(CopiedField){.available=1,.bits=0x3f000000,.owner_incarnation=700,.incarnation=701,.revision=2};
+ snapshot_fixture(&snapshot,17);master_output_fixture(&snapshot,16);
  for(unsigned i=8;i<16;i++)snapshot.tracks[i].bits=0x3e800000;
  snapshot.heartbeat=120;fixture_motor_pass(&surface,&bank,&snapshot,120);snapshot.heartbeat=130;fixture_motor_pass(&surface,&bank,&snapshot,130);
  for(unsigned i=0;i<9;i++)need(observed_pitch_count[i]==1&&following.motors[i].last_sent==0,"fresh binding preserves known origin and Off suppresses final synchronization");
@@ -1679,7 +1749,7 @@ static void qlink_mode_routing_checks(void){
 static void following_reenable_checks(void){
  char directory[]="/tmp/mpclearn-resync.XXXXXX",path[256];need(mkdtemp(directory)!=NULL,"re-enable preference directory");snprintf(path,sizeof(path),"%s/surface-preferences",directory);
  CommandState *c=calloc(1,sizeof(*c));need(c!=NULL,"re-enable command fixture");MirrorBank bank;MIRROR_COPY(snapshot);Surface surface={.source=3,.full={32,0}};
- reset_fixture(c,&input,&bank,&snapshot,8);snapshot.master=(CopiedField){.available=1,.bits=0x3f000000,.owner_incarnation=700,.incarnation=701,.revision=2};
+ reset_fixture(c,&input,&bank,&snapshot,9);master_output_fixture(&snapshot,8);
  memset(observed_pitch_count,0,sizeof(observed_pitch_count));snapshot.heartbeat=110;fixture_motor_pass(&surface,&bank,&snapshot,110);
  for(unsigned i=0;i<9;i++)need(observed_pitch_count[i]==1&&observed_pitch[i]==8192,"all channels establish initial authoritative output through production gates");
  preferences_path=path;input.jog_shift=1;surface_assignment(&surface,&input,&bank,&snapshot,50,120);need(!following.enabled,"actual Shift Flip turns following off");
@@ -1690,15 +1760,15 @@ static void following_reenable_checks(void){
  for(unsigned i=0;i<9;i++)need(observed_pitch_count[i]==1,"On waits for post-toggle source heartbeat");
  snapshot.heartbeat=150;fixture_motor_pass(&surface,&bank,&snapshot,150);
  for(unsigned i=0;i<9;i++)need(observed_pitch_count[i]==1,"On preserves observed manual travel quiet for every motor");
- bank_touch(&bank,0,1,160);input.desires[1][CF_VOLUME].pending=1;input.master.pending=1;snapshot.heartbeat=300;fixture_motor_pass(&surface,&bank,&snapshot,300);
+ bank_touch(&bank,0,1,160);input.desires[1][CF_VOLUME].pending=1;input.master.desire.pending=1;snapshot.heartbeat=300;fixture_motor_pass(&surface,&bank,&snapshot,300);
  need(observed_pitch_count[0]==1&&observed_pitch_count[1]==1&&observed_pitch_count[8]==1,"re-enable preserves channel touch and channel/master pending suppression");
  for(unsigned i=2;i<8;i++)need(observed_pitch_count[i]==2&&observed_pitch[i]==8192,"unchanged authoritative target catches up directly through bank_due without intermediates");
- bank_touch(&bank,0,0,310);input.desires[1][CF_VOLUME].pending=0;input.master.pending=0;surface.master_touch=1;snapshot.heartbeat=320;fixture_motor_pass(&surface,&bank,&snapshot,320);
+ bank_touch(&bank,0,0,310);input.desires[1][CF_VOLUME].pending=0;input.master.desire.pending=0;surface.master_touch=1;snapshot.heartbeat=320;fixture_motor_pass(&surface,&bank,&snapshot,320);
  need(observed_pitch_count[0]==2&&observed_pitch_count[1]==2&&observed_pitch_count[8]==1,"released channels resume while held master remains protected");
  surface.master_touch=0;
  for(unsigned now=330;now<2400;now+=10){snapshot.heartbeat=now;fixture_motor_pass(&surface,&bank,&snapshot,now);}
  for(unsigned i=0;i<9;i++)need(observed_pitch_count[i]>1&&observed_pitch[i]==8192,"all nine motors reacquire exact unchanged source after Off travel");
- need(!atomic_load(&c->published)&&snapshot.master.bits==0x3f000000,"follow toggle/output creates no native request or source value");
+ need(!atomic_load(&c->published)&&snapshot.tracks[8].bits==0x3f000000&&snapshot.master.bits==0x3e000000,"follow toggle/output creates no native request or source value");
  for(unsigned i=0;i<8;i++)need(snapshot.tracks[i].bits==0x3f000000,"track source remains unchanged across following toggle");
  need(!unlink(path)&&!rmdir(directory),"re-enable preference cleanup");preferences_path=NULL;preference_notice_until=0;memset(&input,0,sizeof(input));free(c);following.enabled=1;motor_follow_reset(&following);
  puts("PASS production strip eligibility/send loop and master output: Off travel -> On fresh-source catch-up, all nine motors, manual quiet and touch/pending gates; source/process/USB/ALSA substituted");
@@ -1857,9 +1927,9 @@ int main(int argc,char **argv){
  if(argc==2&&!strcmp(argv[1],"--novation")){novation_production_checks();return 0;}
  control_program_production_checks();
  novation_production_checks();
- if(argc==2&&!strcmp(argv[1],"--policy")){alarm(20);profile_policy_checks();mini_production_checks();runtime_cycle_checks();collection_production_checks();hui_unready_liveness_checks();outbound_update_checks();native_text_wire_checks();binding_sync_checks();binding_reversal_checks();qlink_mode_routing_checks();input_page_checks();following_reenable_checks();milestone_checks();drum_channel_checks();drum_surface_checks();policy_checks();toggle_midi_checks();assignment_checks();effects_policy_checks();jog_policy_checks();data_wheel_checks();sequence_duplicate_bridge_checks();blocking_gate_checks();stop_type_checks();stop_relay_checks();master_policy_checks();return 0;}
+ if(argc==2&&!strcmp(argv[1],"--policy")){alarm(20);profile_policy_checks();mini_production_checks();runtime_cycle_checks();collection_production_checks();hui_unready_liveness_checks();outbound_update_checks();native_text_wire_checks();binding_sync_checks();binding_reversal_checks();qlink_mode_routing_checks();input_page_checks();following_reenable_checks();milestone_checks();drum_channel_checks();drum_surface_checks();policy_checks();toggle_midi_checks();assignment_checks();effects_policy_checks();jog_policy_checks();data_wheel_checks();sequence_duplicate_bridge_checks();blocking_gate_checks();stop_type_checks();stop_relay_checks();master_policy_checks();master_output_checks();return 0;}
  if(argc!=3)return 2;
- alarm(20);profile_policy_checks();mini_production_checks();runtime_cycle_checks();collection_production_checks();hui_unready_liveness_checks();outbound_update_checks();native_text_wire_checks();binding_sync_checks();binding_reversal_checks();qlink_mode_routing_checks();input_page_checks();following_reenable_checks();milestone_checks();drum_channel_checks();drum_surface_checks();policy_checks();toggle_midi_checks();assignment_checks();effects_policy_checks();jog_policy_checks();data_wheel_checks();sequence_duplicate_bridge_checks();blocking_gate_checks();stop_type_checks();stop_relay_checks();master_policy_checks();
+ alarm(20);profile_policy_checks();mini_production_checks();runtime_cycle_checks();collection_production_checks();hui_unready_liveness_checks();outbound_update_checks();native_text_wire_checks();binding_sync_checks();binding_reversal_checks();qlink_mode_routing_checks();input_page_checks();following_reenable_checks();milestone_checks();drum_channel_checks();drum_surface_checks();policy_checks();toggle_midi_checks();assignment_checks();effects_policy_checks();jog_policy_checks();data_wheel_checks();sequence_duplicate_bridge_checks();blocking_gate_checks();stop_type_checks();stop_relay_checks();master_policy_checks();master_output_checks();
  char *defaults[]={"mirror-input","/volume","/command"};need(servo_arguments(3,defaults)==3&&servo_disabled,"separate-process composition uses default no-echo policy");
  int fd=open(argv[1],O_RDONLY|O_CLOEXEC);struct stat st;need(fd>=0&&!fstat(fd,&st)&&st.st_size==sizeof(MirrorState),"actual producer mirror file");
  const MirrorState *state=mmap(NULL,sizeof(*state),PROT_READ,MAP_SHARED,fd,0);need(state!=MAP_FAILED,"actual read-only mirror mapping");

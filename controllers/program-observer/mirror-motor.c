@@ -556,7 +556,7 @@ typedef struct {snd_seq_t *seq;snd_seq_addr_t full,output,ingress;int sink,sourc
  NovationState novation;HuiPickup native_pickup[32];
  ControlProgramState program;
  MotorIdentity native_touch_identity[32];
- ChannelWire wire[8];unsigned char colors[8];unsigned wire_valid[8],colors_valid,next_wire,mode_valid,mode_led[128],playing_valid,playing_value,master_owner,master_incarnation,master_touch,master_tick;int master_sent;unsigned char position_text[10];unsigned position_valid,chooser_cleared;
+ ChannelWire wire[8];unsigned char colors[8];unsigned wire_valid[8],colors_valid,next_wire,mode_valid,mode_led[128],playing_valid,playing_value,master_touch,master_tick;unsigned char position_text[10];unsigned position_valid,chooser_cleared;
  /* Last formatted playhead source, so an unchanged BBT skips formatting and
   * the ten-controller comparison instead of recomputing the same bytes. */
  unsigned position_bar,position_beat,position_clock,position_source;
@@ -964,7 +964,7 @@ static int surface_consume(Surface *s,MirrorBank *bank,const MirrorState *state,
      mini_unready_button(s,&SURFACE_VALUE(s,input),snapshot,channel,value,now);continue;
     }
     if(kind==1)bank_touch(bank,channel,value,now);
-    else if(kind==7){s->master_touch=value;s->master_tick=now;}
+    else if(kind==7){s->master_touch=value;SURFACE_VALUE(s,input).master.held=value;s->master_tick=now;}
     else if(kind==3){if(SURFACE_VALUE(s,controller).profile->protocol==MCU_PROTOCOL_HUI)(void)hui_pickup_position(s,channel,value);else{bank->faders[channel].physical=value;motor_follow_report(&SURFACE_VALUE(s,following).motors[channel],value,now,0);}}
     else if(kind==10&&mcu_has(&SURFACE_VALUE(s,controller),MCU_CAP_MASTER_MOTOR))motor_follow_report(&SURFACE_VALUE(s,following).motors[8],value,now,0);
     else if(kind==9&&channel==70)SURFACE_VALUE(s,input).jog_shift=value;
@@ -977,7 +977,7 @@ static int surface_consume(Surface *s,MirrorBank *bank,const MirrorState *state,
    if((kind==6||kind==9||kind==11||kind==12)&&mini_button(s,&SURFACE_VALUE(s,input),bank,snapshot,channel,value,now))continue;
    if(kind==1){s->display_until[channel]=now>UINT32_MAX-2000?UINT32_MAX:now+2000;input_touch(&SURFACE_VALUE(s,input),bank,snapshot,channel,value,now);INPUT_LOG("TOUCH fader=%u %s; channel motion input=%u tick=%u\n",channel+1,value?"down":"up",SURFACE_VALUE(s,input).gestures[channel].held,now);}
    else if(kind==7){s->master_touch=value;input_master_touch(&SURFACE_VALUE(s,input),snapshot,value);}
-   else if(kind==10){input_master_pitch(&SURFACE_VALUE(s,input),snapshot,value,now);if(mcu_has(&SURFACE_VALUE(s,controller),MCU_CAP_MASTER_MOTOR))motor_follow_report(&SURFACE_VALUE(s,following).motors[8],value,now,SURFACE_VALUE(s,input).master.pending);}
+   else if(kind==10){input_master_pitch(&SURFACE_VALUE(s,input),snapshot,value,now);if(mcu_has(&SURFACE_VALUE(s,controller),MCU_CAP_MASTER_MOTOR))motor_follow_report(&SURFACE_VALUE(s,following).motors[8],value,now,SURFACE_VALUE(s,input).master.desire.pending);}
    else if(kind==12)input_stop_button(&SURFACE_VALUE(s,input),snapshot,channel,value,now);
    else if(kind==8||kind==9)surface_jog(&SURFACE_VALUE(s,input),snapshot,kind,channel,value,now,s->data_wheel);
    else if(kind==11)surface_general_press(s,&SURFACE_VALUE(s,input),snapshot,channel,value,now);
@@ -1032,7 +1032,7 @@ static __attribute__((unused)) int surface_open(Surface *s,MirrorBank *bank,cons
  bank_disconnect(bank);
 #ifdef MIRROR_INPUT
  for(unsigned i=0;i<8;i++)if(SURFACE_VALUE(s,inherited_holds)&(1u<<i))bank->faders[i].touch=MT_DOWN;
- s->master_touch=(SURFACE_VALUE(s,inherited_holds)>>8)&1;SURFACE_VALUE(s,inherited_holds)=0;
+ SURFACE_VALUE(s,input).master.held=s->master_touch=(SURFACE_VALUE(s,inherited_holds)>>8)&1;SURFACE_VALUE(s,inherited_holds)=0;
 #endif
  BRIDGE_LOG("CONNECTED profile=%s from=%s/%s address=%u:%u type=%s to=%s/%s address=%u:%u type=%s; automatic fresh-source sync unless touch-down observed; physical touch on connection unknown\n",SURFACE_VALUE(s,controller).profile->name,SURFACE_VALUE(s,controller).client,SURFACE_VALUE(s,controller).port,s->full.client,s->full.port,endpoint_type_name(SURFACE_VALUE(s,controller).physical_only),SURFACE_VALUE(s,controller_output).client,SURFACE_VALUE(s,controller_output).port,s->output.client,s->output.port,endpoint_type_name(SURFACE_VALUE(s,controller_output).physical_only));return 1;
 fail:surface_close(s,bank);return 0;
@@ -1129,7 +1129,9 @@ static int strip_motor_ready(Surface *s,MirrorBank *bank,unsigned channel,uint32
   if(SURFACE_VALUE(s,input).effects[channel].pending)return 0;
   for(unsigned i=0;i<COMMAND_SLOTS;i++){const InputFlight *tx=SURFACE_VALUE(s,input).flights+i;if(tx->flight&&!tx->acknowledged&&tx->field==EFFECT_PARAMETER&&tx->effect_request.program_owner==f->identity.program_owner&&tx->effect_request.effect_slot==f->effect[1]&&tx->effect_request.effect_index==f->effect[2])return 0;}
  }
- return !input_blocked_field(&SURFACE_VALUE(s,input),channel,bank_field(bank,channel))&&bank_due(bank,channel,now)>=0&&motor_follow_due(&SURFACE_VALUE(s,following).motors[channel],now,SURFACE_VALUE(s,following).enabled&&!stopping)>=0;
+ MirrorInput *in=&SURFACE_VALUE(s,input);
+ if(f->identity.program_owner&&bank_field(bank,channel)==CF_VOLUME&&input_same_target(&f->identity,&in->master.desire.identity,CF_VOLUME)&&input_output_busy(in,&f->identity))return 0;
+ return !input_blocked_field(in,channel,bank_field(bank,channel))&&bank_due(bank,channel,now)>=0&&motor_follow_due(&SURFACE_VALUE(s,following).motors[channel],now,SURFACE_VALUE(s,following).enabled&&!stopping)>=0;
 }
 /* Called again after the production loop's immediate source/USB revalidation. */
 static int strip_motor_output(Surface *s,MirrorBank *bank,unsigned channel,uint32_t now){
@@ -1229,7 +1231,7 @@ static int channel_output(Surface *s,MirrorBank *bank,const CopiedMirror *snapsh
  if(SURFACE_VALUE(s,controller).profile->protocol==MCU_PROTOCOL_HUI)return hui_channel_output(s,bank,snapshot,now);
  if(bank->assignment!=BA_QLINK||bank->chooser||!bank->ready){SURFACE_VALUE(s,mode_notice_until)=SURFACE_VALUE(s,mode_notice_controller)=SURFACE_VALUE(s,mode_notice_generation)=SURFACE_VALUE(s,mode_notice_epoch)=0;}
  if(bank->chooser){
-  if(!s->chooser_cleared){s->master_sent=-1;s->master_tick=bank->heartbeat;}
+  if(!s->chooser_cleared)s->master_tick=bank->heartbeat;
   if(!chooser_output(s))return 0;
   uint32_t key[16]={0};key[15]=2;
   if(mcu_has(&SURFACE_VALUE(s,controller),MCU_CAP_MASTER_MOTOR)&&!motor_output(s,8,key,0,now,!s->master_touch&&bank->heartbeat>s->master_tick&&bank->heartbeat>SURFACE_VALUE(s,following).barrier))return 0;
@@ -1276,14 +1278,13 @@ static int channel_output(Surface *s,MirrorBank *bank,const CopiedMirror *snapsh
  if(surface_sampler_view(s))record=sampler_transport_led(snapshot,95);
  unsigned state_notes[8]={74,75,79,86,95,89,100,101},state_values[8]={snapshot->automation.available&&snapshot->automation.bits==1?auto_led:0,snapshot->automation.available&&snapshot->automation.bits==2?auto_led:0,snapshot->automation.available&&snapshot->automation.bits==0?auto_led:0,snapshot->loop.available&&snapshot->loop.bits?127:0,record,snapshot->click.available&&snapshot->click.bits?127:0,s->zoom_mode&&!s->data_wheel?127:0,s->data_wheel?0:127};
  if(mcu_has(&SURFACE_VALUE(s,controller),MCU_CAP_GLOBAL))for(unsigned i=0;i<8;i++){if(i>=6&&!mcu_has(&SURFACE_VALUE(s,controller),MCU_CAP_JOG))continue;if(!s->mode_valid||s->mode_led[state_notes[i]]!=state_values[i]||!s->state_valid[i]){snd_seq_ev_clear(&global);snd_seq_ev_set_noteon(&global,0,state_notes[i],state_values[i]);if(!channel_send(s,&global))return 0;s->mode_led[state_notes[i]]=state_values[i];s->state_valid[i]=1;}}
- /* Master input/feedback belongs to the distinct rooted MpcMixer owner.
-  * Pending native source settlement inhibits only its motor. */
- const CopiedField *master=&snapshot->master;
- if(mcu_has(&SURFACE_VALUE(s,controller),MCU_CAP_MASTER_MOTOR)){
- if(s->master_owner!=master->owner_incarnation||s->master_incarnation!=master->incarnation){s->master_owner=master->owner_incarnation;s->master_incarnation=master->incarnation;s->master_sent=-1;}
- if(master->available){float v;memcpy(&v,&master->bits,4);if(isfinite(v)&&v>=0&&v<=1){uint32_t key[16]={0};key[0]=snapshot->epoch;key[1]=master->owner_incarnation;key[2]=master->incarnation;key[15]=1;
-  if(!motor_output(s,8,key,(int)(v*16383.0f+0.5f),now,!s->master_touch&&!input_master_blocked(&SURFACE_VALUE(s,input))&&bank->heartbeat>SURFACE_VALUE(s,following).barrier))return 0;
- }}else SURFACE_VALUE(s,following).motors[8].bound=0;
+ const CopiedTrack *master=copied_master_output(snapshot);
+ if(mcu_has(&SURFACE_VALUE(s,controller),MCU_CAP_MASTER_MOTOR)&&master){
+  MotorIdentity target=bank_identity(snapshot,master);uint32_t key[16]={0};
+  memcpy(key,&target,sizeof(target));key[15]=1;
+  float v;memcpy(&v,&master->bits,sizeof(v));
+  int allowed=!s->master_touch&&!input_master_blocked(&SURFACE_VALUE(s,input),&target)&&bank->heartbeat>SURFACE_VALUE(s,following).barrier;
+  if(!motor_output(s,8,key,(int)(v*16383.0f+0.5f),now,allowed))return 0;
  }else SURFACE_VALUE(s,following).motors[8].bound=0;
 
  if(bank->assignment!=BA_EFFECT){SURFACE_VALUE(s,effect_notice_until)=0;SURFACE_VALUE(s,effect_notice_slot)=EFFECT_LIST;}
@@ -1478,7 +1479,7 @@ static int collection_topology(SurfaceCollection *all,const MirrorState *state){
   surface->hui_connected_tick=source_now(state);hui_input_reset(&surface->hui_input);bank_disconnect(all->banks+i);
   if(mcu_profile_native(surface->context->controller.profile))novation_reset(&surface->novation,surface->context->controller.profile->protocol,++surface->context->connection_generation);
   for(unsigned strip=0;strip<8;strip++)if(surface->context->inherited_holds&(1u<<strip))all->banks[i].faders[strip].touch=MT_DOWN;
-  surface->master_touch=(surface->context->inherited_holds>>8)&1;surface->context->inherited_holds=0;
+  surface->context->input.master.held=surface->master_touch=(surface->context->inherited_holds>>8)&1;surface->context->inherited_holds=0;
   all->connected++;all->connections++;
   BRIDGE_LOG("CONNECTED controller=%u profile=%s from=%u:%u to=%u:%u\n",i,surface->context->controller.profile->name,from[i].client,from[i].port,to[i].client,to[i].port);
  }

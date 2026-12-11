@@ -16,7 +16,7 @@
 typedef struct {uint32_t property,incarnation,owner_incarnation,revision,bits,updates,seed,available,error,length;char text[CHANNEL_TEXT+1];} CopiedField;
 typedef struct {uint32_t incarnation,available,tick,token,revision,left,right,enabled,site;} CopiedMeter;
 typedef struct {uint32_t serial,track,program,kind,incarnation,binding,vptr,revision,bits,updates,seed,available,track_owner,program_owner,meter_id,pad_owner,pad_index,pad_generation;CopiedField fields[CF_COUNT];CopiedMeter meter;} CopiedTrack;
-typedef struct {uint32_t epoch,generation,revision,count,ready,heartbeat,error,alive,allocated,project_owner,selected_serial;CopiedField selection,master,playing,automation,loop,record_mode,click;uint32_t position_available,position_error,position_tick,position_token,bar,beat,clock;CopiedTrack tracks[MIRROR_TRACKS];CopiedMeter master_meter;uint32_t meter_error,meter_cells,meter_tokens,meter_closed,automation_detail_available,automation_mixed,automation_count,automation_detail_tick,automation_generation,editor_owner,zoom_owner;uint32_t send_programs[4],send_owners[4],sends_source_revision;EffectsCopy effects;uint32_t effects_available,effects_source_revision;QLinkCopy qlinks;uint32_t qlinks_available,qlinks_source_revision;IOCopy io;uint32_t io_available;StepCopy steps;uint32_t steps_available;ClipCopy clips;uint32_t clips_available;SamplerCopy sampler;uint32_t sampler_available;uint32_t pad_count,pad_error;const PadState *pad_source;CopiedTrack pads[PAD_SLOTS];} CopiedMirror;
+typedef struct {uint32_t epoch,generation,revision,count,ready,heartbeat,error,alive,allocated,project_owner,selected_serial,master_output_row;CopiedField selection,master,playing,automation,loop,record_mode,click;uint32_t position_available,position_error,position_tick,position_token,bar,beat,clock;CopiedTrack tracks[MIRROR_TRACKS];CopiedMeter master_meter;uint32_t meter_error,meter_cells,meter_tokens,meter_closed,automation_detail_available,automation_mixed,automation_count,automation_detail_tick,automation_generation,editor_owner,zoom_owner;uint32_t send_programs[4],send_owners[4],sends_source_revision;EffectsCopy effects;uint32_t effects_available,effects_source_revision;QLinkCopy qlinks;uint32_t qlinks_available,qlinks_source_revision;IOCopy io;uint32_t io_available;StepCopy steps;uint32_t steps_available;ClipCopy clips;uint32_t clips_available;SamplerCopy sampler;uint32_t sampler_available;uint32_t pad_count,pad_error;const PadState *pad_source;CopiedTrack pads[PAD_SLOTS];} CopiedMirror;
 /* Copy destinations. The copy does not re-clear the bytes it never writes, so
  * a destination must be all zero before its FIRST use; after that the copy
  * maintains that property itself (see copy_channel). MIRROR_COPY and
@@ -29,6 +29,19 @@ typedef struct {uint32_t epoch,generation,revision,count,ready,heartbeat,error,a
  * tree performs one, and every copy is made by its own owner's loop. */
 #define MIRROR_COPY(name) static CopiedMirror name
 #define MIRROR_FIELD(name) static CopiedField name
+/* One-based row of the unique typed output in this topology copy. Resolve
+ * during the inventory copy so every controller and view shares the result. */
+static inline void copy_master_output_row(CopiedMirror *s,unsigned row){
+ const CopiedTrack *t=s->tracks+row;
+ if(t->kind==9&&t->vptr==MODEL_MASTEROUTPUTPROGRAM_VPTR)
+  s->master_output_row=s->master_output_row?UINT32_MAX:row+1;
+}
+static inline const CopiedTrack *copied_master_output(const CopiedMirror *s){
+ if(!s->ready||!s->alive||s->error||!s->master_output_row||s->master_output_row>s->count)return NULL;
+ const CopiedTrack *t=s->tracks+s->master_output_row-1;
+ float volume;memcpy(&volume,&t->bits,sizeof(volume));
+ return t->available&&t->track_owner&&t->program_owner&&t->incarnation&&volume>=0&&volume<=1?t:NULL;
+}
 static void copy_meter(const MeterState *s,unsigned id,const CopiedMirror *snapshot,CopiedMeter *out){
  memset(out,0,sizeof(*out));out->incarnation=id;
  if(!id||id>METER_CELLS||atomic_load(&s->error)||!snapshot->ready)return;
@@ -221,6 +234,7 @@ static int copy_mirror_view(const MirrorState *s,CopiedMirror *out,int pads){
    for(unsigned field=0;field<CF_COUNT;field++)if(!track_field_copied(field))memset(t->fields+field,0,sizeof(t->fields[field]));
    t->serial=atomic_load_explicit(&b->serial,memory_order_relaxed);t->track=atomic_load_explicit(&b->track,memory_order_relaxed);t->program=atomic_load_explicit(&b->program,memory_order_relaxed);t->kind=atomic_load_explicit(&b->kind,memory_order_relaxed);t->incarnation=atomic_load_explicit(&b->incarnation,memory_order_relaxed);t->binding=atomic_load_explicit(&b->binding,memory_order_relaxed);t->vptr=atomic_load_explicit(&b->vptr,memory_order_relaxed);
    t->track_owner=atomic_load_explicit(&b->track_owner,memory_order_relaxed);t->program_owner=atomic_load_explicit(&b->program_owner,memory_order_relaxed);
+   copy_master_output_row(out,i);
    t->meter_id=atomic_load_explicit(&b->meter,memory_order_relaxed);
    for(unsigned field=CF_PAN;field<CF_COUNT;field++)if(track_field_copied(field))copy_channel(&s->channel,channel_kind(field)==CO_TRACK?t->track_owner:t->program_owner,field,t->fields+field);
    if(out->selection.available&&out->selection.bits==t->track)out->selected_serial=t->serial;
