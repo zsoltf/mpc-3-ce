@@ -563,5 +563,6 @@
   "builder/resources/311012/no-ssh/manifest.json": "builder/resources/311012/no-ssh/manifest.json",
   "builder/resources/311012/no-ssh/patch.bin": "builder/resources/311012/no-ssh/patch.bin",
   "builder/resources/311012/ssh/manifest.json": "builder/resources/311012/ssh/manifest.json",
-  "builder/resources/311012/ssh/patch.bin": "builder/resources/311012/ssh/patch.bin"
+  "builder/resources/311012/ssh/patch.bin": "builder/resources/311012/ssh/patch.bin",
+  "release/v0.5.0-source-inputs.json": "release/v0.5.0-source-inputs.json"
 }
