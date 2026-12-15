@@ -6,8 +6,8 @@
   "image_revision": "v0_5_0_mpc311012",
   "native_info_label": "MPC 3 CE 0.5.0",
   "status": "release-candidate",
-  "qualified_hardware": "MPC Live II with full-size X-Touch on the 3.11 Gen1 development runtime. New Project, physical transport and playback checked. The packaged v0.5.0 images were verified offline only.",
-  "image_flash_tested": false,
+  "qualified_hardware": "MPC Live II, standard v0.5.0 browser image with SSH. Boot, installed runtime, Info, X-Touch connection and saved project load checked. New Project, physical transport and listening were checked on the development runtime.",
+  "image_flash_tested": true,
   "debug_image_flash_tested": false,
   "release_artifacts_current_for_source": true,
   "product_candidate": "7075b3af418ab0484b41056a9c4d90cc13bc0b65",
@@ -15,7 +15,7 @@
   "recipe_source_commit": "7075b3af418ab0484b41056a9c4d90cc13bc0b65",
   "runtime_checksums": "firmware/v0.5.0-runtime.sha256",
   "payload_checksums": "firmware/v0.5.0-payload.sha256",
-  "build_metadata": "BUILD.json records the original composition and packaging. The qualification record describes the Live II development trial.",
+  "build_metadata": "BUILD.json records the original composition and packaging. Hardware observations distinguish the development trial and the installed browser build.",
   "diagnostics_status": "Native Debug flash unqualified",
   "payload_checksums_sha256": "518e287eb779d1bd6fb31db27cc79f44243800832f2b284ef8dd2ad2520aae2d",
   "prepared_image": {
@@ -100,7 +100,13 @@
   "new_project_qualification": {
     "hardware": "MPC Live II, full-size X-Touch in MC mode, native CE on MPC 3.11.0.12 Gen1.",
     "trial": "A development bridge on the installed 3.11 CE 0.4.9 test image exited cleanly on New Project from a blank and a saved music project. The replacement accepted physical PLAY after the blank transition. The operator confirmed clean playback on the saved project.",
-    "limits": "The change requires an identified, fully closed observer and drained commands. A service restart or a process reaped before verification may still report a warning. The v0.5.0 images have not been flashed.",
+    "limits": "The change requires an identified, fully closed observer and drained commands. A service restart or a process reaped before verification may still report a warning.",
     "release_comparison": "The CE executable differs from the development image only in its version label. The bridge binary differs from the auditioned repair only in its CE executable admission digest and GNU build ID. Other runtime differences include installation path, alignment, address literals and manifests."
+  },
+  "flash_test": {
+    "variant": "ssh",
+    "image_sha256": "bfc649aa330f951149303c174f518e7d80d0f389f6e010e7709d8b427eda311b",
+    "image_bytes": 186533672,
+    "scope": "The flashed file was the personalized browser download. The separate prepared_image, standard no-SSH and Debug images were verified offline only."
   }
 }
