@@ -5,11 +5,11 @@
   "release": "v0.4.9",
   "image_revision": "v0_4_9",
   "native_info_label": "MPC 3 CE 0.4.9",
-  "status": "release-preparation",
-  "qualified_hardware": "Live II controller and playback qualification pending",
+  "status": "release-candidate",
+  "qualified_hardware": "MPC Live II with X-Touch on the development runtime. Automatic empty startup and playback checked. The v0.4.9 images were verified offline.",
   "image_flash_tested": false,
   "debug_image_flash_tested": false,
-  "release_artifacts_current_for_source": false,
+  "release_artifacts_current_for_source": true,
   "product_candidate": "32a6b7fc9be60e10dbd301c6578e684002cc0c00",
   "development_source_base": "32a6b7fc9be60e10dbd301c6578e684002cc0c00",
   "recipe_source_commit": "32a6b7fc9be60e10dbd301c6578e684002cc0c00",
@@ -96,5 +96,18 @@
       "payload_sha256": "4b10b0545131f70168c5b91581fe39b8cd6094ed28b450887f6c0e1e0a550cf7",
       "scope": "Packaging regenerates the session manifest after adding plugin-setup and plugin-bundle.json."
     }
+  },
+  "blank_project_qualification": {
+    "date": "2026-12-15",
+    "hardware": "MPC Live II with full X-Touch over USB",
+    "source_commit": "f30acffe9b3d3bd91be371f3a40597371013c657",
+    "evidence_commit": "13ceed6b3aadc6769837e099532eaddb7ba3038d",
+    "runtime_location": "/data/mpclearn/dev",
+    "installed_executable_sha256": "2e89a323b7dc2241bb381011019652d57c28a238b6279133bb631c25e9f7bacd",
+    "observer_sha256": "5577d2964a3a5471f42573494c3a485497e0202005082216aeda3ce920f6e05d",
+    "bridge_sha256": "47fd8b8b947a54064e8350962c7dc4f6cc3362e2e0dc366c79c17ac4a557480b",
+    "observations": "With the new project dialog off, CE v0.4.8 remained in awaiting_project. The trial reached ready on automatic empty startup with the X-Touch connected at startup and when attached later. With USB already attached, all eight strips were available and the bridge sent 354 of 354 messages including eight strip motor commands. The owner confirmed saved and blank project operation and clean playback on the existing headroom test project. The previous runtime and chooser were restored.",
+    "limits": "One hot-plug run sent 152 of 155 output messages. The listening session settled 135 of 137 commands and refused two, with none pending. The logs do not identify the missing messages or refused commands. Motor counts reflect MIDI submissions. Physical motion was not measured. The v0.4.9 images were checked offline only.",
+    "release_comparison": "The trial used the installed CE v0.4.8 executable. Runtime differences are the installation path and alignment, three string address literals, executable admission, build IDs and manifests. The release executable differs only in the version digit."
   }
 }
