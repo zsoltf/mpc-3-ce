@@ -7,6 +7,7 @@ static ClipNativeShared (*component_clip_lookup)(uint32_t,unsigned,unsigned);
 static unsigned (*component_clip_state)(uint32_t,unsigned,unsigned);
 static unsigned (*component_clip_scene)(uint32_t,unsigned);
 static unsigned (*component_clip_emit)(unsigned,uint32_t,unsigned,unsigned);
+#ifdef MODEL_FIRMWARE_310
 static unsigned (*component_clip_edit)(uint32_t,uint32_t,unsigned,unsigned,unsigned,unsigned);
 static void (*component_clip_delete_row)(uint32_t,uint32_t,unsigned);
 static unsigned (*component_clip_insert_row)(uint32_t,uint32_t,unsigned,unsigned);
@@ -16,6 +17,7 @@ static void (*component_clip_loop_shift)(uint32_t,uint32_t,unsigned,uint64_t,uin
 static unsigned (*component_clip_length)(uint32_t,uint32_t,uint32_t,unsigned,uint32_t,uint32_t,uint32_t,uint32_t,uint32_t);
 static unsigned (*component_clip_recording)(uint32_t,uint32_t,unsigned);
 static unsigned (*component_clip_audio)(uint32_t,uint32_t);
+#endif
 #endif
 #define CLIP_NATIVE(rva,type) ((type)(uintptr_t)(observer_image_bias+(rva)))
 static unsigned clip_native_context(uint32_t *lanes,unsigned *columns,unsigned *rows){

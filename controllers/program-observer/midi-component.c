@@ -4,6 +4,12 @@
 #include "command-component.c"
 #undef main
 #include "channel-wire.h"
+#ifdef MODEL_FIRMWARE_310112
+static const uint32_t midi_event_constructor=0x27252dcu,midi_event_enqueue_call=0x2a07cc0u;
+#else
+static const uint32_t midi_event_constructor=INPUT_IMAGE(0x240274cu,0x26e6aacu),
+                      midi_event_enqueue_call=INPUT_IMAGE(0x264a3e4u,0x29c8c58u);
+#endif
 static uint32_t midi_fixture_payload[32] __attribute__((aligned(8)));
 static uint32_t midi_fixture_bits,midi_fixture_track;
 static unsigned midi_fixture_auto,midi_fixture_calls,midi_fixture_duplicate,midi_fixture_no_set,midi_fixture_automation;
@@ -41,11 +47,17 @@ static void *midi_apply_fixture(void *unused){
  * the pinned ELF guard. This prevents fixtures inventing an event discriminator
  * that the MPC never emits (the original fixture incorrectly used tag2). */
 static void midi_native_event_install(void){
- void *p=mmap((void*)(INPUT_IMAGE(0x240274c,0x26e6aacu)&~4095u),4096,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED_NOREPLACE,-1,0);require(p==(void*)(INPUT_IMAGE(0x240274c,0x26e6aacu)&~4095u),"native MIDI event constructor page at exact address");
- const uint32_t address=INPUT_IMAGE(0x240274c,0x26e6aacu);
- const unsigned char *body=guarded_bytes(address,0x60);require(body!=NULL,"complete native constructor inside its selected exidx guard");
+ const unsigned char *call=guarded_bytes(midi_event_enqueue_call,4);
+ require(call!=NULL,"ordinary MIDI enqueue call inside its selected exidx guard");
+ uint32_t instruction;memcpy(&instruction,call,4);
+ require((instruction>>24)==0xebu&&fixture_branch_target(midi_event_enqueue_call,instruction)==midi_event_constructor,
+         "ordinary MIDI enqueue calls the native event constructor tested here");
+ const unsigned char *body=guarded_bytes(midi_event_constructor,0x60);require(body!=NULL,"complete native constructor inside its selected exidx guard");
  uint32_t finish;memcpy(&finish,body+0x5c,4);require(finish==0xe49df004,"native constructor ordinary return ends exact 0x60-byte leaf");
- memcpy((void*)(uintptr_t)address,body,0x60);
+ void *page=(void*)(uintptr_t)(midi_event_constructor&~4095u);
+ void *p=mmap(page,4096,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED_NOREPLACE,-1,0);
+ require(p==page,"native MIDI event constructor page at exact address");
+ memcpy((void*)(uintptr_t)midi_event_constructor,body,0x60);
  require(!mprotect(p,4096,PROT_READ|PROT_EXEC),"pinned native constructor installed read/execute");__builtin___clear_cache((char*)p,(char*)p+4096);
 }
 static void midi_dispatch_fixture(uint32_t f,uint32_t t,unsigned ctrl,uint32_t old,uint32_t engaged,uint32_t flag,float value){
@@ -54,7 +66,7 @@ static void midi_dispatch_fixture(uint32_t f,uint32_t t,unsigned ctrl,uint32_t o
  uint32_t h=ptr(midi_fixture_payload),n=h+8,key=midi_fixture_auto?f+4:t+0x4d4,ev=n+(midi_fixture_auto?0x10:8);
  put(h,midi_fixture_auto?MODEL_MIDI_AUTO_INVOKER:MODEL_MIDI_INVOKER);put(h+4,midi_fixture_auto?MODEL_MIDI_AUTO_MANAGER:MODEL_MIDI_MANAGER);put(n,key);
  put(n+(midi_fixture_auto?0x48:0x40),t);if(midi_fixture_auto)put(n+8,f);
- ((void (*)(void*,unsigned,uint32_t,uint32_t,unsigned,unsigned,float))(uintptr_t)INPUT_IMAGE(0x240274c,0x26e6aacu))((void*)(uintptr_t)ev,7,0,0,0x100,0,value);
+ ((void (*)(void*,unsigned,uint32_t,uint32_t,unsigned,unsigned,float))(uintptr_t)midi_event_constructor)((void*)(uintptr_t)ev,7,0,0,0x100,0,value);
  require(word(ev+8)==1&&word(ev+0x10)==0x100&&word(ev+0x14)==midi_fixture_bits&&word(ev+0x18)==7,"actual native constructor emits tag1/controller7/kind256 and desired float");
  Context c=context();c.r[7]=ptr(queue_object)+MODEL_QUEUE_AUDIO;c.r[9]=key|1u;c.r[10]=h;call(&c,JG_PUBLISH);
  pthread_t thread;require(!pthread_create(&thread,NULL,midi_apply_fixture,NULL)&&!pthread_join(thread,NULL),"substituted native queue callback on separate source thread");
@@ -112,5 +124,5 @@ int main(void){
  free(fixture);free(command_state);midi_setup();unsigned calls=midi_fixture_calls;midi_fixture_duplicate=1;midi_command(5000,0);require(midi_fixture_calls==calls,"name ambiguity never reaches the factory");
  /* Armed automation Write beside a MIDI Track level moved from the controller. */
  midi_fixture_duplicate=0;free(fixture);free(command_state);midi_setup();midi_fixture_automation=1;midi_command(9000,0);midi_fixture_automation=0;
- puts("PASS MIDI retained default/source, 0/midpoint/127 LCD and faders, ordinary plus automation receipts, missing-commit refusal, no-set completion, redundant CC admission, mixed audio/MIDI, duplicate-name preflight; pinned native event constructor executed; factory/callback bodies/lookup/scheduling and physical MIDI substituted");free(fixture);free(command_state);munmap((void*)(INPUT_IMAGE(0x240274c,0x26e6aacu)&~4095u),4096);for(unsigned n=0;n<2;n++)if(!n||pages[n]!=pages[0])munmap((void*)(uintptr_t)pages[n],4096);return 0;
+ puts("PASS MIDI retained default/source, 0/midpoint/127 LCD and faders, ordinary plus automation receipts, missing-commit refusal, no-set completion, redundant CC admission, mixed audio/MIDI, duplicate-name preflight; pinned native event constructor executed; factory/callback bodies/lookup/scheduling and physical MIDI substituted");free(fixture);free(command_state);munmap((void*)(uintptr_t)(midi_event_constructor&~4095u),4096);for(unsigned n=0;n<2;n++)if(!n||pages[n]!=pages[0])munmap((void*)(uintptr_t)pages[n],4096);return 0;
 }

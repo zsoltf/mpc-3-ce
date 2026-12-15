@@ -387,6 +387,11 @@
       "start": "0x11ad7b4",
       "length": 1572,
       "sha256": "c08398bb3c6f6bb3ebd53256c3f083a70dbf95aa303113f208d134959c2eab1e"
+    },
+    {
+      "start": "0x11acfb0",
+      "length": 376,
+      "sha256": "658ec15bd09cbc459fa2426d8ecafdf8d0175f4e88a3e4660ba9a2cb5dacbce8"
     }
   ],
   "constants": {
@@ -403,7 +408,12 @@
     "ROOT_CREATOR": 608,
     "CREATE_LR1": 43394604,
     "CREATE_LR2": 43394676,
-    "CREATE_LR3": 43394788
+    "CREATE_LR3": 43394788,
+    "ENGINE_MODE_VPTR": 115288484,
+    "ACTIVE_PAGE_OFFSET": 108,
+    "BASE_PAGE_OFFSET": 64,
+    "NO_PAGE_OVERLAY": 12416,
+    "PROJECT_CHOOSER_PAGE": 12560
   },
   "provenance": "Paired typed owners and recorded native caller edges, exact hook entry/commit words, register and member operands; Engine creator pointer traced at +0x260. Full guard ranges and original call witnesses retained.",
   "calls": [
@@ -456,6 +466,16 @@
       "address": "0x2961dd4",
       "target": "0x29699f8",
       "provenance": "Creator dispatcher binds original SP+0 selector through current SP+0x58"
+    },
+    {
+      "address": "0x2961d18",
+      "target": "0x11acfb0",
+      "provenance": "Creator checks for the startup chooser before binding a blank creation callback. The chooser helper compares the page manager's active mode at +0x6c to 0x3110."
+    },
+    {
+      "address": "0x1009da0",
+      "target": "0x166c138",
+      "provenance": "Blank creation requests the project page in r5 just before normal completion. The page setter reads EngineMode +0x6c, using the base page at +0x40 when the overlay is 0x3080."
     },
     {
       "address": "0x2962628",

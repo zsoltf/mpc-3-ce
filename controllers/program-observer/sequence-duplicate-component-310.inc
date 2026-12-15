@@ -1,21 +1,50 @@
 /* Exact 3.10 native Duplicate Sequence proof. The fixture still substitutes
  * native command execution below; these bytes prove only the admitted ABI. */
+/* These whole ranges come from the paired command coordinate profiles. The
+ * witness table below uses 3.10.0-relative offsets within them. */
+static const struct {uint32_t mpc310,mpc310112,length;} duplicate_fixture_ranges[]={
+ {0x11e190cu,0x11f291cu,0x3a8u},
+ {0x1ad4a4cu,0x1aefa64u,0x1b8u},
+ {0x1ad5284u,0x1af029cu,0x9d4u},
+ {0x1ad2568u,0x1aed580u,0x538u},
+ {0x290f390u,0x294db90u,0xbcu},
+ {0x29410e4u,0x297fa4cu,0xf0u},
+ {0x2ead1b8u,0x2f3a180u,0x52fcu},
+ {0x1f9ba7cu,0x1fb7d44u,0x178u},
+ {0x2949214u,0x2987f20u,0xd98u},
+ {0x15f5fe4u,0x1606ea4u,0x22cu},
+ {0x934b18u,0x940b10u,0x270u},
+ {0x948a20u,0x954a18u,0x2d8u},
+ {0x2945d14u,0x29849ecu,0x29cu},
+ {0x2943bacu,0x2982514u,0x1f8u},
+ {0x98cc2cu,0x998c24u,0x258u},
+};
+static uint32_t duplicate_fixture_address(uint32_t address){
+#ifdef MODEL_FIRMWARE_310112
+ for(unsigned i=0;i<sizeof duplicate_fixture_ranges/sizeof duplicate_fixture_ranges[0];i++){
+  uint32_t base=duplicate_fixture_ranges[i].mpc310;
+  if(address>=base&&address-base<duplicate_fixture_ranges[i].length)
+   return duplicate_fixture_ranges[i].mpc310112+(address-base);
+ }
+ /* Native call targets outside the guarded Duplicate Sequence functions. */
+ switch(address){
+  case 0x1011e80u:return 0x101fbe4u;
+  case 0x29571e8u:return 0x2995f3cu;
+  case 0xe6333cu:return 0xe6f51cu;
+ }
+ require(0,"Duplicate witness must resolve in the selected firmware");
+#endif
+ return address;
+}
 static void sequence_duplicate_native_310_checks(void){
- require(guarded_bytes(0x11e190cu,0x3a8u)!=NULL,"3.10 Duplicate whole native range");
- require(guarded_bytes(0x1ad4a4cu,0x1b8u)!=NULL,"3.10 Duplicate whole native range");
- require(guarded_bytes(0x1ad5284u,0x9d4u)!=NULL,"3.10 Duplicate whole native range");
- require(guarded_bytes(0x1ad2568u,0x538u)!=NULL,"3.10 Duplicate whole native range");
- require(guarded_bytes(0x290f390u,0xbcu)!=NULL,"3.10 Duplicate whole native range");
- require(guarded_bytes(0x29410e4u,0xf0u)!=NULL,"3.10 Duplicate whole native range");
- require(guarded_bytes(0x2ead1b8u,0x52fcu)!=NULL,"3.10 Duplicate whole native range");
- require(guarded_bytes(0x1f9ba7cu,0x178u)!=NULL,"3.10 Duplicate whole native range");
- require(guarded_bytes(0x2949214u,0xd98u)!=NULL,"3.10 Duplicate whole native range");
- require(guarded_bytes(0x15f5fe4u,0x22cu)!=NULL,"3.10 Duplicate whole native range");
- require(guarded_bytes(0x934b18u,0x270u)!=NULL,"3.10 Duplicate whole native range");
- require(guarded_bytes(0x948a20u,0x2d8u)!=NULL,"3.10 Duplicate whole native range");
- require(guarded_bytes(0x2945d14u,0x29cu)!=NULL,"3.10 Duplicate whole native range");
- require(guarded_bytes(0x2943bacu,0x1f8u)!=NULL,"3.10 Duplicate whole native range");
- require(guarded_bytes(0x98cc2cu,0x258u)!=NULL,"3.10 Duplicate whole native range");
+ for(unsigned i=0;i<sizeof duplicate_fixture_ranges/sizeof duplicate_fixture_ranges[0];i++)
+  require(guarded_bytes(duplicate_fixture_address(duplicate_fixture_ranges[i].mpc310),duplicate_fixture_ranges[i].length)!=NULL,
+          "Duplicate whole native range");
+#ifdef MODEL_FIRMWARE_310112
+ enum {expected_root_audio=0x314,expected_audio_navigator=0x3f8};
+#else
+ enum {expected_root_audio=0x30c,expected_audio_navigator=0x3e8};
+#endif
  static const uint32_t words[][2]={
   {0x11e1938u,0xe5902038u},
   {0x11e194cu,0xe5903024u},
@@ -61,8 +90,8 @@ static void sequence_duplicate_native_310_checks(void){
   {0x290f444u,0x15900250u},
   {0x2941134u,0xe2844001u},
   {0x2eaf188u,0xe594337cu},
-  {0x2eaf18cu,0xe593330cu},
-  {0x2eaf190u,0xe59303e8u},
+  {0x2eaf18cu,0xe5933000u|expected_root_audio},
+  {0x2eaf190u,0xe5930000u|expected_audio_navigator},
   {0x29492a8u,0xe5db1258u},
   {0x29492acu,0xe1a00004u},
   {0x2945d18u,0xe1a05001u},
@@ -81,7 +110,7 @@ static void sequence_duplicate_native_310_checks(void){
   {0x2943c40u,0xe12fff33u},
  };
  for(unsigned i=0;i<sizeof words/sizeof words[0];i++){
-  const unsigned char *p=guarded_bytes(words[i][0],4);uint32_t v=0;require(p!=NULL,"3.10 Duplicate word guarded");memcpy(&v,p,4);require(v==words[i][1],"3.10 Duplicate native instruction");
+  const unsigned char *p=guarded_bytes(duplicate_fixture_address(words[i][0]),4);uint32_t v=0;require(p!=NULL,"3.10 Duplicate word guarded");memcpy(&v,p,4);require(v==words[i][1],"3.10 Duplicate native instruction");
  }
  static const uint32_t calls[][3]={
   {0x11e19d0u,0xeb23cc1du,0x1ad4a4cu},
@@ -108,11 +137,14 @@ static void sequence_duplicate_native_310_checks(void){
   {0x2945ef4u,0xeaffffaau,0x2945da4u},
  };
  for(unsigned i=0;i<sizeof calls/sizeof calls[0];i++){
-  const unsigned char *p=guarded_bytes(calls[i][0],4);uint32_t v=0;require(p!=NULL,"3.10 Duplicate branch guarded");memcpy(&v,p,4);require(v==calls[i][1]&&fixture_branch_target(calls[i][0],v)==calls[i][2],"3.10 Duplicate actual call or conditional target");
+  const uint32_t pc=duplicate_fixture_address(calls[i][0]),target=duplicate_fixture_address(calls[i][2]);
+  const unsigned char *p=guarded_bytes(pc,4);uint32_t v=0;
+  require(p!=NULL,"Duplicate branch guarded");memcpy(&v,p,4);
+  require((v>>24)==(calls[i][1]>>24)&&fixture_branch_target(pc,v)==target,"Duplicate branch opcode, condition and native target");
  }
  require(SEQ_DUP_BLOCK_TO==0x38&&SEQ_DUP_BLOCK_FROM==0x24&&SEQ_DUP_BLOCK_NAV==0x54&&SEQ_DUP_BLOCK_PROJECT==4&&SEQ_DUP_BLOCK_SPARE==0x50&&SEQ_DUP_BLOCK_NAME==0x4c,"3.10 Confirm six-word ABI");
  require(SEQ_DUP_PROJECT_MANAGER==0xb38&&SEQ_DUP_PROJECT_COUNT==0xb00&&SEQ_DUP_PROJECT_SEQUENCES==0xaf8&&SEQ_DUP_SEQUENCE_SLOT==0x250&&SEQ_DUP_SEQUENCE_USED==0x258&&SEQ_DUP_PROJECT_CURRENT==0xe4,"3.10 Duplicate source fields match native words");
- require(SEQ_DUP_EDITOR_ROOT==0x37c&&SEQ_DUP_ROOT_AUDIO==0x30c&&SEQ_DUP_AUDIO_NAVIGATOR==0x3e8,"3.10 Duplicate native navigator owner chain");
+ require(SEQ_DUP_EDITOR_ROOT==0x37c&&SEQ_DUP_ROOT_AUDIO==expected_root_audio&&SEQ_DUP_AUDIO_NAVIGATOR==expected_audio_navigator,"3.10 Duplicate native navigator owner chain");
  /* The copy invokes the native used setter: equal state bypasses the store;
   * differing paths retain native naming and both notifications. No direct
   * STRB substitution is used to infer native execution in this component. */

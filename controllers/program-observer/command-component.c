@@ -413,36 +413,40 @@ static uint32_t key_image_word(const unsigned char *body,uint32_t base,uint32_t 
  return add+8+value+offset;
 }
 static void pointer_device_checks(void){
- unsigned site=0;while(site<PATCH_COUNT&&anchor[site]!=INPUT_IMAGE(0xba6884,0xbc94d4u))site++;
+ const uint32_t setter_start=MODEL_INPUT_POINTER_ENABLE,handler_start=MODEL_INPUT_POINTER_DEVICE_HANDLER;
+ /* The guarded functions move between firmware profiles. The cursor loads and
+  * drain ends retain their offsets within those functions. */
+ unsigned site=0;while(site<PATCH_COUNT&&anchor[site]!=handler_start+0x104)site++;
  require(site<PATCH_COUNT&&hook_ids[site]==M_POINTER_DEVICE,"peer pointer-device join is an installed site with its own hook id");
  const unsigned char join[8]={0x30,0x10,0x96,0xe5,0x34,0x20,0x96,0xe5};
  require(!memcmp(expected[site],join,8),"displaced pair is the exact cursor x/y load pair");
  require(!capture_after_pair[site]&&!relocated[site][0]&&!relocated[site][1]&&!branch_target[site][0]&&!branch_target[site][1],"plain displaced pair with no literal or branch word");
  /* One hook body at four drain-loop anchors: consecutive ids, same recipe
   * shape, and both host wrapper functions guarded whole. */
- const uint32_t flush_anchors[4]={INPUT_IMAGE(0xa0a0d0,0xa2cd20u),INPUT_IMAGE(0xa0d9f0,0xa30640u),INPUT_IMAGE(0xa09c90,0xa2c8e0u),INPUT_IMAGE(0xa0d5e4,0xa30234u)};
+ const uint32_t flush_anchors[4]={MODEL_INPUT_PEER_LOOP_A+0x4ac,MODEL_INPUT_PEER_LOOP_B+0x4e4,
+                                  MODEL_INPUT_PEER_LOOP_A+0x6c,MODEL_INPUT_PEER_LOOP_B+0xd8};
  const unsigned char flush_pair[2][8]={{0xf2,0x37,0xd7,0xe1,0x00,0x00,0x53,0xe3},{0xf2,0x37,0xd4,0xe1,0x00,0x00,0x53,0xe3}};
  for(unsigned f=0;f<4;f++){
   unsigned at=0;while(at<PATCH_COUNT&&anchor[at]!=flush_anchors[f])at++;
   require(at<PATCH_COUNT,"each drain-loop end is an installed site");
-  require(hook_ids[at]>=M_WHEEL_FLUSH&&hook_ids[at]<=M_WHEEL_FLUSH_LAST,"and carries a hook id the flush body answers");
+  require(hook_ids[at]==M_WHEEL_FLUSH+f,"each drain-loop end carries its own flush hook id");
   require(!memcmp(expected[at],flush_pair[f&1],8),"displaced pair is the exact signed half-word load and compare");
   require(!capture_after_pair[at]&&!relocated[at][0]&&!relocated[at][1]&&!branch_target[at][0]&&!branch_target[at][1],"plain displaced pair with no literal or branch word");
  }
- require(guarded_bytes(INPUT_IMAGE(0xa09c24,0xa2c874u),0xab4)&&guarded_bytes(INPUT_IMAGE(0xa0d50c,0xa3015cu),0xa78),"both libinput drain wrappers guarded as whole native functions");
- const unsigned char *setter=guarded_bytes(INPUT_IMAGE(0xba6658,0xbc92a8u),0x128),*handler=guarded_bytes(INPUT_IMAGE(0xba6780,0xbc93d0u),0x308);
+ require(guarded_bytes(MODEL_INPUT_PEER_LOOP_A,0xab4)&&guarded_bytes(MODEL_INPUT_PEER_LOOP_B,0xa78),"both libinput drain wrappers guarded as whole native functions");
+ const unsigned char *setter=guarded_bytes(setter_start,0x128),*handler=guarded_bytes(handler_start,0x308);
  require(setter&&handler,"called setter and host handler guarded as whole native functions");
  const uint32_t enable_store=0xe5c04038,setter_tail=0xea028663,handler_tail=0xea0285e1;
- require(!memcmp(setter+(INPUT_IMAGE(0xba6690,0xbc92e0u)-INPUT_IMAGE(0xba6658,0xbc92a8u)),&enable_store,4),"setter still stores the enable byte at cursor object+0x38");
- require(!memcmp(setter+(INPUT_IMAGE(0xba66a0,0xbc92f0u)-INPUT_IMAGE(0xba6658,0xbc92a8u)),&setter_tail,4),"setter still tail-calls the cursor show/move routine");
- require(!memcmp(handler+(INPUT_IMAGE(0xba68a8,0xbc94f8u)-INPUT_IMAGE(0xba6780,0xbc93d0u)),&handler_tail,4),"host handler reaches that same routine itself right after the join");
+ require(!memcmp(setter+0x38,&enable_store,4),"setter still stores the enable byte at cursor object+0x38");
+ require(!memcmp(setter+0x48,&setter_tail,4),"setter still tail-calls the cursor show/move routine");
+ require(!memcmp(handler+0x128,&handler_tail,4),"host handler reaches that same routine itself right after the join");
  /* The cursor slot the hook checks is the one the host handler itself loads:
   * decode its pc-relative literal rather than restating the address. */
  const uint32_t table_load=0xe59f8288,table_add=0xe08f8008,cursor_load=0xe598602c;
- require(!memcmp(handler+(INPUT_IMAGE(0xba67e0,0xbc9430u)-INPUT_IMAGE(0xba6780,0xbc93d0u)),&table_load,4)&&!memcmp(handler+(INPUT_IMAGE(0xba67e4,0xbc9434u)-INPUT_IMAGE(0xba6780,0xbc93d0u)),&table_add,4),"host handler still forms the peer static table from one pc-relative literal");
- require(!memcmp(handler+(INPUT_IMAGE(0xba67e8,0xbc9438u)-INPUT_IMAGE(0xba6780,0xbc93d0u)),&cursor_load,4),"it still takes the cursor state object from that table +0x2c");
- uint32_t table_literal;memcpy(&table_literal,handler+(INPUT_IMAGE(0xba6a70,0xbc96c0u)-INPUT_IMAGE(0xba6780,0xbc93d0u)),4);
- require(INPUT_IMAGE(0xba67ecu,0xbc943cu)+table_literal+0x2cu==POINTER_STATE_RVA,"the handler's own table literal names the exact slot the hook checks");
+ require(!memcmp(handler+0x60,&table_load,4)&&!memcmp(handler+0x64,&table_add,4),"host handler still forms the peer static table from one pc-relative literal");
+ require(!memcmp(handler+0x68,&cursor_load,4),"it still takes the cursor state object from that table +0x2c");
+ require(key_image_word(handler,handler_start,handler_start+0x2f0,handler_start+0x64,0x2c)==POINTER_STATE_RVA,
+         "the handler's own table literal names the exact slot the hook checks");
  static unsigned char cursor[0x3c] __attribute__((aligned(8)));
  static uint32_t devices[2];
  require(fixture_peer_pages==(void*)(KEY_STATICS_RVA&~4095u),"peer static table reuses the already reserved JUCE fixture pages");
@@ -450,11 +454,11 @@ static void pointer_device_checks(void){
  component_pointer_enable=pointer_enable_fixture;pointer_enable_calls=0;pointer_enable_argument=0;atomic_store(&pointer_enabled,0);
  memset(cursor,0,sizeof cursor);
  Context c=context();c.r[6]=ptr(cursor);
- put(INPUT_IMAGE(0x6b220d4,0x6f35fd4u),0);call(&c,M_POINTER_DEVICE);
+ put(POINTER_STATE_RVA,0);call(&c,M_POINTER_DEVICE);
  require(!pointer_enable_calls,"no enable before the peer owns a cursor state object");
- put(INPUT_IMAGE(0x6b220d4,0x6f35fd4u),ptr(cursor)+4);call(&c,M_POINTER_DEVICE);
+ put(POINTER_STATE_RVA,ptr(cursor)+4);call(&c,M_POINTER_DEVICE);
  require(!pointer_enable_calls,"no enable for a receiver the peer's own slot does not name");
- put(INPUT_IMAGE(0x6b220d4,0x6f35fd4u),ptr(cursor));put(ptr(cursor)+0x24,ptr(devices));put(ptr(cursor)+0x28,ptr(devices));
+ put(POINTER_STATE_RVA,ptr(cursor));put(ptr(cursor)+0x24,ptr(devices));put(ptr(cursor)+0x28,ptr(devices));
  call(&c,M_POINTER_DEVICE);
  require(!pointer_enable_calls,"no enable while no pointer device is present");
  devices[0]=0x1000;put(ptr(cursor)+0x28,ptr(devices)+4);
@@ -500,7 +504,7 @@ static uint32_t fixture_branch_target(uint32_t pc,uint32_t instruction){
  * signed count and coarse 0. The count is what the first device build got
  * wrong, so nothing here accepts a repeated call. */
 static unsigned wheel_one(int delta){
- return wheel_calls==1&&wheel_functions[0]==INPUT_IMAGE(0x35c28f4u,0x38481fcu)&&wheel_receivers[0]==wheel_focus_receiver&&wheel_deltas[0]==delta&&wheel_coarse[0]==0;
+ return wheel_calls==1&&wheel_functions[0]==MODEL_INPUT_FOCUS_ROTATE&&wheel_receivers[0]==wheel_focus_receiver&&wheel_deltas[0]==delta&&wheel_coarse[0]==0;
 }
 /* Publish one JOG_DATA request, let the app's own UI drain service it, then
  * seal, settle and reclaim it so the mailbox is idle for the next case. Returns
@@ -527,63 +531,73 @@ static int wheel_command_case(int delta){
  return delivered;
 }
 static void wheel_data_checks(void){
- unsigned site=0;while(site<PATCH_COUNT&&anchor[site]!=INPUT_IMAGE(0xbd20e0,0xbf4d30u))site++;
+ const uint32_t scroll_fold=MODEL_INPUT_SCROLL_FOLD,event_switch=MODEL_INPUT_PEER_EVENT_SWITCH;
+ const uint32_t focus_rotate=MODEL_INPUT_FOCUS_ROTATE,focus_getter=MODEL_INPUT_ACTIVE_FOCUS_GETTER;
+ unsigned site=0;while(site<PATCH_COUNT&&anchor[site]!=scroll_fold+0x2b4)site++;
  require(site<PATCH_COUNT&&hook_ids[site]==M_WHEEL_DATA,"peer SCROLL_WHEEL handler is an installed site with its own hook id");
  const unsigned char scroll[8]={0x8f,0x07,0x64,0xf4,0x10,0x30,0x8d,0xe2};
  require(!memcmp(expected[site],scroll,8),"displaced pair is the exact cursor vector load and stack add");
  require(!capture_after_pair[site]&&!relocated[site][0]&&!relocated[site][1]&&!branch_target[site][0]&&!branch_target[site][1],"plain displaced pair with no literal or branch word");
- const unsigned char *handler=guarded_bytes(INPUT_IMAGE(0xbd1e2c,0xbf4a7cu),0x3d4),*dispatch=guarded_bytes(INPUT_IMAGE(0x35c28f4,0x38481fcu),0xe8),*accessor=guarded_bytes(INPUT_IMAGE(0x2b64174,0xfa9ff0u),0x10),*dispatcher=guarded_bytes(INPUT_IMAGE(0xbd2200,0xbf4e50u),0x188);
+ const unsigned char *handler=guarded_bytes(scroll_fold,WHEEL_HANDLER_LENGTH);
+ const unsigned char *dispatcher=guarded_bytes(event_switch,0x188),*dispatch=guarded_bytes(focus_rotate,WHEEL_ROTATE_LENGTH);
+ const unsigned char *accessor=guarded_bytes(focus_getter,0x10);
  require(handler&&dispatch&&accessor&&dispatcher,"folded scroll-handler range, the peer event switch, the data-wheel rotation entry and the focus accessor guarded as whole native ranges");
- /* The mouse's own event type is 404 SCROLL_WHEEL. The switch at bd2224 is a
-  * pc-relative table: it reaches the wheel handler bd2008 through bd2300 and
-  * the finger/continuous handler bd1e2c through bd229c. The site must sit in
-  * the first, which a touchpad-only range would never see. */
+ /* Type 404 selects the USB wheel arm of the peer's PC-relative switch.
+  * Types 405 and 406 select the separate finger/continuous handler. */
  const uint32_t table_jump=0x908ff103,wheel_arm=0xea00002d,wheel_tail=0xeaffff3c,finger_arm=0xea000013;
- require(!memcmp(dispatcher+(INPUT_IMAGE(0xbd222c,0xbf4e7cu)-INPUT_IMAGE(0xbd2200,0xbf4e50u)),&table_jump,4),"the switch still indexes its arms from bd2234, so type 404 is the fifth arm");
- require(!memcmp(dispatcher+(INPUT_IMAGE(0xbd2244,0xbf4e94u)-INPUT_IMAGE(0xbd2200,0xbf4e50u)),&wheel_arm,4),"event switch still sends libinput type 404 to the SCROLL_WHEEL arm");
- require(!memcmp(dispatcher+(INPUT_IMAGE(0xbd2310,0xbf4f60u)-INPUT_IMAGE(0xbd2200,0xbf4e50u)),&wheel_tail,4),"that arm still tail-calls the handler holding this site");
- require(!memcmp(dispatcher+(INPUT_IMAGE(0xbd2248,0xbf4e98u)-INPUT_IMAGE(0xbd2200,0xbf4e50u)),&finger_arm,4),"types 405 and 406 still go to the separate finger/continuous handler");
+ require(!memcmp(dispatcher+0x2c,&table_jump,4),"the switch still indexes its PC-relative table, so type 404 is the fifth arm");
+ require(!memcmp(dispatcher+0x44,&wheel_arm,4),"event switch still sends libinput type 404 to the SCROLL_WHEEL arm");
+ require(!memcmp(dispatcher+0x110,&wheel_tail,4),"that arm still tail-calls the handler holding this site");
+ require(!memcmp(dispatcher+0x48,&finger_arm,4),"types 405 and 406 still go to the separate finger/continuous handler");
  const uint32_t enable_load=0xe5d43038,details_base=0xe28d6028,scale_load=0xeddf0b47,scale_multiply=0xee200b20,delta_y=0xed8d0a0b,juce_delivery=0xebfffd20;
- require(!memcmp(handler+(INPUT_IMAGE(0xbd2044,0xbf4c94u)-INPUT_IMAGE(0xbd1e2c,0xbf4a7cu)),&enable_load,4),"wheel handler still reads the same cursor-state enable byte at +0x38");
- require(!memcmp(handler+(INPUT_IMAGE(0xbd2098,0xbf4ce8u)-INPUT_IMAGE(0xbd1e2c,0xbf4a7cu)),&details_base,4),"r6 at the site is still the wheel details the handler builds at sp+40");
- require(!memcmp(handler+(INPUT_IMAGE(0xbd20c4,0xbf4d14u)-INPUT_IMAGE(0xbd1e2c,0xbf4a7cu)),&scale_load,4)&&!memcmp(handler+(INPUT_IMAGE(0xbd20d0,0xbf4d20u)-INPUT_IMAGE(0xbd1e2c,0xbf4a7cu)),&scale_multiply,4),"vertical v120 result is still scaled by the pc-relative double literal");
- require(!memcmp(handler+(INPUT_IMAGE(0xbd20d8,0xbf4d28u)-INPUT_IMAGE(0xbd1e2c,0xbf4a7cu)),&delta_y,4),"the scaled vertical delta is still stored at the wheel details +4");
- require(!memcmp(handler+(INPUT_IMAGE(0xbd21c8,0xbf4e18u)-INPUT_IMAGE(0xbd1e2c,0xbf4a7cu)),&juce_delivery,4),"the app's own JUCE wheel delivery still follows the site");
+ require(!memcmp(handler+0x218,&enable_load,4),"wheel handler still reads the same cursor-state enable byte at +0x38");
+ require(!memcmp(handler+0x26c,&details_base,4),"r6 at the site is still the wheel details the handler builds at sp+40");
+ require(!memcmp(handler+0x298,&scale_load,4)&&!memcmp(handler+0x2a4,&scale_multiply,4),"vertical v120 result is still scaled by the pc-relative double literal");
+ require(!memcmp(handler+0x2ac,&delta_y,4),"the scaled vertical delta is still stored at the wheel details +4");
+ require(!memcmp(handler+0x39c,&juce_delivery,4),"the app's own JUCE wheel delivery still follows the site");
  /* WHEEL_NOTCH is derived from the image, not asserted against it: both scroll
   * reads must be the v120 API (whose detent is 120 units, unlike the plain
   * get_scroll_value the finger handler uses), and the vertical scale literal
   * supplies the divisor. */
- uint32_t axis[2];memcpy(axis,handler+(INPUT_IMAGE(0xbd20a4,0xbf4cf4u)-INPUT_IMAGE(0xbd1e2c,0xbf4a7cu)),4);memcpy(axis+1,handler+(INPUT_IMAGE(0xbd20c0,0xbf4d10u)-INPUT_IMAGE(0xbd1e2c,0xbf4a7cu)),4);
- uint32_t v120=wheel_branch(INPUT_IMAGE(0xbd20a4,0xbf4cf4u),axis[0]),other=wheel_branch(INPUT_IMAGE(0xbd20c0,0xbf4d10u),axis[1]);
+ uint32_t axis[2],plain;
+ memcpy(axis,handler+0x278,4);memcpy(axis+1,handler+0x294,4);
+ memcpy(&plain,handler+0x9c,4);
+ uint32_t v120=wheel_branch(scroll_fold+0x278,axis[0]),other=wheel_branch(scroll_fold+0x294,axis[1]);
  require(v120&&v120==other,"both scroll reads still call one and the same import");
- uint32_t plain[1];memcpy(plain,handler+(INPUT_IMAGE(0xbd1ec8,0xbf4b18u)-INPUT_IMAGE(0xbd1e2c,0xbf4a7cu)),4);
- require(v120!=wheel_branch(INPUT_IMAGE(0xbd1ec8,0xbf4b18u),plain[0]),"that import is not the plain get_scroll_value the finger handler calls, so it is the v120 API");
+ uint32_t plain_target=wheel_branch(scroll_fold+0x9c,plain);
+ require(plain_target&&v120!=plain_target,"that import is not the plain get_scroll_value the finger handler calls, so it is the v120 API");
  double horizontal,vertical;
- memcpy(&horizontal,handler+(INPUT_IMAGE(0xbd21e0,0xbf4e30u)-INPUT_IMAGE(0xbd1e2c,0xbf4a7cu)),8);memcpy(&vertical,handler+(INPUT_IMAGE(0xbd21e8,0xbf4e38u)-INPUT_IMAGE(0xbd1e2c,0xbf4a7cu)),8);
+ memcpy(&horizontal,handler+0x3b4,8);memcpy(&vertical,handler+0x3bc,8);
  require(horizontal==1.0/512.0&&vertical==-1.0/512.0,"the handler still scales v120 units by 1/512, negating the vertical axis");
  require(WHEEL_NOTCH==(float)(120.0*-vertical),"WHEEL_NOTCH is one 120-unit v120 detent through the image's own scale");
  /* The slot the hook reads is the one the app's own accessor loads: decode its
   * pc-relative literal rather than restating the address. */
  uint32_t accessor_words[4];memcpy(accessor_words,accessor,16);
  require(accessor_words[0]==0xe59f3004u&&accessor_words[1]==0xe79f0003u&&accessor_words[2]==0xe12fff1eu,"focus accessor is still ldr/ldr/bx over one pc-relative literal");
- require(INPUT_IMAGE(0x2b64180u,0xfa9ffcu)+accessor_words[3]==FOCUS_SLOT_RVA,"the accessor still names the exact slot the hook reads");
- uint32_t focused_load=0xe59000e4,rotate_cast=INPUT_IMAGE(0xeb08df1d,0xeb0ecf30u),rotate_slot=INPUT_IMAGE(0xe5933028,0xe5933020u),pass_coarse=0xe1a02006,pass_delta=0xe1a01005,tail=0xe12fff13;
- require(!memcmp(dispatch+(INPUT_IMAGE(0x35c28f4,0x38481fcu)-INPUT_IMAGE(0x35c28f4,0x38481fcu)),&focused_load,4),"ProcessDataWheelRotation still starts from the controller's own focused component at +0xe4");
- require(!memcmp(dispatch+(INPUT_IMAGE(0x35c2944,0x384824cu)-INPUT_IMAGE(0x35c28f4,0x38481fcu)),&rotate_cast,4),"it still casts that component with the app's __dynamic_cast");
- require(!memcmp(dispatch+(INPUT_IMAGE(0x35c295c,0x3848264u)-INPUT_IMAGE(0x35c28f4,0x38481fcu)),&rotate_slot,4),"it reads the selected image HWFocusable rotation slot that takes a count");
- require(!memcmp(dispatch+(INPUT_IMAGE(0x35c297c,0x3848284u)-INPUT_IMAGE(0x35c28f4,0x38481fcu)),&pass_coarse,4)&&!memcmp(dispatch+(INPUT_IMAGE(0x35c2980,0x3848288u)-INPUT_IMAGE(0x35c28f4,0x38481fcu)),&pass_delta,4),"it still forwards this hook's delta in r1 and coarse in r2");
- require(!memcmp(dispatch+(INPUT_IMAGE(0x35c2998,0x38482a0u)-INPUT_IMAGE(0x35c28f4,0x38481fcu)),&tail,4),"it still tail-calls that slot");
+ require(focus_getter+0xc+accessor_words[3]==FOCUS_SLOT_RVA,"the accessor still names the exact slot the hook reads");
+#ifdef MODEL_FIRMWARE_310112
+ const uint32_t rotate_cast=0xeb0cbcfcu;
+#else
+ const uint32_t rotate_cast=INPUT_IMAGE(0xeb08df1du,0xeb0ecf30u);
+#endif
+ const uint32_t focused_load=0xe59000e4,rotate_slot=INPUT_IMAGE(0xe5933028u,0xe5933020u);
+ const uint32_t pass_coarse=0xe1a02006,pass_delta=0xe1a01005,tail=0xe12fff13;
+ require(!memcmp(dispatch,&focused_load,4),"ProcessDataWheelRotation still starts from the controller's own focused component at +0xe4");
+ require(!memcmp(dispatch+0x50,&rotate_cast,4),"it still casts that component with the app's __dynamic_cast");
+ require(!memcmp(dispatch+0x68,&rotate_slot,4),"it reads the selected image HWFocusable rotation slot that takes a count");
+ require(!memcmp(dispatch+0x88,&pass_coarse,4)&&!memcmp(dispatch+0x8c,&pass_delta,4),"it still forwards this hook's delta in r1 and coarse in r2");
+ require(!memcmp(dispatch+0xa4,&tail,4),"it still tail-calls that slot");
  /* The visible flag the hook tests is the one the hardware path's own liveness
   * walk tests, read out of that walk rather than restated. */
- const unsigned char *liveness=guarded_bytes(INPUT_IMAGE(0xb74904,0xb97554u),0x54);
+ const unsigned char *liveness=guarded_bytes(MODEL_INPUT_LIVENESS_GUARD_HEAD,WHEEL_LIVENESS_LENGTH);
  require(liveness!=NULL,"hardware liveness walk guarded as a native range");
  const uint32_t parent_load=0xe590300c,flags_load=0xe5d02068,flag_test=0xe3120002,climb=0x1afffff8;
- require(!memcmp(liveness+(INPUT_IMAGE(0xb7491c,0xb9756cu)-INPUT_IMAGE(0xb74904,0xb97554u)),&parent_load,4),"the walk still climbs juce::Component parents at +0xc");
- uint32_t flags_word;memcpy(&flags_word,liveness+(INPUT_IMAGE(0xb7492c,0xb9757cu)-INPUT_IMAGE(0xb74904,0xb97554u)),4);
+ require(!memcmp(liveness+0x18,&parent_load,4),"the walk still climbs juce::Component parents at +0xc");
+ uint32_t flags_word;memcpy(&flags_word,liveness+0x28,4);
  require(flags_word==flags_load&&(flags_word&0xfff)==WHEEL_FLAGS_OFFSET,"the walk still reads the component flags byte at the offset the hook reads");
- uint32_t test_word;memcpy(&test_word,liveness+(INPUT_IMAGE(0xb74930,0xb97580u)-INPUT_IMAGE(0xb74904,0xb97554u)),4);
+ uint32_t test_word;memcpy(&test_word,liveness+0x2c,4);
  require(test_word==flag_test&&(test_word&0xff)==WHEEL_VISIBLE_FLAG,"the walk still requires the flag bit the hook requires");
- require(!memcmp(liveness+(INPUT_IMAGE(0xb74934,0xb97584u)-INPUT_IMAGE(0xb74904,0xb97554u)),&climb,4),"a set bit still means keep walking, a clear bit still means not showing");
+ require(!memcmp(liveness+0x30,&climb,4),"a set bit still means keep walking, a clear bit still means not showing");
  /* The four legal vptrs are pinned where they live, in the RW image, by
   * model-prepare.py at recipe time: their runtime words carry the load bias,
   * so a byte guard over them would fail at install and cannot be checked here. */
@@ -599,7 +613,7 @@ static void wheel_data_checks(void){
  memset(controller,0,sizeof controller);memset(focused,0,sizeof focused);
  put(wheel_focus_receiver+WHEEL_FOCUSED_OFFSET,ptr(focused));
  put(ptr(focused)+WHEEL_FLAGS_OFFSET,WHEEL_VISIBLE_FLAG);
- put(INPUT_IMAGE(0x6b6f798,0x6f3b5f8u),wheel_focus_receiver);put(wheel_focus_receiver,wheel_focus_vtables[2]);
+ put(FOCUS_SLOT_RVA,wheel_focus_receiver);put(wheel_focus_receiver,wheel_focus_vtables[2]);
  Context c=context();c.r[6]=ptr(details);
  /* One turn of the wheel is one event plus one drain end. */
 #define WHEEL_EVENT(delta) do{wheel_put_float(ptr(details),0.0f);wheel_put_float(ptr(details)+4,(delta));call(&c,M_WHEEL_DATA);}while(0)
@@ -638,11 +652,11 @@ static void wheel_data_checks(void){
  WHEEL_EVENT(WHEEL_NOTCH);WHEEL_DRAIN();
  require(!wheel_calls,"no step for a focused component without the visible flag the app's own liveness walk requires");
  put(ptr(focused)+WHEEL_FLAGS_OFFSET,WHEEL_VISIBLE_FLAG);
- put(INPUT_IMAGE(0x6b6f798,0x6f3b5f8u),0);WHEEL_EVENT(WHEEL_NOTCH);WHEEL_DRAIN();
+ put(FOCUS_SLOT_RVA,0);WHEEL_EVENT(WHEEL_NOTCH);WHEEL_DRAIN();
  require(!wheel_calls,"no step while the app has no active focus controller");
- put(INPUT_IMAGE(0x6b6f798,0x6f3b5f8u),1);WHEEL_EVENT(WHEEL_NOTCH);WHEEL_DRAIN();
+ put(FOCUS_SLOT_RVA,1);WHEEL_EVENT(WHEEL_NOTCH);WHEEL_DRAIN();
  require(!wheel_calls,"no step for a non-pointer focus controller slot");
- put(INPUT_IMAGE(0x6b6f798,0x6f3b5f8u),wheel_focus_receiver);
+ put(FOCUS_SLOT_RVA,wheel_focus_receiver);
  put(wheel_focus_receiver,wheel_focus_vtables[3]+4);
  WHEEL_EVENT(WHEEL_NOTCH);WHEEL_DRAIN();
  require(!wheel_calls,"no step for a receiver whose vptr is not one of the four focus controllers");
@@ -706,7 +720,7 @@ static void wheel_data_checks(void){
  memset(command_state,0,sizeof(*command_state));initial(1);command_initialize();observer_running=1;observer_image_bias=0;atomic_store(&command_state->alive,1);
  command_state->magic=COMMAND_MAGIC;command_state->version=COMMAND_VERSION;command_state->bytes=sizeof(*command_state);command_state->capacity=COMMAND_SLOTS;
  component_wheel_call=wheel_call_fixture;wheel_calls=0;wheel_remainder=0.0f;wheel_pending=0;
- put(INPUT_IMAGE(0x6b6f798,0x6f3b5f8u),wheel_focus_receiver);put(wheel_focus_receiver,wheel_focus_vtables[2]);
+ put(FOCUS_SLOT_RVA,wheel_focus_receiver);put(wheel_focus_receiver,wheel_focus_vtables[2]);
  put(wheel_focus_receiver+WHEEL_FOCUSED_OFFSET,wheel_focus_focused);put(wheel_focus_focused+WHEEL_FLAGS_OFFSET,WHEEL_VISIBLE_FLAG);
  seed_fixture(0,0,0x3f000000,1);load_fixture();
  require(wheel_command_case(2)==2&&wheel_one(2),"a published data-wheel request is exactly one call carrying its own count");
@@ -724,9 +738,9 @@ static void wheel_data_checks(void){
  put(wheel_focus_receiver,wheel_focus_vtables[3]+4);
  require(!wheel_command_case(2)&&!wheel_calls,"a receiver whose vptr is none of the four focus controllers completes with a zero step");
  put(wheel_focus_receiver,wheel_focus_vtables[2]);
- put(INPUT_IMAGE(0x6b6f798,0x6f3b5f8u),0);
+ put(FOCUS_SLOT_RVA,0);
  require(!wheel_command_case(2)&&!wheel_calls,"no active focus controller completes with a zero step");
- put(INPUT_IMAGE(0x6b6f798,0x6f3b5f8u),wheel_focus_receiver);
+ put(FOCUS_SLOT_RVA,wheel_focus_receiver);
  require(wheel_command_case(1)==1,"recovery: the next request after four suppressed ones still turns the wheel once");
  /* Single flight. service_one can service several slots inside one drain, so
   * only refusing the second publication keeps the app's accelerator seeing one
@@ -866,6 +880,7 @@ static void note_selection_checks(void){
  puts("PASS note selection walks the focused Grid by start then pitch, clamps at both ends and reports only the moves it made, brackets one clear and one select in one batch, leaves note data untouched, and refuses a hidden, unfocused, non-Grid or gesturing target and any other thread (native batch, clear, select and reveal substituted)");
 }
 #ifndef NATIVE_WHEEL_PROBE
+#define PANEL_WHEEL_SITE (MODEL_INPUT_PANEL_CALLBACKS_FOLD+0x344u)
 /* Execute the actual generated gate and original BLX. Only the selection
  * effects, native rotation body and final stack epilogue are substituted. */
 __attribute__((naked)) static void native_note_rotation_fixture(void){
@@ -887,19 +902,22 @@ static void native_note_seed(unsigned n){
  component_note_call=native_note_effect;native_note_close=0;
 }
 static void native_note_exercise(Context in,int consumed){
- Context expected=in,actual;expected.r[0]=in.r[5];expected.r[3]=consumed?ptr(note_wheel_consumed):word(in.r[3]+0x20);expected.lr=INPUT_IMAGE(0x331ea44,0x35a3a50u);
+ Context expected=in,actual;expected.r[0]=in.r[5];expected.r[3]=consumed?ptr(note_wheel_consumed):word(in.r[3]+0x20);expected.lr=PANEL_WHEEL_SITE+12;
  dispatch_count=0;note_call_count=0;note_selected_item=0;
- exercise(&in,(void*)INPUT_IMAGE(0x331ea38,0x35a3a44u),&actual);
+ exercise(&in,(void*)(uintptr_t)PANEL_WHEEL_SITE,&actual);
  require(!memcmp(&actual,&expected,sizeof(actual))&&captured_sp==saved_sp,"native wheel gate preserves every register/flag and stack word except consumed r3 and the original BLX link");
  require(dispatch_count==(consumed?0u:1u)&&route==1,"stock rotation runs exactly once only on unconsumed input; original continuation reached");
 }
 static void native_note_checks(void){
  initial(1);memset(command_state,0,sizeof(*command_state));command_initialize();observer_running=1;observer_image_bias=0;ready=1;
- unsigned site=0;while(site<PATCH_COUNT&&anchor[site]!=INPUT_IMAGE(0x331ea38,0x35a3a44u))site++;
+ unsigned site=0;while(site<PATCH_COUNT&&anchor[site]!=PANEL_WHEEL_SITE)site++;
  require(site<PATCH_COUNT&&hook_ids[site]==M_NATIVE_WHEEL&&capture_after_pair[site],"panel wheel is the qualified post-pair production hook");
- require(guarded_bytes(INPUT_IMAGE(0x331e6f4,0x35a3700u),0x490)&&guarded_bytes(INPUT_IMAGE(0x331e37c,0x35a3388u),0x1b8)&&guarded_bytes(INPUT_IMAGE(0x10dfe2c,0x155e700u),INPUT_IMAGE(0x278,0xc)),"callback construction, modifier getter and full native callback guarded");
+ const unsigned char *callback=guarded_bytes(MODEL_INPUT_PANEL_CALLBACKS_FOLD,0x490);
+ const uint32_t modifier_guard=MODEL_INPUT_PANEL_MODIFIER_GETTER-INPUT_IMAGE(0x104u,0u);
+ require(callback&&guarded_bytes(MODEL_INPUT_PANEL_WHEEL_PRODUCER,0x1b8)&&
+         guarded_bytes(modifier_guard,INPUT_IMAGE(0x278u,0xcu)),"callback construction, modifier getter and full native callback guarded");
  require(word(ptr(note_wheel_consumed))==0xe12fff1e,"consumed callee is exactly a preserving ARM BX LR");
- uint32_t *entry=(uint32_t*)INPUT_IMAGE(0x331ea38,0x35a3a44u);memcpy(entry,expected[site],8);entry[2]=0xe12fff33;
+ uint32_t *entry=(uint32_t*)(uintptr_t)PANEL_WHEEL_SITE;memcpy(entry,expected[site],8);entry[2]=0xe12fff33;
  uint32_t *tail=entry+3;jump(&tail,ptr(capture_a));__builtin___clear_cache((char*)entry,(char*)tail);
  uint32_t *rotation=(uint32_t*)(uintptr_t)WHEEL_ROTATE_RVA;jump(&rotation,ptr(native_note_rotation_fixture));__builtin___clear_cache((char*)(uintptr_t)WHEEL_ROTATE_RVA,(char*)rotation);
  static uint32_t table[9];table[8]=WHEEL_ROTATE_RVA;
@@ -940,8 +958,7 @@ static void native_note_checks(void){
  /* Also execute the original reference-release loop, with only its owning
   * objects and subsequent stack epilogue substituted. It must decrement once. */
  observer_running=1;native_note_seed(2);
- const unsigned char *callback=guarded_bytes(INPUT_IMAGE(0x331e6f4,0x35a3700u),0x490);
- memcpy(entry+3,callback+(INPUT_IMAGE(0x331ea44,0x35a3a50u)-INPUT_IMAGE(0x331e6f4,0x35a3700u)),0x20);tail=(uint32_t*)INPUT_IMAGE(0x331ea64,0x35a3a70u);jump(&tail,ptr(capture_a));
+ memcpy(entry+3,callback+0x350,0x20);tail=entry+11;jump(&tail,ptr(capture_a));
  static uint32_t reference[2],payload[1];payload[0]=ptr(reference);in.r[4]=ptr(payload);
  memcpy(entry,expected[site],8);__builtin___clear_cache((char*)entry,(char*)tail);
  Context before_cleanup,after_cleanup;reference[1]=7;dispatch_count=0;exercise(&in,entry,&before_cleanup);
@@ -957,22 +974,27 @@ static void native_note_checks(void){
 static void focus_press_checks(void){
  /* No new hook site: the press entry is called, never patched. */
  for(unsigned i=0;i<PATCH_COUNT;i++)require(anchor[i]!=PRESS_ENTRY_RVA,"the controller press entry hosts no patch site");
- const unsigned char *body=guarded_bytes(PRESS_ENTRY_RVA,PRESS_ENTRY_LENGTH),*performer=guarded_bytes(INPUT_IMAGE(0x331e6f4,0x35a3700u),0x490),*accessor=guarded_bytes(INPUT_IMAGE(0x2b64174,0xfa9ff0u),0x10);
+ const uint32_t performer_start=MODEL_INPUT_PANEL_CALLBACKS_FOLD,focus_getter=MODEL_INPUT_ACTIVE_FOCUS_GETTER;
+ const unsigned char *body=guarded_bytes(PRESS_ENTRY_RVA,PRESS_ENTRY_LENGTH),*performer=guarded_bytes(performer_start,0x490),*accessor=guarded_bytes(focus_getter,0x10);
  require(body&&performer&&accessor,"press entry, its global-action performer group and the focus accessor guarded as whole native ranges");
  const uint32_t focused_load=0xe59000e4,keep_id=0xe1a05001,hwfocusable_slot=INPUT_IMAGE(0xe592201c,0xe5922028u),restore_id=0xe1a01005,press_tail=0xe12fff12;
  require(!memcmp(body,&focused_load,4)&&(focused_load&0xfff)==WHEEL_FOCUSED_OFFSET,"slot 5 still starts from the controller's own focused component at the offset the data-wheel entry uses");
- require(!memcmp(body+(INPUT_IMAGE(0x35c2670,0x3847f78u)-PRESS_ENTRY_RVA),&keep_id,4),"it still keeps its int argument across the dynamic cast");
- require(!memcmp(body+(INPUT_IMAGE(0x35c26a0,0x3847fa8u)-PRESS_ENTRY_RVA),&hwfocusable_slot,4),"it resolves the selected image HWFocusable press slot on that component");
- require(!memcmp(body+(INPUT_IMAGE(0x35c26c0,0x3847fc8u)-PRESS_ENTRY_RVA),&restore_id,4)&&!memcmp(body+(INPUT_IMAGE(0x35c26d4,0x3847fdcu)-PRESS_ENTRY_RVA),&press_tail,4),"and still tail-calls that slot with the same int this lane supplies");
- uint32_t accessor_call;memcpy(&accessor_call,performer+(INPUT_IMAGE(0x331e8fc,0x35a3908u)-INPUT_IMAGE(0x331e6f4,0x35a3700u)),4);
+ require(!memcmp(body+0x28,&keep_id,4),"it still keeps its int argument across the dynamic cast");
+ require(!memcmp(body+0x58,&hwfocusable_slot,4),"it resolves the selected image HWFocusable press slot on that component");
+ require(!memcmp(body+0x78,&restore_id,4)&&!memcmp(body+0x8c,&press_tail,4),"and still tail-calls that slot with the same int this lane supplies");
+ uint32_t accessor_call;memcpy(&accessor_call,performer+0x208,4);
+ const uint32_t call_target=wheel_branch(performer_start+0x208,accessor_call);
  #ifdef MODEL_FIRMWARE_310
- {const unsigned char *veneer=guarded_bytes(0x38066e4,12);uint32_t w[3];require(veneer!=NULL,"native press focus veneer guarded");memcpy(w,veneer,12);require(w[0]==0xe59fc000&&w[1]==0xe08ff00c&&0x38066e4u+12+w[2]==0xfa9ff0,"native press veneer resolves actual focus getter");}
+ const unsigned char *veneer=guarded_bytes(call_target,12);uint32_t w[3];
+ require(call_target&&veneer,"native press calls a guarded focus veneer");memcpy(w,veneer,12);
+ require(w[0]==0xe59fc000&&w[1]==0xe08ff00c&&call_target+12+w[2]==focus_getter,"native press veneer resolves actual focus getter");
+ #else
+ require(call_target==focus_getter,"the app's own wheel-push performer takes its receiver from the active focus getter");
 #endif
- require(wheel_branch(INPUT_IMAGE(0x331e8fc,0x35a3908u),accessor_call)==INPUT_IMAGE(0x2b64174,0x38066e4u),"the app's own wheel-push performer still takes its receiver from the active-focus-controller accessor this lane reads");
  const uint32_t receiver_vtable=0xe5953000,button_load=0xe5941008,receiver_argument=0xe1a00005,slot_five=0xe5933014,virtual_call=0xe12fff33;
- require(!memcmp(performer+(INPUT_IMAGE(0x331e944,0x35a3950u)-INPUT_IMAGE(0x331e6f4,0x35a3700u)),&receiver_vtable,4),"it still reads that receiver's own vptr");
- require(!memcmp(performer+(INPUT_IMAGE(0x331e948,0x35a3954u)-INPUT_IMAGE(0x331e6f4,0x35a3700u)),&button_load,4),"the id it passes is still its action object's own field at +8, which is the field the device reading came from");
- require(!memcmp(performer+(INPUT_IMAGE(0x331e94c,0x35a3958u)-INPUT_IMAGE(0x331e6f4,0x35a3700u)),&receiver_argument,4)&&!memcmp(performer+(INPUT_IMAGE(0x331e950,0x35a395cu)-INPUT_IMAGE(0x331e6f4,0x35a3700u)),&slot_five,4)&&!memcmp(performer+(INPUT_IMAGE(0x331e954,0x35a3960u)-INPUT_IMAGE(0x331e6f4,0x35a3700u)),&virtual_call,4),"and it still reaches the press entry as vtable slot 5 at +0x14 with that receiver in r0 and that id in r1");
+ require(!memcmp(performer+0x250,&receiver_vtable,4),"it still reads that receiver's own vptr");
+ require(!memcmp(performer+0x254,&button_load,4),"the id it passes is still its action object's own field at +8, which is the field the device reading came from");
+ require(!memcmp(performer+0x258,&receiver_argument,4)&&!memcmp(performer+0x25c,&slot_five,4)&&!memcmp(performer+0x260,&virtual_call,4),"and it still reaches the press entry as vtable slot 5 at +0x14 with that receiver in r0 and that id in r1");
  /* The four legal vptrs carrying slot 5 at +0x14 are pinned where they live, in
   * the RW image, by model-prepare.py at recipe time: their runtime words carry
   * the load bias, so a byte guard over them would fail at install. */
@@ -987,7 +1009,7 @@ static void focus_press_checks(void){
  memset(controller,0,sizeof controller);memset(focused,0,sizeof focused);
  press_receiver=ptr(controller);
  put(press_receiver+WHEEL_FOCUSED_OFFSET,ptr(focused));put(ptr(focused)+WHEEL_FLAGS_OFFSET,WHEEL_VISIBLE_FLAG);
- put(INPUT_IMAGE(0x6b6f798,0x6f3b5f8u),press_receiver);put(press_receiver,wheel_focus_vtables[0]);
+ put(FOCUS_SLOT_RVA,press_receiver);put(press_receiver,wheel_focus_vtables[0]);
  /* The data-wheel lane shares this receiver here, so one drain can be shown to
   * carry exactly one of the two operations. */
  wheel_focus_receiver=press_receiver;
@@ -1009,9 +1031,9 @@ static void focus_press_checks(void){
  put(press_receiver,wheel_focus_vtables[3]+4);
  require(!press_command_case()&&!press_calls,"a receiver whose vptr is none of the four focus controllers completes with a zero call flag");
  put(press_receiver,wheel_focus_vtables[0]);
- put(INPUT_IMAGE(0x6b6f798,0x6f3b5f8u),0);
+ put(FOCUS_SLOT_RVA,0);
  require(!press_command_case()&&!press_calls,"no active focus controller completes with a zero call flag");
- put(INPUT_IMAGE(0x6b6f798,0x6f3b5f8u),press_receiver);
+ put(FOCUS_SLOT_RVA,press_receiver);
  require(press_command_case()==1&&press_one(),"recovery: the next press after four suppressed ones still reaches the app's press entry");
  /* Any id but the measured one is a format refusal, not a call: this lane
   * delivers the panel data wheel's own push and nothing else. */
@@ -1858,7 +1880,7 @@ static void jog_checks(void){
   uint32_t a=ptr(jog_audio_object),sq=ptr(jog_sequencer_object),tl=ptr(jog_timeline_object),tm=ptr(jog_time_object),x=ptr(jog_async_object);
   put(ptr(root_object)+MODEL_ROOT_AUDIO,a);put(a+0xa8,ptr(queue_object));put(a+MODEL_AUDIO_NAVIGATOR,x);put(a+MODEL_AUDIO_SEQUENCER,sq);put(a+MODEL_AUDIO_TIMELINE,tl);put(a+MODEL_AUDIO_TIME,tm);put(x,MODEL_ASYNC_SEQUENCER_VPTR);put(x+8,ptr(queue_object));put(x+0x40,sq);put(tl,MODEL_TIMELINE_VPTR);put(sq+0x400,tl);put(sq+0x3fc,tm);
   seed_fixture(0,0,0x3f000000,1);load_fixture();
-  put(INPUT_IMAGE(0x6b6f798,0x6f3b5f8u),wheel_focus_receiver);put(wheel_focus_receiver,wheel_focus_vtables[2]);
+  put(FOCUS_SLOT_RVA,wheel_focus_receiver);put(wheel_focus_receiver,wheel_focus_vtables[2]);
   put(wheel_focus_receiver+WHEEL_FOCUSED_OFFSET,wheel_focus_focused);put(wheel_focus_focused+WHEEL_FLAGS_OFFSET,WHEEL_VISIBLE_FLAG);
   CommandRequest base={.pid=command_state->pid,.start_lo=command_state->start_lo,.start_hi=command_state->start_hi,.origin_sec=command_state->origin_sec,.origin_nsec=command_state->origin_nsec,.epoch=epoch,.expires=120000};
   CommandRequest jog=base;jog.seq=1;jog.bits=1;jog.reserved=JOG_BEAT;jog.project_owner=channel_owner_id(project);
@@ -1882,7 +1904,7 @@ static void jog_checks(void){
   uint32_t a=ptr(jog_audio_object),sq=ptr(jog_sequencer_object),tl=ptr(jog_timeline_object),tm=ptr(jog_time_object),x=ptr(jog_async_object);
   put(ptr(root_object)+MODEL_ROOT_AUDIO,a);put(a+0xa8,ptr(queue_object));put(a+MODEL_AUDIO_NAVIGATOR,x);put(a+MODEL_AUDIO_SEQUENCER,sq);put(a+MODEL_AUDIO_TIMELINE,tl);put(a+MODEL_AUDIO_TIME,tm);put(x,MODEL_ASYNC_SEQUENCER_VPTR);put(x+8,ptr(queue_object));put(x+0x40,sq);put(tl,MODEL_TIMELINE_VPTR);put(sq+0x400,tl);put(sq+0x3fc,tm);
   seed_fixture(0,0,0x3f000000,1);load_fixture();
-  put(INPUT_IMAGE(0x6b6f798,0x6f3b5f8u),wheel_focus_receiver);put(wheel_focus_receiver,wheel_focus_vtables[2]);
+  put(FOCUS_SLOT_RVA,wheel_focus_receiver);put(wheel_focus_receiver,wheel_focus_vtables[2]);
   put(wheel_focus_receiver+WHEEL_FOCUSED_OFFSET,wheel_focus_focused);put(wheel_focus_focused+WHEEL_FLAGS_OFFSET,WHEEL_VISIBLE_FLAG);
   Context destroy=context();destroy.r[0]=x;call(&destroy,JG_DESTROY);
   CommandRequest base={.pid=command_state->pid,.start_lo=command_state->start_lo,.start_hi=command_state->start_hi,.origin_sec=command_state->origin_sec,.origin_nsec=command_state->origin_nsec,.epoch=epoch,.expires=120000};
@@ -2052,6 +2074,15 @@ static unsigned source_site_at(uint32_t address){
  for(unsigned i=0;i<PATCH_COUNT;i++)if(anchor[i]==address)return hook_ids[i];
  require(0,"native source address must have an installed detour");return 0;
 }
+/* Keep these expected dispatch PCs independent of the model constants used
+ * by the command lane. A wrong facade binding must fail this fixture. */
+#ifdef MODEL_FIRMWARE_310112
+static const uint32_t record_fixture_facade=0x202382cu,click_fixture_facade=0x1fe8498u;
+static const uint32_t loop_fixture_facade=0xe59940u,history_fixture_facade=0x2f3a180u;
+#else
+static const uint32_t record_fixture_facade=INPUT_IMAGE(0x1c27e90u,0x2007564u),click_fixture_facade=INPUT_IMAGE(0x1beaad0u,0x1fcc1d0u);
+static const uint32_t loop_fixture_facade=INPUT_IMAGE(0xe298bcu,0xe4d948u),history_fixture_facade=INPUT_IMAGE(0x2c70f20u,0x2ead1b8u);
+#endif
 static uint32_t toggle_recorder,toggle_properties,toggle_click,toggle_sequence;static unsigned toggle_calls,toggle_fault,transport_calls;
 /* The key lane's four native calls, recorded in order with the borrowed words
  * as they stood at each call, so the regression reads the sequence the peer is
@@ -2131,10 +2162,19 @@ static void global_dispatch_fixture(unsigned op,uint32_t target,uint32_t functio
  if(command_toggle(op)){
   Context c=context();unsigned site;
   require(bits<=1,"native intent is boolean");toggle_calls++;
-  require(function==observer_image_bias+(command_record(op)?INPUT_IMAGE(0x1c27e90u,0x2007564u):op==GLOBAL_CLICK_TOGGLE?INPUT_IMAGE(0x1beaad0u,0x1fcc1d0u):INPUT_IMAGE(0xe298bcu,0xe4d948u)),"global toggle dispatch uses the actual selected native facade target");
-  if(command_record(op)){require(target==toggle_recorder,"Record receiver differs from qualified RP owner");unsigned mode=bits?3:0;put(toggle_properties+0x528,mode);c.r[5]=toggle_properties+0x500;c.r[7]=mode;site=source_site_at(INPUT_IMAGE(0x1c2ce9c,0x200c430u));}
-  else if(op==GLOBAL_CLICK_TOGGLE){require(target==toggle_click,"Click native receiver");*(unsigned char*)(uintptr_t)(target+0x34)=bits;c.r[5]=target+0xc;c.r[7]=bits;site=source_site_at(INPUT_IMAGE(0xe29938,0xe4d9c4u));}
-  else {require(target==word(ptr(project_object)+0xe4)+0x210,"Loop freshly uses current configured Sequence");*(unsigned char*)(uintptr_t)(target+0x28)=bits;c.r[5]=target;c.r[7]=bits;site=source_site_at(INPUT_IMAGE(0xe29938,0xe4d9c4u));}
+  const uint32_t native_target=command_record(op)?record_fixture_facade:op==GLOBAL_CLICK_TOGGLE?click_fixture_facade:loop_fixture_facade;
+  require(function==observer_image_bias+native_target,"global toggle dispatch uses the selected native facade target");
+  if(command_record(op)){
+#ifdef MODEL_FIRMWARE_310112
+   const uint32_t record_commit=0x20286f8u;
+#else
+   const uint32_t record_commit=INPUT_IMAGE(0x1c2ce9cu,0x200c430u);
+#endif
+   require(target==toggle_recorder,"Record receiver differs from qualified RP owner");
+   unsigned mode=bits?3:0;put(toggle_properties+0x528,mode);c.r[5]=toggle_properties+0x500;c.r[7]=mode;
+   site=source_site_at(record_commit);
+  }else if(op==GLOBAL_CLICK_TOGGLE){require(target==toggle_click,"Click native receiver");*(unsigned char*)(uintptr_t)(target+0x34)=bits;c.r[5]=target+0xc;c.r[7]=bits;site=source_site_at(loop_fixture_facade+0x7c);}
+  else {require(target==word(ptr(project_object)+0xe4)+0x210,"Loop freshly uses current configured Sequence");*(unsigned char*)(uintptr_t)(target+0x28)=bits;c.r[5]=target;c.r[7]=bits;site=source_site_at(loop_fixture_facade+0x7c);}
   if(toggle_fault!=1)call(&c,site);
   if(toggle_fault==2)put(ptr(project_object)+0xe4,1); /* invalid new link: postguard must not dereference it */
   return;
@@ -2146,7 +2186,7 @@ static void global_dispatch_fixture(unsigned op,uint32_t target,uint32_t functio
   require(target==ptr(general_fixture_responder),"transport uses responder reached from qualified Editor root");
   require(function==(op==GLOBAL_PLAY?MODEL_TRANSPORT_PLAY:MODEL_TRANSPORT_STOP),"transport uses exact native Play/Stop method");return;
  }
- if(op!=CF_AUTOMATION){require(target==ptr(op==GLOBAL_SAVE||command_page(op)||command_key(op)||command_history(op)||command_sequence_duplicate(op)?general_fixture_editor:general_fixture_zoom),"native utility keeps enrolled editor/zoom owner");require(function==(command_key(op)?INPUT_IMAGE(0xbc18ec,0xbe453cu):command_sequence_duplicate(op)?SEQ_DUP_CONFIRM_RVA:INPUT_IMAGE(0x2c70f20,0x2ead1b8u))||!command_history(op),"Undo/Redo use qualified Editor perform facade");
+ if(op!=CF_AUTOMATION){require(target==ptr(op==GLOBAL_SAVE||command_page(op)||command_key(op)||command_history(op)||command_sequence_duplicate(op)?general_fixture_editor:general_fixture_zoom),"native utility keeps enrolled editor/zoom owner");require(!command_history(op)||function==history_fixture_facade,"Undo/Redo use qualified Editor perform facade");
   /* Duplicate Sequence names the confirm entry it calls, not the generic
    * action dispatcher, and it builds no key press. */
   if(command_sequence_duplicate(op))require(function==SEQ_DUP_CONFIRM_RVA&&!bits,"the duplicate operation names the application's own CopySequence confirm and carries no value");
@@ -2510,33 +2550,37 @@ static void general_checks(void){
  require(!command_key_code(GLOBAL_SAVE)&&!command_key_code(GLOBAL_ZOOM_DOWN)&&!command_key_code(JOG_DATA)&&!command_key_modifiers(GLOBAL_KEY_ENTER),"the key table is never indexed outside the key operations");
  require(!command_key_symbol(GLOBAL_SAVE).keysym&&!command_key_symbol(JOG_DATA).keysym&&!command_key_symbol(GLOBAL_ZOOM_DOWN).text,"the keysym table is never indexed outside the key operations");
  /* The modifier word, the keysDown bitmap and the focused-component slot the
-  * lane names are the ones the app's own keyboard handler bc1cfc names: decode
+  * lane names are the ones the app's own keyboard handler uses: decode
   * its pc-relative literals instead of restating the addresses. */
- const unsigned char *keyboard=guarded_bytes(INPUT_IMAGE(0xbc1cfc,0xbe494cu),0xb6c),*press_body=guarded_bytes(INPUT_IMAGE(0xbc18ec,0xbe453cu),0x378);
- const unsigned char *peer_body=guarded_bytes(INPUT_IMAGE(0xb740bc,0xb96d0cu),0x170),*peer_for=guarded_bytes(INPUT_IMAGE(0xb74074,0xb96cc4u),0x48);
- const unsigned char *desktop_body=guarded_bytes(INPUT_IMAGE(0xb73474,0xb960c4u),0x70),*find_body=guarded_bytes(INPUT_IMAGE(0xb9a904,0xbbd554u),0x14c);
- require(keyboard&&press_body&&peer_body&&peer_for&&desktop_body&&find_body&&guarded_bytes(INPUT_IMAGE(0xb74600,0xb97250u),0x24c)&&guarded_bytes(INPUT_IMAGE(0xb899b8,0xbac608u),0xa8),"peer keyboard handler, handleKeyPress, the peer lookup and the getPeerFor body it tail-calls, Desktop::getInstance, findComponentAt, the up/down bracket and the modifier notification guarded as whole native ranges");
- require(KEY_STATICS_RVA+KEY_MODIFIERS_OFFSET==key_image_word(keyboard,INPUT_IMAGE(0xbc1cfc,0xbe494cu),INPUT_IMAGE(0xbc2838,0xbe5488u),INPUT_IMAGE(0xbc229c,0xbe4eecu),0x10),"the modifier word is the one the handler hands to juce::KeyPress");
- require(KEY_DOWN_BITMAP_RVA==key_image_word(keyboard,INPUT_IMAGE(0xbc1cfc,0xbe494cu),INPUT_IMAGE(0xbc282c,0xbe547cu),INPUT_IMAGE(0xbc21c8,0xbe4e18u),0),"the keysDown bitmap is the one the handler clears on release");
- require(KEY_DOWN_BITMAP_RVA==key_image_word(keyboard,INPUT_IMAGE(0xbc1cfc,0xbe494cu),INPUT_IMAGE(0xbc2810,0xbe5460u),INPUT_IMAGE(0xbc1e20,0xbe4a70u),0),"and the one it sets before delivery");
- require(KEY_STATICS_RVA+KEY_FOCUS_OFFSET==key_image_word(press_body,INPUT_IMAGE(0xbc18ec,0xbe453cu),INPUT_IMAGE(0xbc1c40,0xbe4890u),INPUT_IMAGE(0xbc18f8,0xbe4548u),0x50),"the focused-component slot is the one handleKeyPress itself reads");
+ const uint32_t keyboard_start=MODEL_INPUT_KEY_HANDLER,press_start=KEY_PRESS_RVA;
+ const uint32_t desktop_start=MODEL_INPUT_DESKTOP_INSTANCE;
+ const unsigned char *keyboard=guarded_bytes(keyboard_start,0xb6c),*press_body=guarded_bytes(press_start,0x378);
+ const unsigned char *peer_body=guarded_bytes(KEY_PEER_RVA,0x170),*peer_for=guarded_bytes(KEY_PEER_FOR_RVA,0x48);
+ const unsigned char *desktop_body=guarded_bytes(desktop_start,0x70),*find_body=guarded_bytes(MODEL_INPUT_DESKTOP_FIND_COMPONENT,0x14c);
+ require(keyboard&&press_body&&peer_body&&peer_for&&desktop_body&&find_body&&guarded_bytes(KEY_UP_DOWN_RVA,0x24c)&&guarded_bytes(KEY_MODIFIERS_CHANGED_RVA,0xa8),"peer keyboard handler, handleKeyPress, the peer lookup and the getPeerFor body it tail-calls, Desktop::getInstance, findComponentAt, the up/down bracket and the modifier notification guarded as whole native ranges");
+ require(KEY_STATICS_RVA+KEY_MODIFIERS_OFFSET==key_image_word(keyboard,keyboard_start,keyboard_start+0xb3c,keyboard_start+0x5a0,0x10),"the modifier word is the one the handler hands to juce::KeyPress");
+ require(KEY_DOWN_BITMAP_RVA==key_image_word(keyboard,keyboard_start,keyboard_start+0xb30,keyboard_start+0x4cc,0),"the keysDown bitmap is the one the handler clears on release");
+ require(KEY_DOWN_BITMAP_RVA==key_image_word(keyboard,keyboard_start,keyboard_start+0xb14,keyboard_start+0x124,0),"and the one it sets before delivery");
+ require(KEY_STATICS_RVA+KEY_FOCUS_OFFSET==key_image_word(press_body,press_start,press_start+0x354,press_start+0xc,0x50),"the focused-component slot is the one handleKeyPress itself reads");
  /* The corrected peer resolution, taken from the application's own two
   * functions rather than restated: the juce::Desktop singleton slot
   * Desktop::getInstance reads, and the desktopComponents list and count
   * Desktop::findComponentAt walks. */
- require(KEY_STATICS_RVA+KEY_DESKTOP_OFFSET==key_image_word(desktop_body,INPUT_IMAGE(0xb73474,0xb960c4u),INPUT_IMAGE(0xb734dc,0xb9612cu),INPUT_IMAGE(0xb7347c,0xb960ccu),KEY_DESKTOP_OFFSET),"the Desktop singleton slot is the one Desktop::getInstance reads out of the same JUCE static table");
+ require(KEY_STATICS_RVA+KEY_DESKTOP_OFFSET==key_image_word(desktop_body,desktop_start,desktop_start+0x68,desktop_start+0x8,KEY_DESKTOP_OFFSET),"the Desktop singleton slot is the one Desktop::getInstance reads out of the same JUCE static table");
  {const uint32_t desktop_load=0xe5934044,count_load=0xe590403c,list_load=0xe5963034,flags_load=0xe5d03068,parent_load=0xe590000c,peer_tail=0xeaffffe5,component_load=0xe5902004;
-  require(!memcmp(desktop_body+(INPUT_IMAGE(0xb73480,0xb960d0u)-INPUT_IMAGE(0xb73474,0xb960c4u)),&desktop_load,4),"Desktop::getInstance still loads the singleton from that slot and only constructs when it is null");
-  require(!memcmp(find_body+(INPUT_IMAGE(0xb9a908,0xbbd558u)-INPUT_IMAGE(0xb9a904,0xbbd554u)),&count_load,4)&&!memcmp(find_body+(INPUT_IMAGE(0xb9a960,0xbbd5b0u)-INPUT_IMAGE(0xb9a904,0xbbd554u)),&list_load,4),"findComponentAt still takes the desktop component count from +0x3c and the list from +0x34");
-  require(!memcmp(peer_body,&flags_load,4)&&!memcmp(peer_body+(INPUT_IMAGE(0xb740c8,0xb96d18u)-INPUT_IMAGE(0xb740bc,0xb96d0cu)),&parent_load,4)&&!memcmp(peer_body+(INPUT_IMAGE(0xb740d8,0xb96d28u)-INPUT_IMAGE(0xb740bc,0xb96d0cu)),&peer_tail,4),"Component::getPeer still tests the heavyweight flag at +0x68, walks parentComponent at +0xc and tail-calls getPeerFor, so a detached component yields no peer");
-  require(!memcmp(peer_for+(INPUT_IMAGE(0xb74098,0xb96ce8u)-INPUT_IMAGE(0xb74074,0xb96cc4u)),&component_load,4),"getPeerFor still identifies a peer by the component at +4");}
- {const uint32_t modifier_store=0xe5823010,bracket=0xebfec895,notify=0xebff1dcf,deliver=0xebfffd8e,clear_bit=0xe1c22007,set_bit=0xe1822007,strip=0xe3c33070;
-  require(!memcmp(keyboard+(INPUT_IMAGE(0xbc23cc,0xbe501cu)-INPUT_IMAGE(0xbc1cfc,0xbe494cu)),&modifier_store,4),"the handler still edits that modifier word in place for a modifier keysym");
-  require(!memcmp(keyboard+(INPUT_IMAGE(0xbc23a4,0xbe4ff4u)-INPUT_IMAGE(0xbc1cfc,0xbe494cu)),&bracket,4),"it still brackets with handleKeyUpOrDown");
-  require(!memcmp(keyboard+(INPUT_IMAGE(0xbc2274,0xbe4ec4u)-INPUT_IMAGE(0xbc1cfc,0xbe494cu)),&notify,4),"it still calls handleModifierKeysChange when that word changed");
-  require(!memcmp(keyboard+(INPUT_IMAGE(0xbc22ac,0xbe4efcu)-INPUT_IMAGE(0xbc1cfc,0xbe494cu)),&deliver,4),"it still delivers the press through handleKeyPress");
-  require(!memcmp(keyboard+(INPUT_IMAGE(0xbc1e1c,0xbe4a6cu)-INPUT_IMAGE(0xbc1cfc,0xbe494cu)),&set_bit,4)&&!memcmp(keyboard+(INPUT_IMAGE(0xbc21bc,0xbe4e0cu)-INPUT_IMAGE(0xbc1cfc,0xbe494cu)),&clear_bit,4),"it still sets the keysDown bit on the way down and clears it on release");
-  require(!memcmp(keyboard+(INPUT_IMAGE(0xbc22a4,0xbe4ef4u)-INPUT_IMAGE(0xbc1cfc,0xbe494cu)),&strip,4),"and still strips the mouse-button bits out of the modifiers it passes");}
+  require(!memcmp(desktop_body+0xc,&desktop_load,4),"Desktop::getInstance still loads the singleton from that slot and only constructs when it is null");
+  require(!memcmp(find_body+0x4,&count_load,4)&&!memcmp(find_body+0x5c,&list_load,4),"findComponentAt still takes the desktop component count from +0x3c and the list from +0x34");
+  require(!memcmp(peer_body,&flags_load,4)&&!memcmp(peer_body+0xc,&parent_load,4)&&!memcmp(peer_body+0x1c,&peer_tail,4),"Component::getPeer still tests the heavyweight flag at +0x68, walks parentComponent at +0xc and tail-calls getPeerFor, so a detached component yields no peer");
+  require(!memcmp(peer_for+0x24,&component_load,4),"getPeerFor still identifies a peer by the component at +4");}
+ {const uint32_t modifier_store=0xe5823010,clear_bit=0xe1c22007,set_bit=0xe1822007,strip=0xe3c33070;
+  uint32_t bracket,notify,deliver;
+  memcpy(&bracket,keyboard+0x6a8,4);memcpy(&notify,keyboard+0x578,4);memcpy(&deliver,keyboard+0x5b0,4);
+  require(!memcmp(keyboard+0x6d0,&modifier_store,4),"the handler still edits that modifier word in place for a modifier keysym");
+  require(wheel_branch(keyboard_start+0x6a8,bracket)==KEY_UP_DOWN_RVA,"it still brackets with handleKeyUpOrDown");
+  require(wheel_branch(keyboard_start+0x578,notify)==KEY_MODIFIERS_CHANGED_RVA,"it still calls handleModifierKeysChange when that word changed");
+  require(wheel_branch(keyboard_start+0x5b0,deliver)==press_start,"it still delivers the press through handleKeyPress");
+  require(!memcmp(keyboard+0x120,&set_bit,4)&&!memcmp(keyboard+0x4c0,&clear_bit,4),"it still sets the keysDown bit on the way down and clears it on release");
+  require(!memcmp(keyboard+0x5a8,&strip,4),"and still strips the mouse-button bits out of the modifiers it passes");}
  component_key_peer=key_peer_fixture;component_key_modifiers_changed=key_modifiers_fixture;
  component_key_up_down=key_up_down_fixture;component_key_press=key_press_fixture;
  static unsigned char key_peer_object[0x40] __attribute__((aligned(8)));
@@ -3284,7 +3328,7 @@ static void *io_monitor_commit_stub;
 static unsigned io_monitor_publication_fault;
 static void io_monitor_setter_fixture(void *property,unsigned value){
  require(ptr(property)==io_monitor_expected&&value==3,"real Monitor callback forwards exact property and dereferenced Merge enum");
- Context c=context(),captured;c.r[0]=ptr(property);c.r[7]=value;c.r[3]=0;exercise(&c,(void*)INPUT_IMAGE(0x1351008,0x1528818u),&captured);
+ Context c=context(),captured;c.r[0]=ptr(property);c.r[7]=value;c.r[3]=0;exercise(&c,(void*)(uintptr_t)(MODEL_IO_MIDIMONITOR_UI_SETTER+0x60),&captured);
  require(word(ptr(property)+0x10)==value&&atomic_load(&channel_cell(ptr(property))->bits)==value,"actual native Monitor commit pair and generated gate publish retained source");
  c=context();call(&c,JG_PUBLISH); /* Other listener before our prepare. */
  c=context();c.r[4]=ptr(property)-4;c.r[5]=io_monitor_helper;c.r[9]=value;c.r[3]=MODEL_IO_MONITOR_INVOKER;call(&c,IO_MONITOR_PREPARE);uint32_t source=source_sp(&c);
@@ -3304,10 +3348,17 @@ static void io_monitor_dispatch_checks(void){
  for(io_monitor_publication_fault=0;io_monitor_publication_fault<3;io_monitor_publication_fault++){
  fixture=calloc(1,sizeof(*fixture));command_state=calloc(1,sizeof(*command_state));require(fixture&&command_state,"Monitor dispatch fixture state");
  unsigned char *objects=calloc(1,0x1600);require(objects!=NULL,"Monitor connector fixture");uint32_t outer=ptr(objects),pc=outer+0x100,connector=pc+0x2f4;io_monitor_helper=outer+0x1500;
- const unsigned char *callback=NULL;for(unsigned i=0;i<sizeof(guards)/sizeof(*guards);i++)if(guards[i].address<=MODEL_IO_MONITOR_FACADE&&guards[i].address+guards[i].length>=MODEL_IO_MONITOR_FACADE+12){callback=guards[i].bytes+MODEL_IO_MONITOR_FACADE-guards[i].address;break;}
- const uint32_t expected[]={0xe1a00001,0xe5921000,INPUT_IMAGE(0xead2f4fe,0xeacd3824u)};require(callback&&!memcmp(callback,expected,sizeof(expected)),"pinned native Monitor MOV r0,r1; LDR r1,[r2]; tailbranch setter");require(fixture_branch_target(MODEL_IO_MONITOR_FACADE+8,expected[2])==MODEL_IO_MIDIMONITOR_UI_SETTER,"native Monitor tail resolves selected UI setter");memcpy((void*)MODEL_IO_MONITOR_FACADE,callback,12);__builtin___clear_cache((char*)MODEL_IO_MONITOR_FACADE,(char*)(MODEL_IO_MONITOR_FACADE+12));
- unsigned commit=0;while(commit<PATCH_COUNT&&hook_ids[commit]!=IO_MONITOR_COMMIT)commit++;require(commit<PATCH_COUNT&&anchor[commit]==INPUT_IMAGE(0x1351008,0x1528818u)&&capture_after_pair[commit],"native Monitor store anchor and post-pair gate");
- io_monitor_commit_stub=mmap(NULL,4096,PROT_READ|PROT_WRITE|PROT_EXEC,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);require(io_monitor_commit_stub!=MAP_FAILED,"Monitor generated commit stub");build_stub(io_monitor_commit_stub,commit,0);uint32_t *commit_entry=(uint32_t*)INPUT_IMAGE(0x1351008,0x1528818u);jump(&commit_entry,ptr(io_monitor_commit_stub));jump(&commit_entry,ptr(capture_a));__builtin___clear_cache(io_monitor_commit_stub,(char*)io_monitor_commit_stub+4096);__builtin___clear_cache((char*)INPUT_IMAGE(0x1351008,0x1528818u),(char*)commit_entry);
+ const unsigned char *callback=guarded_bytes(MODEL_IO_MONITOR_FACADE,12);
+ const uint32_t expected[]={0xe1a00001,0xe5921000};
+ require(callback&&!memcmp(callback,expected,sizeof(expected)),"pinned native Monitor MOV r0,r1; LDR r1,[r2]");
+ uint32_t tail;memcpy(&tail,callback+8,4);
+ require((tail>>24)==0xeau&&fixture_branch_target(MODEL_IO_MONITOR_FACADE+8,tail)==MODEL_IO_MIDIMONITOR_UI_SETTER,
+         "native Monitor tail branch resolves selected UI setter");
+ memcpy((void*)MODEL_IO_MONITOR_FACADE,callback,12);__builtin___clear_cache((char*)MODEL_IO_MONITOR_FACADE,(char*)(MODEL_IO_MONITOR_FACADE+12));
+ const uint32_t commit_address=MODEL_IO_MIDIMONITOR_UI_SETTER+0x60;
+ unsigned commit=0;while(commit<PATCH_COUNT&&hook_ids[commit]!=IO_MONITOR_COMMIT)commit++;
+ require(commit<PATCH_COUNT&&anchor[commit]==commit_address&&capture_after_pair[commit],"native Monitor store anchor and post-pair gate");
+ io_monitor_commit_stub=mmap(NULL,4096,PROT_READ|PROT_WRITE|PROT_EXEC,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);require(io_monitor_commit_stub!=MAP_FAILED,"Monitor generated commit stub");build_stub(io_monitor_commit_stub,commit,0);uint32_t *commit_entry=(uint32_t*)(uintptr_t)commit_address;jump(&commit_entry,ptr(io_monitor_commit_stub));jump(&commit_entry,ptr(capture_a));__builtin___clear_cache(io_monitor_commit_stub,(char*)io_monitor_commit_stub+4096);__builtin___clear_cache((char*)(uintptr_t)commit_address,(char*)commit_entry);
  uint32_t *entry=(uint32_t*)MODEL_IO_MIDIMONITOR_UI_SETTER;jump(&entry,ptr(io_monitor_setter_fixture));__builtin___clear_cache((char*)MODEL_IO_MIDIMONITOR_UI_SETTER,(char*)entry);
  initial(1);command_initialize();observer_running=1;observer_image_bias=0;atomic_store(&command_state->alive,1);seed_fixture(0,0,0x3f000000,1);load_fixture();Track *t=tracks;io_monitor_expected=t->track+0x400;
  channel_birth(t->track,io_monitor_expected,CI_MIDI_MONITOR,2,NULL,0,1);channel_birth(t->track,t->track+0x414,CI_MIDI_MONITOR_AUDIO,2,NULL,0,1);put(io_monitor_expected+0x10,2);put(t->track+0x418,io_monitor_helper);put(io_monitor_helper,command_queues);
@@ -3444,16 +3495,51 @@ static void *foreign_create_fixture(void *unused){
 static void create_source_checks(void){
  fixture=calloc(1,sizeof(*fixture));command_state=calloc(1,sizeof(*command_state));require(fixture&&command_state,"blank source fixture");
  static uint32_t creator[4];
+#ifdef MODEL_FIRMWARE_310112
+ static unsigned char pages[0x70] __attribute__((aligned(4)));
+ const uint32_t chooser_test[]={0xe3031110,0xe590306c},load_pages=0xe5940118;
+ const uint32_t read_page[]={0xe595106c,0xe3510dc2,0x05951040},request_page=0xe1a01005;
+ const unsigned char *chooser=guarded_bytes(0x11ad030,sizeof(chooser_test));
+ const unsigned char *page_owner=guarded_bytes(0x1009d8c,sizeof(load_pages));
+ const unsigned char *page_read=guarded_bytes(0x166c344,sizeof(read_page)),*page_request=guarded_bytes(0x1009d9c,4);
+ require(chooser&&!memcmp(chooser,chooser_test,sizeof(chooser_test))&&page_owner&&!memcmp(page_owner,&load_pages,sizeof(load_pages))&&
+         MODEL_PROJECT_CHOOSER_PAGE==0x3110&&MODEL_ACTIVE_PAGE_OFFSET==0x6c&&MODEL_ROOT_PAGES==0x118,"startup checks use the native page owner and Select Project mode");
+ require(page_read&&!memcmp(page_read,read_page,sizeof(read_page))&&page_request&&!memcmp(page_request,&request_page,4)&&
+         MODEL_BASE_PAGE_OFFSET==0x40&&MODEL_NO_PAGE_OVERLAY==0x3080,"startup completion checks the native request and effective page");
+ const uint32_t main_page=0x2080;
+ const unsigned first_selector=0;
+#else
+ const unsigned first_selector=1;
+#endif
  union {uint64_t align;unsigned char bytes[sizeof(Context)+0x128];} frame;
  Context *entry=(Context*)(frame.bytes+0x128),*close=(Context*)frame.bytes;
- for(unsigned failure=0;failure<5;failure++){
+ for(unsigned selector=first_selector;selector<=1;selector++)for(unsigned failure=0;failure<(selector?5u:8u);failure++){
   initial(1);command_initialize();observer_running=1;observer_image_bias=0;atomic_store(&command_state->alive,1);
   channel_fixture(1);seed_fixture(0,0,0x3f000000,1);
   creator[2]=ptr(root_object);put(ptr(root_object)+MODEL_ROOT_CREATOR,ptr(creator));
-  *entry=context();entry->r[0]=ptr(root_object);entry->r[4]=ptr(creator);entry->lr=0x103ac80;
+  *entry=context();entry->r[0]=ptr(root_object);entry->r[4]=ptr(creator);entry->lr=0x103ac80;entry->r[1]=0;
+#ifdef MODEL_FIRMWARE_310112
+  put(ptr(root_object)+MODEL_ROOT_PAGES,ptr(pages));put(ptr(pages),0x6df29a4);put(ptr(pages)+0x6c,0x3080);put(ptr(pages)+0x40,main_page);
+#endif
   call(entry,M_CREATE_ENTER);require(active()&&!root&&!ready&&!command_queues,"startup direct create does not enroll root or global queues");
-  entry->lr=MODEL_CREATE_LR2;entry->r[1]=0;call(entry,M_CREATE_ENTER);require(active()&&!root&&!ready&&!command_queues,"automatic Engine callback with argument0 remains unavailable");
-  entry->r[1]=1;call(entry,M_CREATE_ENTER);
+  entry->lr=MODEL_CREATE_LR2;
+#ifdef MODEL_FIRMWARE_310112
+  if(!selector&&!failure){
+   pthread_t foreign;
+   require(!pthread_create(&foreign,NULL,foreign_create_fixture,NULL)&&!pthread_join(foreign,NULL),"foreign startup callback can arrive before first registration");
+   require(active()&&!root&&!ready&&!atomic_load(&command_violation),"foreign startup leaves the first project available for the UI owner");
+   put(ptr(pages),0);call(entry,M_CREATE_ENTER);
+   require(active()&&!root&&!ready&&!command_queues,"automatic startup requires the native EngineMode owner");
+   put(ptr(pages),0x6df29a4);
+  }
+  put(ptr(pages)+0x6c,0x3110);
+#endif
+  call(entry,M_CREATE_ENTER);require(active()&&!root&&!ready&&!command_queues,"automatic creation cannot enroll while waiting for a project choice");
+#ifdef MODEL_FIRMWARE_310112
+  /* Explicit creation starts at the chooser; automatic creation starts outside it. */
+  if(!selector)put(ptr(pages)+0x6c,0x3080);
+#endif
+  entry->r[1]=selector;call(entry,M_CREATE_ENTER);
   require(active()&&!ready&&creating.token&&root==ptr(root_object)&&command_queues==ptr(queue_object),"blank entry enrolls existing root owners without readiness");
   if(!failure){
    uint32_t admitted_token=creating.token,admitted_sp=creating.sp,admitted_epoch=epoch;pthread_t foreign;
@@ -3472,9 +3558,33 @@ static void create_source_checks(void){
   if(failure==2)channel_owner_birth(project,CO_PROJECT);
   if(failure==3)put(root+MODEL_ROOT_PROJECT,0);
   if(failure==4)put(pool+MODEL_POOL_END,word(pool+MODEL_POOL_BEGIN)+3);
+#ifdef MODEL_FIRMWARE_310112
+  close->r[5]=main_page;
+  if(!selector){
+   put(ptr(pages)+0x6c,0x3080);put(ptr(pages)+0x40,main_page);
+   if(failure==5)put(ptr(pages)+0x6c,0x3110);
+   if(failure==6)put(ptr(pages)+0x40,0x2081);
+   if(failure==7){put(ptr(pages)+0x40,0);close->r[5]=0;}
+  }
+#endif
   call(close,M_CREATE_READY);
-  if(failure)require(!active()&&!ready&&!creating.token,"malformed close, reused Project, changed root or malformed inventory fails closed");
-  else{MIRROR_COPY(out);require(active()&&ready&&!creating.token&&copy_mirror(fixture,&out)&&out.ready&&out.count==1&&out.tracks[0].bits==0x3f000000,"blank completion publishes actual copied consumer inventory and constructor value");}
+  if(failure==5){
+   require(active()&&!ready&&!creating.token&&!count,"automatic completion at the chooser keeps the source healthy and unavailable");
+   entry->r[1]=1;call(entry,M_CREATE_ENTER);call(close,M_CREATE_READY);
+  }
+  if(failure>=6){
+   require(active()&&!ready&&!creating.token&&!count,"automatic completion without the requested project page stays unavailable");
+   load_fixture();
+  }
+  if(failure&&failure<5)require(!active()&&!ready&&!creating.token,"malformed close, reused Project, changed root or malformed inventory fails closed");
+  else{
+   MIRROR_COPY(out);require(active()&&ready&&!creating.token&&copy_mirror(fixture,&out)&&out.ready&&out.count==1&&out.tracks[0].bits==0x3f000000,"blank completion publishes actual copied consumer inventory and constructor value");
+#ifdef MODEL_FIRMWARE_310112
+   unsigned enrolled_epoch=epoch;put(ptr(pages)+0x6c,0x3080);put(ptr(pages)+0x40,main_page);
+   entry->r[1]=0;call(entry,M_CREATE_ENTER);call(close,M_CREATE_READY);
+   require(active()&&ready&&!creating.token&&epoch==enrolled_epoch&&count==1,"later automatic callbacks leave the enrolled project intact");
+#endif
+  }
  }
  free(fixture);free(command_state);fixture=NULL;command_state=NULL;
  puts("PASS blank creation actual source dispatch, foreign-thread automatic completion exclusion, teardown/add and copied inventory; native creator bodies/objects substituted, no native blank acceptance claim");

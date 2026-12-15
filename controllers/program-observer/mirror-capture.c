@@ -146,14 +146,27 @@ static uint32_t loading,load_token,load_sp,returned;
 static uint32_t load_output;
 #endif
 /* Separate from epoch: native Project/pool clears advance it during creation. */
-static struct {_Atomic uint32_t token;uint32_t sp,lr,root,project,pool,project_owner,creator;} creating;
+static struct {_Atomic uint32_t token;uint32_t sp,lr,root,project,pool,project_owner,creator,selector;} creating;
+#ifdef MODEL_FIRMWARE_310112
+static uint32_t startup_blank_pages(uint32_t engine){
+ uint32_t pages=word(engine+MODEL_ROOT_PAGES);
+ if(!typed(pages,MODEL_ENGINE_MODE_VPTR))return 0;
+ uint32_t page=word(pages+MODEL_ACTIVE_PAGE_OFFSET);
+ if(page==MODEL_NO_PAGE_OVERLAY)page=word(pages+MODEL_BASE_PAGE_OFFSET);
+ return page==MODEL_PROJECT_CHOOSER_PAGE?0:pages;
+}
+#endif
 static int create_source(Context *c,unsigned site){
  if(site==M_CREATE_READY)return atomic_load_explicit(&creating.token,memory_order_acquire)==token();
  uint32_t lr=c->lr-observer_image_bias;
- /* The startup route supplies selector0; selected empty creation supplies1.
-  * ProjectCreator copies that selector, and its callback forwards it inr1.
-  * Exact caller words qualify the callback; this is not a human-intent test. */
- return c->r[1]==1&&(lr==MODEL_CREATE_LR1||lr==MODEL_CREATE_LR2||lr==MODEL_CREATE_LR3);
+ if(lr!=MODEL_CREATE_LR1&&lr!=MODEL_CREATE_LR2&&lr!=MODEL_CREATE_LR3)return 0;
+#ifdef MODEL_FIRMWARE_310112
+ /* Automatic blank creation is a first-project source on the UI owner.
+  * The native startup can also leave Select Project open. */
+ if(!c->r[1])return token()==atomic_load_explicit(&mirror_state->channel.owner_token,memory_order_acquire)&&
+  !epoch&&typed(c->r[0],MODEL_ROOT_VPTR)&&startup_blank_pages(c->r[0]);
+#endif
+ return c->r[1]==1;
 }
 static struct {uint32_t method,token,sp,track,committed;} mutation;
 static unsigned depth;
@@ -256,6 +269,7 @@ static void topology(Context *c,unsigned site){
    uint32_t creator=c->r[4],id=channel_owner_id(project);
    if(!id||!pointer(creator)||word(creator+8)!=root||word(root+MODEL_ROOT_CREATOR)!=creator){mirror_stop(MV_ROOT);goto out;}
    creating.sp=source_sp(c);creating.lr=c->lr;creating.root=root;creating.project=project;creating.pool=pool;creating.project_owner=id;creating.creator=creator;
+   creating.selector=c->r[1];
    atomic_store_explicit(&creating.token,tok,memory_order_release);reset_pending=0;
   }
  atomic_store(&mirror_state->channel.automation_owner,channel_owner_id(word(project+MODEL_PROJECT_AUTOMATION)));
@@ -285,6 +299,14 @@ static void topology(Context *c,unsigned site){
    word(root+MODEL_ROOT_CREATOR)==creating.creator;
   atomic_store(&creating.token,0);
   if(!same){mirror_stop(MV_LIFETIME);goto out;}
+#ifdef MODEL_FIRMWARE_310112
+  if(!creating.selector){
+   uint32_t pages=startup_blank_pages(root);
+   /* r5 retains the page the native creator requested before returning. */
+   if(!pages||word(pages+MODEL_ACTIVE_PAGE_OFFSET)!=MODEL_NO_PAGE_OVERLAY||
+      !c->r[5]||word(pages+MODEL_BASE_PAGE_OFFSET)!=c->r[5])goto out;
+  }
+#endif
   inventory(site);if(!active())goto out;ready=1;
  }else if(site==M_TRACK_DESTROY){
   unsigned i;for(i=0;i<count;i++)if(tracks[i].track==c->r[0])break;
