@@ -9,13 +9,14 @@ p.add_argument('--prerelease', action='store_true')
 profiles = p.add_mutually_exclusive_group()
 profiles.add_argument('--candidate-310', type=pathlib.Path, metavar='MANIFEST')
 profiles.add_argument('--candidate-310112', type=pathlib.Path, metavar='MANIFEST')
-p.add_argument('--source-commit', help='Exact committed source of a 3.10 candidate')
+profiles.add_argument('--candidate-311012', type=pathlib.Path, metavar='MANIFEST')
+p.add_argument('--source-commit', help='Exact committed source of a firmware candidate')
 p.add_argument('--source-inputs', type=pathlib.Path, help='Composition source-inputs.json')
 p.add_argument('source', type=pathlib.Path)
 p.add_argument('output', type=pathlib.Path)
 args = p.parse_args()
-candidate_manifest = args.candidate_310112 or args.candidate_310
-candidate_firmware = '3.10.1.12' if args.candidate_310112 else '3.10.0'
+candidate_manifest = args.candidate_311012 or args.candidate_310112 or args.candidate_310
+candidate_firmware = '3.11.0.12' if args.candidate_311012 else '3.10.1.12' if args.candidate_310112 else '3.10.0'
 if candidate_manifest and not args.prerelease:
     raise SystemExit('A firmware candidate is a prerelease payload')
 if candidate_manifest:
@@ -36,7 +37,7 @@ elif args.source_commit or args.source_inputs:
 # This legacy prerelease metadata stays paired with the frozen 3.9 runtime pins.
 # The explicit 3.10 candidate overrides its build identity below.
 release = json.loads((repo/'release/public-source-v0.3.0.json').read_text()) if args.prerelease else {}
-candidate_release = 'v0.4.9' if args.candidate_310112 else 'v0.4.5'
+candidate_release = 'v0.5.0' if args.candidate_311012 else 'v0.4.9' if args.candidate_310112 else 'v0.4.5'
 RUNTIME_SOURCE = candidate_release if candidate_manifest else release['release'] if args.prerelease else 'v0.2.6'
 source, output = args.source, args.output
 names = 'command-observer.so command-client mirror-input mirror-read config.h mcu-session.sh mcu mpclearn-controls main-button'.split()
@@ -69,10 +70,10 @@ for line in ['#define OBSERVER_LIBRARY "'+LOCATION+'/command-observer.so"', '#de
 if '#define NATIVE_PREFERENCES_STATE "/run/mpclearn/state/native-preferences.state"' not in config:
     raise SystemExit('Native Preferences state path is absent from the image runtime')
 observer = (source/'command-observer.so').read_bytes()
-if args.candidate_310112:
-    identity = json.loads((repo/'firmware/mpc-ce-3.10.1.12.json').read_text())
+if args.candidate_311012 or args.candidate_310112:
+    identity = json.loads((repo/f'firmware/mpc-ce-{candidate_firmware}.json').read_text())
     if identity['output_sha256'].encode() + b'\0' not in observer:
-        raise SystemExit('Observer does not admit the selected 3.10.1.12 CE executable')
+        raise SystemExit('Observer does not admit the selected '+candidate_firmware+' CE executable')
 if b'native_preferences_install\0' not in observer:
     raise SystemExit('Native Preferences observer is absent from the image runtime')
 # The Pd/Cardinal touch editors are compiled into the observer; a plain Native
@@ -94,8 +95,8 @@ if args.prerelease:
                     base_label=f'CE {candidate_release} candidate' if candidate_manifest else 'CE v0.2.6',
                     limits='Cardinal CPU-heavy patches can overload the MPC. Existing controller hardware and prototype qualification limits apply.')
 if candidate_manifest:
-    metadata.update(image_revision=candidate_release.replace('.', '_'), product_candidate=args.source_commit,
-                    format=candidate_format, qualified_hardware='Unqualified MPC ' + ('3.10.1.12' if args.candidate_310112 else '3.10') + ' development candidate',
+    metadata.update(image_revision=candidate_release.replace('.', '_')+('_mpc311012' if args.candidate_311012 else ''), product_candidate=args.source_commit,
+                    format=candidate_format, qualified_hardware='Unqualified MPC ' + ('3.11.0.12' if args.candidate_311012 else '3.10.1.12' if args.candidate_310112 else '3.10') + ' development candidate',
                     source_inputs_sha256=hashlib.sha256(args.source_inputs.read_bytes()).hexdigest())
 (output/'BUILD.json').write_text(json.dumps(metadata, indent=2)+'\n')
 (output/'payload.sha256').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n' for p in sorted(output.iterdir())))

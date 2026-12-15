@@ -10,8 +10,9 @@ if len(sys.argv) != 4:
 profile, command, native = (Path(p).read_text() for p in sys.argv[1:])
 is310 = bool(re.search(r'^#define MODEL_FIRMWARE_310 1$', profile, re.M))
 is310112 = bool(re.search(r'^#define MODEL_FIRMWARE_310112 1$', profile, re.M))
-address = 0x225ee54 if is310112 else 0x223d974 if is310 else 0x1efc91c
-tail_sha = ('c3395e5003726ea25473c7f316068eff45220e7ac0828d24692c156e3e70732b' if is310112 else 'cea18b3f0a7face3e668b1a4d0c9e82ea5a97f57399a4d66683a14610e3f905c'
+is311012 = bool(re.search(r'^#define MODEL_FIRMWARE_311012 1$', profile, re.M))
+address = 0x22ddb1c if is311012 else 0x225ee54 if is310112 else 0x223d974 if is310 else 0x1efc91c
+tail_sha = ('40f1b0272760b5aa2c6381c561febf4c15e00d7b50809a43d10b66c2d4c10906' if is311012 else 'c3395e5003726ea25473c7f316068eff45220e7ac0828d24692c156e3e70732b' if is310112 else 'cea18b3f0a7face3e668b1a4d0c9e82ea5a97f57399a4d66683a14610e3f905c'
             if is310 else
             '4765bc2aef6224b6eb4e2d63db1070112702565dd96e872a5273d030912e6c9f')
 
@@ -27,7 +28,7 @@ if anchors.count(address) != 1 or len(expected) != 8 * len(anchors) or len(reloc
 index = anchors.index(address)
 if bytes(expected[index * 8:index * 8 + 8]).hex() != '34119fe534219fe5':
     raise SystemExit('shared destructor displaced bytes differ')
-literal_values = [81444296, 4294838852] if is310112 else [0x04c7a2fc, 0xfffe0f48] if is310 else [0x04ba936c, 0xfffe3b74]
+literal_values = [0x04e72100, 0xfffe062c] if is311012 else [81444296, 4294838852] if is310112 else [0x04c7a2fc, 0xfffe0f48] if is310 else [0x04ba936c, 0xfffe3b74]
 if relocated[index * 2:index * 2 + 2] != literal_values:
     raise SystemExit('shared destructor relocation literals differ')
 ranges = [(int(a, 16), int(n), label) for a, n, label in re.findall(

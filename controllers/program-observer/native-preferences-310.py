@@ -12,9 +12,9 @@ from pathlib import Path
 
 
 def prepare(current_path, stock_path, output, firmware="3.10"):
-    if firmware not in ("3.10", "3.10.1.12"):
+    if firmware not in ("3.10", "3.10.1.12", "3.11.0.12"):
         raise SystemExit("unsupported explicit Native Preferences firmware profile")
-    suffix = "310112" if firmware == "3.10.1.12" else "310"
+    suffix = "311012" if firmware == "3.11.0.12" else "310112" if firmware == "3.10.1.12" else "310"
     here = Path(__file__).resolve().parent
     sys.path.insert(0, str(here.parents[1] / 'scripts'))
     from firmware_reanchor import ELF

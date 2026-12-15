@@ -22,9 +22,11 @@ def main():
                         help='explicit MPC 3.10 / CE 0.4.5 data slots; does not enable runtime admission')
     profiles.add_argument('--mpc-3.10.1.12', dest='mpc_310112', action='store_true',
                         help='exact MPC 3.10.1.12 data slots; does not enable runtime admission')
+    profiles.add_argument('--mpc-3.11.0.12', dest='mpc_311012', action='store_true',
+                        help='exact MPC 3.11.0.12 data slots; does not enable runtime admission')
     args = parser.parse_args()
     source, output = args.source, args.output
-    profile = '3.10.1.12' if args.mpc_310112 else '3.10' if args.mpc_310 else None
+    profile = '3.11.0.12' if args.mpc_311012 else '3.10.1.12' if args.mpc_310112 else '3.10' if args.mpc_310 else None
     spec = json.loads(pathlib.Path(__file__).with_name('mpc-ce-' + profile + '.json').read_text()) if profile else SPEC
     if source.resolve() == output.resolve():
         raise SystemExit("output must not replace the pristine MPC executable")

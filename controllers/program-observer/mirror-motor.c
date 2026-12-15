@@ -1387,11 +1387,28 @@ static int channel_output(Surface *s,MirrorBank *bank,const CopiedMirror *snapsh
  *old=w;s->wire_valid[strip]=1;return 1;
 }
 #endif
-static int source_identity(const char *path,int fd,const struct stat *file,const MirrorState *s,unsigned pid,uint64_t start,struct stat *exe){
+static int source_file_identity(const char *path,int fd,const struct stat *file,const MirrorState *s,unsigned pid){
  struct stat live,opened;
- return !lstat(path,&live)&&!fstat(fd,&opened)&&S_ISREG(live.st_mode)&&same_stat(file,&live)&&same_stat(file,&opened)&&live.st_size==(off_t)sizeof(*s)&&opened.st_size==live.st_size&&s->magic==MIRROR_MAGIC&&s->version==MIRROR_VERSION&&s->bytes==sizeof(*s)&&s->pid==pid&&s->capacity==MIRROR_CELLS&&start_time(pid)==start&&process_file(pid,exe,0);
+ return !lstat(path,&live)&&!fstat(fd,&opened)&&S_ISREG(live.st_mode)&&same_stat(file,&live)&&same_stat(file,&opened)&&live.st_size==(off_t)sizeof(*s)&&opened.st_size==live.st_size&&s->magic==MIRROR_MAGIC&&s->version==MIRROR_VERSION&&s->bytes==sizeof(*s)&&s->pid==pid&&s->capacity==MIRROR_CELLS;
+}
+static int source_identity(const char *path,int fd,const struct stat *file,const MirrorState *s,unsigned pid,uint64_t start,struct stat *exe){
+ return source_file_identity(path,fd,file,s,pid)&&start_time(pid)==start&&process_file(pid,exe,0);
 }
 #ifdef MIRROR_INPUT
+/* Linux removes exe when the native leader has exited, before its PID is
+ * reaped. Only that same terminal lifetime can supplement clean close proof. */
+static int terminal_process(unsigned pid,uint64_t start){
+ char path[64],data[4096];snprintf(path,sizeof(path),"/proc/%u/stat",pid);
+ int fd=open(path,O_RDONLY|O_CLOEXEC);if(fd<0)return 0;
+ ssize_t n=read(fd,data,sizeof(data)-1);close(fd);if(n<=0)return 0;data[n]=0;
+ char *end=strrchr(data,')');if(!end||end[1]!=' '||(end[2]!='Z'&&end[2]!='X')||end[3]!=' ')return 0;
+ char *save=NULL,*part=strtok_r(end+2," ",&save);uint64_t observed=0;
+ for(unsigned field=3;part;field++,part=strtok_r(NULL," ",&save))if(field==22){if(!number(part,UINT64_MAX,&observed))return 0;break;}
+ if(!start||observed!=start)return 0;
+ snprintf(path,sizeof(path),"/proc/%u/exe",pid);errno=0;
+ if(readlink(path,data,sizeof(data)-1)>=0||errno!=ENOENT)return 0;
+ return start_time(pid)==start; /* reject reaping/reuse during the observation */
+}
 static int input_file_current(const char *path,const MirrorState *state,uint64_t start){
  struct stat at,fd;
  return input_mapping!=MAP_FAILED&&!lstat(path,&at)&&!fstat(input_fd,&fd)&&S_ISREG(at.st_mode)&&same_stat(&at,&input_file)&&same_stat(&fd,&input_file)&&at.st_size==(off_t)sizeof(CommandState)&&fd.st_size==at.st_size&&input_mapping->magic==COMMAND_MAGIC&&input_mapping->version==COMMAND_VERSION&&input_mapping->bytes==sizeof(CommandState)&&input_mapping->capacity==COMMAND_SLOTS&&command_duration_valid(input_mapping->seconds)&&input_mapping->owner_token&&input_mapping->pid==state->pid&&input_mapping->start_lo==(uint32_t)start&&input_mapping->start_hi==(uint32_t)(start>>32)&&input_mapping->origin_sec==state->origin_sec&&input_mapping->origin_nsec==state->origin_nsec;
@@ -1492,6 +1509,37 @@ static int collection_health(SurfaceCollection *all){
  if(plugin_input.error){input.error=plugin_input.error;return 0;}
  for(unsigned i=0;i<all->count;i++)if(all->enabled[i]&&all->contexts[i].input.error){input.error=all->contexts[i].input.error;return 0;}
  return 1;
+}
+/* Only the acquire of closed certifies immutable observer termination. This
+ * terminal check never relaxes the live source/settlement health contract. */
+static int collection_new_project_closed(const SurfaceCollection *all,const MirrorState *state,uint32_t now){
+ CommandState *commands=input.commands;
+ if(!commands||atomic_load_explicit(&commands->closed,memory_order_acquire)!=1||
+    atomic_load(&commands->new_project_intent)!=1||atomic_load(&commands->stop_requested)||
+    atomic_load(&commands->alive)||atomic_load(&state->alive)||
+    atomic_load(&commands->error)||atomic_load(&commands->trace_error)||atomic_load(&state->error)||
+    atomic_load(&state->meters.error)||atomic_load(&state->meters.tokens)||
+    now==UINT32_MAX||input.error||plugin_input.error)return 0;
+ uint32_t heartbeat=atomic_load(&state->heartbeat);
+ if(now<heartbeat||now-heartbeat>=1000||atomic_load(&commands->new_project_tick)>heartbeat||
+    atomic_load(&commands->new_project_epoch)>atomic_load(&state->epoch)||!command_idle(commands))return 0;
+ for(unsigned i=0;i<all->count;i++)if(all->contexts[i].input.error)return 0;
+ for(unsigned i=0;i<COMMAND_SLOTS;i++){
+  const InputFlight *flight=input.flights+i;
+  if(flight->flight&&(!flight->acknowledged||atomic_load(&commands->slots[i].reclaimed)!=flight->flight))return 0;
+ }
+ /* Acknowledgement already proved settlement while live. Only retire the
+  * matching owner reclamation here; never infer settlement from closure. */
+ for(unsigned i=0;i<COMMAND_SLOTS;i++)if(input.flights[i].flight)memset(input.flights+i,0,sizeof(*input.flights));
+ return 1;
+}
+static int collection_new_project_exit(const SurfaceCollection *all,const char *mirror_path,int fd,const struct stat *file,
+                                      const char *command_path,const MirrorState *state,unsigned pid,uint64_t start,
+                                      struct stat *exe,uint32_t began_sec,uint32_t began_nsec){
+ if(state->origin_sec!=began_sec||state->origin_nsec!=began_nsec||
+    !source_file_identity(mirror_path,fd,file,state,pid)||!input_file_current(command_path,state,start))return 0;
+ if(!(start_time(pid)==start&&process_file(pid,exe,0))&&!terminal_process(pid,start))return 0;
+ return collection_new_project_closed(all,state,source_now(state));
 }
 static int collection_drain(SurfaceCollection *all,const MirrorState *state,ControllerRuntime *runtime){
  for(unsigned n=0;n<256;n++){
@@ -1732,9 +1780,19 @@ int main(int argc,char **argv){
   runtime_cycle_begin(&runtime);
   uint64_t wall=monotonic_ms();if(wall==UINT64_MAX){reason="clock failure";break;}if(wall>=until){result=0;reason="finite duration";break;}
   if(state->origin_sec!=began_sec||state->origin_nsec!=began_nsec){reason="source origin changed";break;}
-  if(wall-last_identity>=100){last_identity=wall;if(!source_identity(argv[1],fd,&file,state,pid,start,&exe)||!input_file_current(argv[2],state,start)){reason="source/mailbox identity changed";break;}}
+  if(wall-last_identity>=100){last_identity=wall;if(!source_identity(argv[1],fd,&file,state,pid,start,&exe)||!input_file_current(argv[2],state,start)){
+   reason="source/mailbox identity changed";
+   if(collection_new_project_exit(&surfaces,argv[1],fd,&file,argv[2],state,pid,start,&exe,began_sec,began_nsec)){result=0;reason="verified New Project observer close";}
+   break;
+  }}
   uint32_t heartbeat=atomic_load_explicit(&state->heartbeat,memory_order_acquire);now=source_now(state);
-  if(now==UINT32_MAX||!atomic_load(&state->alive)||atomic_load(&state->error)||now<heartbeat||now-heartbeat>=1000||!collection_health(&surfaces)){reason="source failure while parked or active";break;}
+  if(!atomic_load(&state->alive)){
+   reason="source failure while parked or active";
+   /* Repeat identity at this terminal boundary, even inside the 100ms poll. */
+   if(collection_new_project_exit(&surfaces,argv[1],fd,&file,argv[2],state,pid,start,&exe,began_sec,began_nsec)){result=0;reason="verified New Project observer close";}
+   break;
+  }
+  if(now==UINT32_MAX||atomic_load(&state->error)||now<heartbeat||now-heartbeat>=1000||!collection_health(&surfaces)){reason="source failure while parked or active";break;}
   /* App-only demand uses the same snapshot/settlement owner with a narrow
    * projection. Any surviving controller flight retains the ordinary copy. */
   if(!surfaces.connected&&plugin_only_flights()&&(plugin_ui_live(now)||!input_drained(&input))){

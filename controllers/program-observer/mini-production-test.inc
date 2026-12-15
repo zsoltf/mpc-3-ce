@@ -190,8 +190,11 @@ static void mini_production_checks(void){
  MINI_FEED(0xb0,0x10,1);CommandRequest mapped=mini_published(in,bank,&snapshot,QLINK_VALUE);need(mapped.qlink_index==0,"next turn follows changed native direction");
  snapshot.qlinks.screen_direction=3;input_submit(in,bank,&snapshot,100);need(input_pending(in)==1,"already-published native command survives mapping change for settlement");
  mini_clean_commands(in);MINI_FEED(0xb0,0x10,1);MINI_MENU(84,3);input_submit(in,bank,&snapshot,100);need(!atomic_load(&commands->published),"Mini bank switch discards old unsent mapping");
+ /* The ingress samples host time after shared_fixture_time. Keep this
+  * deliberately future mode timestamp future across scheduling delays too;
+  * submission below uses the fixture tick100. */
  for(unsigned fallback=0;fallback<4;fallback++){
-  snapshot.qlinks.mode_id=fallback==0?2:0;snapshot.qlinks.screen_direction=fallback==1?0:fallback==2?5:3;snapshot.qlinks.mode_tick=fallback==3?101:100;
+  snapshot.qlinks.mode_id=fallback==0?2:0;snapshot.qlinks.screen_direction=fallback==1?0:fallback==2?5:3;snapshot.qlinks.mode_tick=fallback==3?UINT32_MAX:100;
   mini_clean_commands(in);MINI_MENU(84,2);MINI_FEED(0xb0,0x10,1);mapped=mini_published(in,bank,&snapshot,QLINK_VALUE);need(mapped.qlink_index==0,"non-Screen, unknown, unsupported or unfresh direction preserves original order");
   input_qlink_interest(in,bank,&snapshot,100,1);need(atomic_load(&commands->qlink_interest.page)==0,"fallback retains ordinary sampling interest");
  }

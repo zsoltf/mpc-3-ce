@@ -6,7 +6,37 @@
  * qlink-fx-followup.md, cross-checked against an independent whole-binary
  * function map (exact fragment and call-site matches). Vptrs are first
  * callable slots. Offsets not listed here are unchanged in both builds. */
-#if defined(MODEL_FIRMWARE_310112)
+#if defined(MODEL_FIRMWARE_311012)
+#define TH_FX_PAGE_VPTR 0x7071b50u
+#define TH_FX_PAGE_COMPONENT_VPTR 0x7071bc4u
+#define TH_FX_CONTENT_COMPONENT_VPTR 0x707299cu
+#define TH_FX_CLOSE_REQUEST 0x3a1db94u
+#define TH_EDIT_EFFECT_SESSION_VPTR 0x6f3bbc8u
+#define TH_INSERTS_VPTR 0x6f498f0u
+#define TH_INSERT_EFFECT_VPTR 0x6fe0db0u
+#define TH_INSTRUMENT_PAGE_VPTR 0x7097984u
+#define TH_INSTRUMENT_PAGE_COMPONENT_VPTR 0x70979d4u
+#define TH_PLUGIN_PROGRAM_VPTR 0x6fe499cu
+#define TH_PROGRAM_UI_PROCESSOR 0x1becu
+#define TH_PROGRAM_AUDIO_PROCESSOR 0x1c1cu
+#define TH_VST_INSTANCE_VPTR 0x6f231fcu
+#define TH_QLINK_FX_MODE_VPTR 0x6fa67e0u
+#define TH_QLINK_FX_RECEIVER_VPTR 0x6fa6834u
+#define TH_QLINK_PROGRAM_MODE_VPTR 0x6fa701cu
+#define TH_QLINK_PROGRAM_RECEIVER_VPTR 0x6fa7090u
+#define TH_QLINK_FX_INPUT 0x1940ff4u
+#define TH_QLINK_FX_ACTIVITY 0x19410fcu
+#define TH_QLINK_PROGRAM_INPUT 0x1973464u
+#define TH_QLINK_PROGRAM_ACTIVITY 0x1973194u
+#define TH_QLINK_LABEL_SET 0x1669234u
+#define TH_QLINK_DESCRIPTOR_SET 0x1662e18u
+#define TH_QLINK_VALUE_SET 0x1662bf0u
+#define TH_QLINK_MODE_VALUE_SET 0x192c560u
+#define TH_QLINK_DESCRIPTOR_ASSIGN 0x165fb78u
+#define TH_STRING_CTOR 0x9a7000u
+#define TH_STRING_COPY 0x96bb98u
+#define TH_STRING_DTOR 0x957d28u
+#elif defined(MODEL_FIRMWARE_310112)
 #define TH_FX_PAGE_VPTR 0x6f2cb78u
 #define TH_FX_PAGE_COMPONENT_VPTR 0x6f2cbecu
 #define TH_FX_CONTENT_COMPONENT_VPTR 0x6f2d9c4u

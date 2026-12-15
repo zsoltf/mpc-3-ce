@@ -11,6 +11,7 @@ firmware=${MPCLEARN_FIRMWARE:-3.10}
 case "$firmware" in
  3.10) stock=MPC-3.10.0-Gen1-update.img; resources=builder/resources/310;;
  3.10.1.12) stock=MPC-3.10.1-Gen1-update.img; resources=builder/resources/310112;;
+ 3.11.0.12) stock=MPC-3.11.0-Gen1-update.img; resources=builder/resources/311012;;
  *) echo 'Unsupported explicit recipe firmware profile' >&2; exit 2;;
 esac
 out=$(mktemp -d build/310-recipes.XXXXXX)

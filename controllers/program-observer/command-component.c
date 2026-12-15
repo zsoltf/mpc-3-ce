@@ -45,7 +45,7 @@ static unsigned char root_object[0xa00],project_object[MODEL_PROJECT_EXTENT+0x10
 static unsigned char track_objects[MIRROR_TRACKS+1][0x650] __attribute__((aligned(8)));
 static unsigned char program_objects[MIRROR_TRACKS+1][0x3000] __attribute__((aligned(8)));
 static uint32_t members[MIRROR_TRACKS+1],program_members[MIRROR_TRACKS];
-static unsigned char program_pool[0x100],queue_object[0x180],recording_fixture_factory[0x60],recording_fixture_audio[0x400];
+static unsigned char program_pool[0x100],queue_object[0x180],recording_fixture_factory[0x60],recording_fixture_audio[MODEL_AUDIO_NAVIGATOR+4u>0x400u?MODEL_AUDIO_NAVIGATOR+4u:0x400u];
 static void require(int ok,const char *why){if(!ok){fprintf(stderr,"FAIL %s error=%u depth=%u\n",why,mirror_state?atomic_load(&mirror_state->error):0,depth);exit(1);}}
 static uint32_t ptr(void *p){return (uint32_t)(uintptr_t)p;}
 static void put(uint32_t p,uint32_t v){*(uint32_t*)(uintptr_t)p=v;}
@@ -124,8 +124,11 @@ static void replay_checks(void){
  }
  for(unsigned i=0;i<PATCH_COUNT;i++){
   uint32_t words[2];memcpy(words,expected[i],8);
-  for(unsigned k=0;k<3;k++){
-   uint32_t address=k==2?anchor[i]:anchor[i]+4*k+8+(words[k]&4095);
+  /* The exclusive-retry fixture adds a return and helper veneer beyond the
+   * native loop. Its synthetic bytes may cross the native owner's last page. */
+  unsigned extent=(hook_ids[i]==QS_TARGETS||hook_ids[i]==QS_GROUPS)?4:3;
+  for(unsigned k=0;k<extent;k++){
+   uint32_t address=k==3?anchor[i]+47:k==2?anchor[i]:anchor[i]+4*k+8+(words[k]&4095);
    if(k<2&&!relocated[i][k])continue;
    uint32_t page=address&~4095u;unsigned j;for(j=0;j<np;j++)if(pages[j]==page)break;if(j==np){require(np<sizeof(pages)/sizeof(pages[0]),"fixture native page inventory capacity");pages[np++]=page;}
   }
@@ -575,7 +578,9 @@ static void wheel_data_checks(void){
  uint32_t accessor_words[4];memcpy(accessor_words,accessor,16);
  require(accessor_words[0]==0xe59f3004u&&accessor_words[1]==0xe79f0003u&&accessor_words[2]==0xe12fff1eu,"focus accessor is still ldr/ldr/bx over one pc-relative literal");
  require(focus_getter+0xc+accessor_words[3]==FOCUS_SLOT_RVA,"the accessor still names the exact slot the hook reads");
-#ifdef MODEL_FIRMWARE_310112
+#ifdef MODEL_FIRMWARE_311012
+ const uint32_t rotate_cast=0xeb04694fu;
+#elif defined(MODEL_FIRMWARE_310112)
  const uint32_t rotate_cast=0xeb0cbcfcu;
 #else
  const uint32_t rotate_cast=INPUT_IMAGE(0xeb08df1du,0xeb0ecf30u);
@@ -2076,7 +2081,10 @@ static unsigned source_site_at(uint32_t address){
 }
 /* Keep these expected dispatch PCs independent of the model constants used
  * by the command lane. A wrong facade binding must fail this fixture. */
-#ifdef MODEL_FIRMWARE_310112
+#ifdef MODEL_FIRMWARE_311012
+static const uint32_t record_fixture_facade=0x2083c8cu,click_fixture_facade=0x20488c0u;
+static const uint32_t loop_fixture_facade=0xe70240u,history_fixture_facade=0x2fe3750u;
+#elif defined(MODEL_FIRMWARE_310112)
 static const uint32_t record_fixture_facade=0x202382cu,click_fixture_facade=0x1fe8498u;
 static const uint32_t loop_fixture_facade=0xe59940u,history_fixture_facade=0x2f3a180u;
 #else
@@ -2165,7 +2173,9 @@ static void global_dispatch_fixture(unsigned op,uint32_t target,uint32_t functio
   const uint32_t native_target=command_record(op)?record_fixture_facade:op==GLOBAL_CLICK_TOGGLE?click_fixture_facade:loop_fixture_facade;
   require(function==observer_image_bias+native_target,"global toggle dispatch uses the selected native facade target");
   if(command_record(op)){
-#ifdef MODEL_FIRMWARE_310112
+#ifdef MODEL_FIRMWARE_311012
+   const uint32_t record_commit=0x2088b58u;
+#elif defined(MODEL_FIRMWARE_310112)
    const uint32_t record_commit=0x20286f8u;
 #else
    const uint32_t record_commit=INPUT_IMAGE(0x1c2ce9cu,0x200c430u);
@@ -2535,7 +2545,7 @@ static void general_checks(void){
  uint32_t g=ptr(general_fixture_auto),e=ptr(general_fixture_editor),z=ptr(general_fixture_zoom),controls=ptr(general_fixture_controls),responder=ptr(general_fixture_responder),timeline=ptr(general_fixture_timeline);
  put(g,MODEL_AUTOMATION_VPTR);put(ptr(project_object)+MODEL_PROJECT_AUTOMATION,g);put(ptr(root_object)+MODEL_ROOT_CONTROLS,controls);put(controls+0x78,z);put(controls+MODEL_CONTROLS_TRANSPORT,responder);
  Context c=context();c.r[0]=g;call(&c,CH_AUTOMATION_OWNER);c.r[4]=g;c.r[2]=0;call(&c,CH_AUTOMATION_BIRTH);
- put(e,MODEL_EDITOR_VPTR);put(e+0x230,MODEL_EDITOR_SECONDARY_VPTR);put(e+0x2c8,ptr(queue_object));put(e+0x2cc,7);put(e+0x37c,ptr(root_object));put(ptr(root_object)+MODEL_APP_EDITOR-0xd0,e);
+ put(e,MODEL_EDITOR_VPTR);put(e+0x230,MODEL_EDITOR_SECONDARY_VPTR);put(e+0x2c8,ptr(queue_object));put(e+0x2cc,7);put(e+MODEL_EDITOR_ROOT,ptr(root_object));put(ptr(root_object)+MODEL_APP_EDITOR-0xd0,e);
  c=context();c.r[4]=ptr(root_object)-0xd0;c.r[5]=e;call(&c,GL_EDITOR_PUBLISH);
  unsigned char *objects=calloc(1,0x2400);require(objects!=NULL,"native intent fixture objects");
  uint32_t a=ptr(recording_fixture_audio),seq=ptr(objects),metronome=ptr(objects+0x1c00);
@@ -3495,13 +3505,19 @@ static void *foreign_create_fixture(void *unused){
 static void create_source_checks(void){
  fixture=calloc(1,sizeof(*fixture));command_state=calloc(1,sizeof(*command_state));require(fixture&&command_state,"blank source fixture");
  static uint32_t creator[4];
-#ifdef MODEL_FIRMWARE_310112
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
  static unsigned char pages[0x70] __attribute__((aligned(4)));
  const uint32_t chooser_test[]={0xe3031110,0xe590306c},load_pages=0xe5940118;
  const uint32_t read_page[]={0xe595106c,0xe3510dc2,0x05951040},request_page=0xe1a01005;
+#ifdef MODEL_FIRMWARE_311012
+ const unsigned char *chooser=guarded_bytes(0x11c5718,sizeof(chooser_test));
+ const unsigned char *page_owner=guarded_bytes(0x1021d88,sizeof(load_pages));
+ const unsigned char *page_read=guarded_bytes(0x168c3f4,sizeof(read_page)),*page_request=guarded_bytes(0x1021d98,4);
+#else
  const unsigned char *chooser=guarded_bytes(0x11ad030,sizeof(chooser_test));
  const unsigned char *page_owner=guarded_bytes(0x1009d8c,sizeof(load_pages));
  const unsigned char *page_read=guarded_bytes(0x166c344,sizeof(read_page)),*page_request=guarded_bytes(0x1009d9c,4);
+ #endif
  require(chooser&&!memcmp(chooser,chooser_test,sizeof(chooser_test))&&page_owner&&!memcmp(page_owner,&load_pages,sizeof(load_pages))&&
          MODEL_PROJECT_CHOOSER_PAGE==0x3110&&MODEL_ACTIVE_PAGE_OFFSET==0x6c&&MODEL_ROOT_PAGES==0x118,"startup checks use the native page owner and Select Project mode");
  require(page_read&&!memcmp(page_read,read_page,sizeof(read_page))&&page_request&&!memcmp(page_request,&request_page,4)&&
@@ -3518,24 +3534,24 @@ static void create_source_checks(void){
   channel_fixture(1);seed_fixture(0,0,0x3f000000,1);
   creator[2]=ptr(root_object);put(ptr(root_object)+MODEL_ROOT_CREATOR,ptr(creator));
   *entry=context();entry->r[0]=ptr(root_object);entry->r[4]=ptr(creator);entry->lr=0x103ac80;entry->r[1]=0;
-#ifdef MODEL_FIRMWARE_310112
-  put(ptr(root_object)+MODEL_ROOT_PAGES,ptr(pages));put(ptr(pages),0x6df29a4);put(ptr(pages)+0x6c,0x3080);put(ptr(pages)+0x40,main_page);
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
+  put(ptr(root_object)+MODEL_ROOT_PAGES,ptr(pages));put(ptr(pages),MODEL_SAMPLER_ENGINE_MODE_VPTR);put(ptr(pages)+0x6c,0x3080);put(ptr(pages)+0x40,main_page);
 #endif
   call(entry,M_CREATE_ENTER);require(active()&&!root&&!ready&&!command_queues,"startup direct create does not enroll root or global queues");
   entry->lr=MODEL_CREATE_LR2;
-#ifdef MODEL_FIRMWARE_310112
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
   if(!selector&&!failure){
    pthread_t foreign;
    require(!pthread_create(&foreign,NULL,foreign_create_fixture,NULL)&&!pthread_join(foreign,NULL),"foreign startup callback can arrive before first registration");
    require(active()&&!root&&!ready&&!atomic_load(&command_violation),"foreign startup leaves the first project available for the UI owner");
    put(ptr(pages),0);call(entry,M_CREATE_ENTER);
    require(active()&&!root&&!ready&&!command_queues,"automatic startup requires the native EngineMode owner");
-   put(ptr(pages),0x6df29a4);
+   put(ptr(pages),MODEL_SAMPLER_ENGINE_MODE_VPTR);
   }
   put(ptr(pages)+0x6c,0x3110);
 #endif
   call(entry,M_CREATE_ENTER);require(active()&&!root&&!ready&&!command_queues,"automatic creation cannot enroll while waiting for a project choice");
-#ifdef MODEL_FIRMWARE_310112
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
   /* Explicit creation starts at the chooser; automatic creation starts outside it. */
   if(!selector)put(ptr(pages)+0x6c,0x3080);
 #endif
@@ -3558,7 +3574,7 @@ static void create_source_checks(void){
   if(failure==2)channel_owner_birth(project,CO_PROJECT);
   if(failure==3)put(root+MODEL_ROOT_PROJECT,0);
   if(failure==4)put(pool+MODEL_POOL_END,word(pool+MODEL_POOL_BEGIN)+3);
-#ifdef MODEL_FIRMWARE_310112
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
   close->r[5]=main_page;
   if(!selector){
    put(ptr(pages)+0x6c,0x3080);put(ptr(pages)+0x40,main_page);
@@ -3579,7 +3595,7 @@ static void create_source_checks(void){
   if(failure&&failure<5)require(!active()&&!ready&&!creating.token,"malformed close, reused Project, changed root or malformed inventory fails closed");
   else{
    MIRROR_COPY(out);require(active()&&ready&&!creating.token&&copy_mirror(fixture,&out)&&out.ready&&out.count==1&&out.tracks[0].bits==0x3f000000,"blank completion publishes actual copied consumer inventory and constructor value");
-#ifdef MODEL_FIRMWARE_310112
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
    unsigned enrolled_epoch=epoch;put(ptr(pages)+0x6c,0x3080);put(ptr(pages)+0x40,main_page);
    entry->r[1]=0;call(entry,M_CREATE_ENTER);call(close,M_CREATE_READY);
    require(active()&&ready&&!creating.token&&epoch==enrolled_epoch&&count==1,"later automatic callbacks leave the enrolled project intact");

@@ -20,7 +20,117 @@ static const struct {uint32_t mpc310,mpc310112,length;} duplicate_fixture_ranges
  {0x98cc2cu,0x998c24u,0x258u},
 };
 static uint32_t duplicate_fixture_address(uint32_t address){
-#ifdef MODEL_FIRMWARE_310112
+#ifdef MODEL_FIRMWARE_311012
+ switch(address){
+  case 0x934b18u:return 0x957c78u;
+  case 0x948a20u:return 0x96bb80u;
+  case 0x98cc2cu:return 0x9afd8cu;
+  case 0x98cd20u:return 0x9afe80u;
+  case 0xe6333cu:return 0xe85e1cu;
+  case 0x1011e80u:return 0x1038014u;
+  case 0x11e190cu:return 0x120b004u;
+  case 0x11e1938u:return 0x120b030u;
+  case 0x11e194cu:return 0x120b044u;
+  case 0x11e1950u:return 0x120b048u;
+  case 0x11e1954u:return 0x120b04cu;
+  case 0x11e195cu:return 0x120b054u;
+  case 0x11e1960u:return 0x120b058u;
+  case 0x11e1964u:return 0x120b05cu;
+  case 0x11e1968u:return 0x120b060u;
+  case 0x11e1990u:return 0x120b088u;
+  case 0x11e19d0u:return 0x120b0c8u;
+  case 0x11e19e0u:return 0x120b0d8u;
+  case 0x11e1a10u:return 0x120b108u;
+  case 0x15f5fe4u:return 0x1626cecu;
+  case 0x1ad2568u:return 0x1b385a0u;
+  case 0x1ad280cu:return 0x1b38844u;
+  case 0x1ad2814u:return 0x1b3884cu;
+  case 0x1ad4a4cu:return 0x1b3aa84u;
+  case 0x1ad4a90u:return 0x1b3aac8u;
+  case 0x1ad4ae0u:return 0x1b3ab18u;
+  case 0x1ad4af4u:return 0x1b3ab2cu;
+  case 0x1ad4afcu:return 0x1b3ab34u;
+  case 0x1ad5284u:return 0x1b3b2bcu;
+  case 0x1ad52b0u:return 0x1b3b2e8u;
+  case 0x1ad52d4u:return 0x1b3b30cu;
+  case 0x1ad52d8u:return 0x1b3b310u;
+  case 0x1ad52e8u:return 0x1b3b320u;
+  case 0x1ad5328u:return 0x1b3b360u;
+  case 0x1ad5418u:return 0x1b3b450u;
+  case 0x1ad5420u:return 0x1b3b458u;
+  case 0x1ad5428u:return 0x1b3b460u;
+  case 0x1ad5608u:return 0x1b3b640u;
+  case 0x1ad5610u:return 0x1b3b648u;
+  case 0x1ad5618u:return 0x1b3b650u;
+  case 0x1ad56f0u:return 0x1b3b728u;
+  case 0x1ad56f8u:return 0x1b3b730u;
+  case 0x1ad56fcu:return 0x1b3b734u;
+  case 0x1ad5710u:return 0x1b3b748u;
+  case 0x1ad5718u:return 0x1b3b750u;
+  case 0x1ad571cu:return 0x1b3b754u;
+  case 0x1ad5720u:return 0x1b3b758u;
+  case 0x1ad5774u:return 0x1b3b7acu;
+  case 0x1f9ba7cu:return 0x201816cu;
+  case 0x290f390u:return 0x29dd8b0u;
+  case 0x290f3b8u:return 0x29dd8d8u;
+  case 0x290f3c4u:return 0x29dd8e4u;
+  case 0x290f3d0u:return 0x29dd8f0u;
+  case 0x290f3ecu:return 0x29dd90cu;
+  case 0x290f3f8u:return 0x29dd918u;
+  case 0x290f3fcu:return 0x29dd91cu;
+  case 0x290f43cu:return 0x29dd95cu;
+  case 0x290f444u:return 0x29dd964u;
+  case 0x29410e4u:return 0x2a0f76cu;
+  case 0x2941134u:return 0x2a0f7bcu;
+  case 0x2943bacu:return 0x2a12234u;
+  case 0x2943c38u:return 0x2a122c0u;
+  case 0x2943c40u:return 0x2a122c8u;
+  case 0x2945d14u:return 0x2a1470cu;
+  case 0x2945d18u:return 0x2a14710u;
+  case 0x2945d24u:return 0x2a1471cu;
+  case 0x2945d40u:return 0x2a14738u;
+  case 0x2945d50u:return 0x2a14748u;
+  case 0x2945d54u:return 0x2a1474cu;
+  case 0x2945d5cu:return 0x2a14754u;
+  case 0x2945d60u:return 0x2a14758u;
+  case 0x2945d68u:return 0x2a14760u;
+  case 0x2945da4u:return 0x2a1479cu;
+  case 0x2945dacu:return 0x2a147a4u;
+  case 0x2945de4u:return 0x2a147dcu;
+  case 0x2945de8u:return 0x2a147e0u;
+  case 0x2945decu:return 0x2a147e4u;
+  case 0x2945df0u:return 0x2a147e8u;
+  case 0x2945df4u:return 0x2a147ecu;
+  case 0x2945e10u:return 0x2a14808u;
+  case 0x2945e14u:return 0x2a1480cu;
+  case 0x2945e30u:return 0x2a14828u;
+  case 0x2945e34u:return 0x2a1482cu;
+  case 0x2945e70u:return 0x2a14868u;
+  case 0x2945e8cu:return 0x2a14884u;
+  case 0x2945e90u:return 0x2a14888u;
+  case 0x2945ea4u:return 0x2a1489cu;
+  case 0x2945ea8u:return 0x2a148a0u;
+  case 0x2945eb0u:return 0x2a148a8u;
+  case 0x2945ebcu:return 0x2a148b4u;
+  case 0x2945ec8u:return 0x2a148c0u;
+  case 0x2945ed8u:return 0x2a148d0u;
+  case 0x2945edcu:return 0x2a148d4u;
+  case 0x2945ee0u:return 0x2a148d8u;
+  case 0x2945ef4u:return 0x2a148ecu;
+  case 0x2949214u:return 0x2a17c40u;
+  case 0x2949218u:return 0x2a17c44u;
+  case 0x2949224u:return 0x2a17c50u;
+  case 0x29492a8u:return 0x2a17cd4u;
+  case 0x29492acu:return 0x2a17cd8u;
+  case 0x29492b0u:return 0x2a17cdcu;
+  case 0x29571e8u:return 0x2a25c5cu;
+  case 0x2ead1b8u:return 0x2fe3750u;
+  case 0x2eaf188u:return 0x2fe5358u;
+  case 0x2eaf18cu:return 0x2fe535cu;
+  case 0x2eaf190u:return 0x2fe5360u;
+ }
+ require(0,"Duplicate witness must resolve in the selected 3.11 firmware");
+#elif defined(MODEL_FIRMWARE_310112)
  for(unsigned i=0;i<sizeof duplicate_fixture_ranges/sizeof duplicate_fixture_ranges[0];i++){
   uint32_t base=duplicate_fixture_ranges[i].mpc310;
   if(address>=base&&address-base<duplicate_fixture_ranges[i].length)
@@ -40,10 +150,12 @@ static void sequence_duplicate_native_310_checks(void){
  for(unsigned i=0;i<sizeof duplicate_fixture_ranges/sizeof duplicate_fixture_ranges[0];i++)
   require(guarded_bytes(duplicate_fixture_address(duplicate_fixture_ranges[i].mpc310),duplicate_fixture_ranges[i].length)!=NULL,
           "Duplicate whole native range");
-#ifdef MODEL_FIRMWARE_310112
- enum {expected_root_audio=0x314,expected_audio_navigator=0x3f8};
+#ifdef MODEL_FIRMWARE_311012
+ enum {expected_root_audio=0x318,expected_audio_navigator=0x400,expected_editor_root=0x36c};
+#elif defined(MODEL_FIRMWARE_310112)
+ enum {expected_root_audio=0x314,expected_audio_navigator=0x3f8,expected_editor_root=0x37c};
 #else
- enum {expected_root_audio=0x30c,expected_audio_navigator=0x3e8};
+ enum {expected_root_audio=0x30c,expected_audio_navigator=0x3e8,expected_editor_root=0x37c};
 #endif
  static const uint32_t words[][2]={
   {0x11e1938u,0xe5902038u},
@@ -89,7 +201,7 @@ static void sequence_duplicate_native_310_checks(void){
   {0x290f43cu,0xe59000e4u},
   {0x290f444u,0x15900250u},
   {0x2941134u,0xe2844001u},
-  {0x2eaf188u,0xe594337cu},
+  {0x2eaf188u,0xe5943000u|expected_editor_root},
   {0x2eaf18cu,0xe5933000u|expected_root_audio},
   {0x2eaf190u,0xe5930000u|expected_audio_navigator},
   {0x29492a8u,0xe5db1258u},
@@ -140,11 +252,21 @@ static void sequence_duplicate_native_310_checks(void){
   const uint32_t pc=duplicate_fixture_address(calls[i][0]),target=duplicate_fixture_address(calls[i][2]);
   const unsigned char *p=guarded_bytes(pc,4);uint32_t v=0;
   require(p!=NULL,"Duplicate branch guarded");memcpy(&v,p,4);
-  require((v>>24)==(calls[i][1]>>24)&&fixture_branch_target(pc,v)==target,"Duplicate branch opcode, condition and native target");
+  uint32_t actual=fixture_branch_target(pc,v);
+#ifdef MODEL_FIRMWARE_311012
+  if(pc==0x2a14888u){
+   const unsigned char *veneer=guarded_bytes(0x2ad8f00u,12);uint32_t w[3]={};
+   require(veneer&&actual==0x2ad8f00u,"Duplicate String call uses the observed veneer");
+   memcpy(w,veneer,sizeof(w));
+   require(w[0]==0xe59fc000u&&w[1]==0xe08ff00cu,"Duplicate String veneer has exact ARM PC-relative shape");
+   actual=0x2ad8f0cu+w[2];
+  }
+#endif
+  require((v>>24)==(calls[i][1]>>24)&&actual==target,"Duplicate branch opcode, condition and native target");
  }
  require(SEQ_DUP_BLOCK_TO==0x38&&SEQ_DUP_BLOCK_FROM==0x24&&SEQ_DUP_BLOCK_NAV==0x54&&SEQ_DUP_BLOCK_PROJECT==4&&SEQ_DUP_BLOCK_SPARE==0x50&&SEQ_DUP_BLOCK_NAME==0x4c,"3.10 Confirm six-word ABI");
  require(SEQ_DUP_PROJECT_MANAGER==0xb38&&SEQ_DUP_PROJECT_COUNT==0xb00&&SEQ_DUP_PROJECT_SEQUENCES==0xaf8&&SEQ_DUP_SEQUENCE_SLOT==0x250&&SEQ_DUP_SEQUENCE_USED==0x258&&SEQ_DUP_PROJECT_CURRENT==0xe4,"3.10 Duplicate source fields match native words");
- require(SEQ_DUP_EDITOR_ROOT==0x37c&&SEQ_DUP_ROOT_AUDIO==expected_root_audio&&SEQ_DUP_AUDIO_NAVIGATOR==expected_audio_navigator,"3.10 Duplicate native navigator owner chain");
+ require(SEQ_DUP_EDITOR_ROOT==expected_editor_root&&SEQ_DUP_ROOT_AUDIO==expected_root_audio&&SEQ_DUP_AUDIO_NAVIGATOR==expected_audio_navigator,"3.10 Duplicate native navigator owner chain");
  /* The copy invokes the native used setter: equal state bypasses the store;
   * differing paths retain native naming and both notifications. No direct
   * STRB substitution is used to infer native execution in this component. */

@@ -1920,11 +1920,85 @@ static unsigned admission_interrupt_after,admission_write_count;
 static void admission_write_checkpoint(void){if(admission_interrupt_after&&++admission_write_count==admission_interrupt_after)raise(SIGKILL);}
 #include "control-program-production-test.inc"
 #include "mini-production-test.inc"
+static void new_project_terminal_identity_checks(void){
+ pid_t child=fork();need(child>=0,"terminal child fork");if(!child)_exit(0);
+ siginfo_t info;need(!waitid(P_PID,child,&info,WEXITED|WNOWAIT),"observe unreaped exited child");
+ uint64_t start=start_time(child);need(start&&terminal_process(child,start),"actual Linux zombie with absent exe retains exact terminal lifetime");
+ need(!terminal_process(child,start+1)&&!terminal_process(getpid(),start_time(getpid())),"changed lifetime and live process refused");
+ char directory[]="/tmp/mpclearn-close-XXXXXX";need(mkdtemp(directory)!=NULL,"temporary identity directory");
+ char mirror_path[128],command_path[128],replaced_path[128];
+ snprintf(mirror_path,sizeof(mirror_path),"%s/mirror",directory);snprintf(command_path,sizeof(command_path),"%s/commands",directory);snprintf(replaced_path,sizeof(replaced_path),"%s/replaced",directory);
+ int fd=open(mirror_path,O_RDWR|O_CREAT|O_EXCL,0600);input_fd=open(command_path,O_RDWR|O_CREAT|O_EXCL,0600);
+ need(fd>=0&&input_fd>=0&&!ftruncate(fd,sizeof(MirrorState))&&!ftruncate(input_fd,sizeof(CommandState)),"real state files");
+ MirrorState *state=mmap(NULL,sizeof(*state),PROT_READ|PROT_WRITE,MAP_SHARED,fd,0);
+ CommandState *commands=mmap(NULL,sizeof(*commands),PROT_READ|PROT_WRITE,MAP_SHARED,input_fd,0);
+ need(state!=MAP_FAILED&&commands!=MAP_FAILED,"real state mappings");input_mapping=commands;
+ struct stat file,exe={0};need(!fstat(fd,&file)&&!fstat(input_fd,&input_file),"original state identities");
+ struct timespec clock;need(!clock_gettime(CLOCK_MONOTONIC,&clock),"fixture clock");
+ state->magic=MIRROR_MAGIC;state->version=MIRROR_VERSION;state->bytes=sizeof(*state);state->capacity=MIRROR_CELLS;state->pid=child;state->origin_sec=clock.tv_sec-1;state->origin_nsec=clock.tv_nsec;
+ commands->magic=COMMAND_MAGIC;commands->version=COMMAND_VERSION;commands->bytes=sizeof(*commands);commands->capacity=COMMAND_SLOTS;commands->owner_token=1;commands->pid=child;commands->start_lo=start;commands->start_hi=start>>32;commands->origin_sec=state->origin_sec;commands->origin_nsec=state->origin_nsec;
+ atomic_store(&commands->closed,1);atomic_store(&commands->new_project_intent,1);atomic_store(&state->heartbeat,source_now(state));
+ SurfaceCollection *all=calloc(1,sizeof(*all));need(all!=NULL,"terminal collection");
+ memset(&input,0,sizeof(input));memset(&plugin_input,0,sizeof(plugin_input));memset(coordinator_flights,0,sizeof(coordinator_flights));input.commands=commands;input.flights=coordinator_flights;
+ uint32_t sec=state->origin_sec,nsec=state->origin_nsec;
+#define TERMINAL_EXIT() collection_new_project_exit(all,mirror_path,fd,&file,command_path,state,child,start,&exe,sec,nsec)
+ need(!source_identity(mirror_path,fd,&file,state,child,start,&exe)&&TERMINAL_EXIT(),"production exit accepts exact closed files after native exe disappears");
+ atomic_store(&commands->new_project_intent,3);need(!TERMINAL_EXIT(),"unrelated shutdown never uses terminal fallback");atomic_store(&commands->new_project_intent,1);
+ state->origin_sec++;need(!TERMINAL_EXIT(),"changed origin refused");state->origin_sec--;
+ commands->start_lo++;need(!TERMINAL_EXIT(),"changed mailbox lifetime refused");commands->start_lo--;
+ state->pid++;need(!TERMINAL_EXIT(),"changed producer header refused");state->pid--;
+ need(!rename(mirror_path,replaced_path),"move original mirror");int replacement=open(mirror_path,O_RDWR|O_CREAT|O_EXCL,0600);need(replacement>=0&&!ftruncate(replacement,sizeof(*state)),"replacement mirror");close(replacement);
+ need(!TERMINAL_EXIT(),"replacement mirror inode refused");need(!unlink(mirror_path)&&!rename(replaced_path,mirror_path),"restore fixture mirror");
+ need(!rename(command_path,replaced_path),"move original mailbox");replacement=open(command_path,O_RDWR|O_CREAT|O_EXCL,0600);need(replacement>=0&&!ftruncate(replacement,sizeof(*commands)),"replacement mailbox");close(replacement);
+ need(!TERMINAL_EXIT(),"replacement mailbox inode refused");need(!unlink(command_path)&&!rename(replaced_path,command_path),"restore fixture mailbox");
+ need(TERMINAL_EXIT(),"restored exact files remain acceptable");
+ need(waitpid(child,NULL,0)==child&&!TERMINAL_EXIT()&&!terminal_process(child,start),"reaped absent PID never substitutes for lifetime evidence");
+#undef TERMINAL_EXIT
+ munmap(state,sizeof(*state));close(fd);input_close_file();unlink(mirror_path);unlink(command_path);rmdir(directory);free(all);memset(&input,0,sizeof(input));
+ puts("PASS actual Linux terminal PID/exe and original mapped-file identity at production New Project exit; synthetic observer closed fields, native MPC shutdown unobserved");
+}
+static void new_project_close_checks(void){
+ MirrorState *state=calloc(1,sizeof(*state));CommandState *commands=calloc(1,sizeof(*commands));
+ SurfaceCollection *all=calloc(1,sizeof(*all));need(state&&commands&&all,"close fixture allocations");
+ memset(&input,0,sizeof(input));memset(&plugin_input,0,sizeof(plugin_input));memset(coordinator_flights,0,sizeof(coordinator_flights));
+ input.commands=commands;input.flights=coordinator_flights;all->count=1;
+ atomic_store(&commands->closed,1);atomic_store(&commands->new_project_intent,1);
+ atomic_store(&state->heartbeat,100);atomic_store(&state->epoch,2);
+ atomic_store(&commands->new_project_tick,90);atomic_store(&commands->new_project_epoch,1);
+ need(collection_new_project_closed(all,state,101)&&input_drained(&input),"clean New Project close leaves final cleanup drained");
+#define REJECT_CLOSE(field,value) do{unsigned saved=atomic_load(&(field));atomic_store(&(field),(value));need(!collection_new_project_closed(all,state,101),#field " rejects clean close");atomic_store(&(field),saved);}while(0)
+ REJECT_CLOSE(commands->closed,0);REJECT_CLOSE(commands->closed,2);
+ REJECT_CLOSE(commands->new_project_intent,0);REJECT_CLOSE(commands->new_project_intent,2);REJECT_CLOSE(commands->new_project_intent,3);
+ REJECT_CLOSE(commands->stop_requested,1);REJECT_CLOSE(commands->alive,1);REJECT_CLOSE(state->alive,1);
+ REJECT_CLOSE(commands->error,C_SOURCE_FAILURE);REJECT_CLOSE(commands->trace_error,C_TRACE_AMBIGUOUS);REJECT_CLOSE(state->error,1);
+ REJECT_CLOSE(state->meters.error,1);REJECT_CLOSE(state->meters.tokens,1);
+ REJECT_CLOSE(commands->new_project_tick,102);REJECT_CLOSE(commands->new_project_epoch,3);
+ REJECT_CLOSE(commands->published,1);REJECT_CLOSE(commands->consumed,1);REJECT_CLOSE(commands->reclaimed,1);
+ REJECT_CLOSE(commands->slots[0].published,1);
+#undef REJECT_CLOSE
+ need(!collection_new_project_closed(all,state,UINT32_MAX)&&!collection_new_project_closed(all,state,99)&&!collection_new_project_closed(all,state,1100),"invalid, backwards and stale clock reject close");
+ need(!input_health(&input)&&input.error==C_SOURCE_FAILURE&&!collection_new_project_closed(all,state,101),"closure first observed by live health remains a failure");input.error=0;
+ plugin_input.error=C_TRACE_AMBIGUOUS;need(!collection_new_project_closed(all,state,101),"plugin input error retained");plugin_input.error=0;
+ all->contexts[0].input.error=C_EXPIRED;need(!collection_new_project_closed(all,state,101),"surface input error retained even after disconnect");all->contexts[0].input.error=0;
+ atomic_store(&commands->published,1);atomic_store(&commands->consumed,1);atomic_store(&commands->reclaimed,1);
+ atomic_store(&commands->slots[0].published,1);atomic_store(&commands->slots[0].reclaimed,1);
+ input.flights[0].flight=1;
+ need(!collection_new_project_closed(all,state,101)&&input.flights[0].flight==1,"reclaimed but unacknowledged flight never becomes settlement");
+ input.flights[0].acknowledged=1;input.flights[0].flight=2;
+ need(!collection_new_project_closed(all,state,101)&&input.flights[0].flight==2,"different sequence cannot retire acknowledged flight");
+ input.flights[0].flight=1;
+ need(collection_new_project_closed(all,state,101)&&input_drained(&input),"already settled exact reclamation retires before final drain");
+ free(all);free(commands);free(state);memset(&input,0,sizeof(input));
+ puts("PASS production New Project terminal classifier: immutable clean closure, all negative evidence and exact settled reclamation; identity admission and MPC/ALSA lifecycle remain separate");
+}
 int main(int argc,char **argv){
+ if(argc==2&&!strcmp(argv[1],"--new-project-close")){new_project_close_checks();new_project_terminal_identity_checks();return 0;}
  if(argc==2&&!strcmp(argv[1],"--mini")){mini_production_checks();return 0;}
  if(argc==2&&!strcmp(argv[1],"--profiles")){profile_policy_checks();return 0;}
  if(argc==2&&!strcmp(argv[1],"--programs")){control_program_production_checks();return 0;}
  if(argc==2&&!strcmp(argv[1],"--novation")){novation_production_checks();return 0;}
+ new_project_close_checks();
+ new_project_terminal_identity_checks();
  control_program_production_checks();
  novation_production_checks();
  if(argc==2&&!strcmp(argv[1],"--policy")){alarm(20);profile_policy_checks();mini_production_checks();runtime_cycle_checks();collection_production_checks();hui_unready_liveness_checks();outbound_update_checks();native_text_wire_checks();binding_sync_checks();binding_reversal_checks();qlink_mode_routing_checks();input_page_checks();following_reenable_checks();milestone_checks();drum_channel_checks();drum_surface_checks();policy_checks();toggle_midi_checks();assignment_checks();effects_policy_checks();jog_policy_checks();data_wheel_checks();sequence_duplicate_bridge_checks();blocking_gate_checks();stop_type_checks();stop_relay_checks();master_policy_checks();master_output_checks();return 0;}

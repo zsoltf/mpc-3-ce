@@ -41,7 +41,12 @@ static void mute_wire(uint32_t sink,uint32_t route_key,uint32_t message){
  require(wire_count<32768,"finite fixture wire");wire_status[wire_count]=p[0];wire_note[wire_count]=p[1];wire_stamp[wire_count]=p[6];wire_offset[wire_count]=p[7];wire_count++;last_status=p[0];last_note=p[1];last_route=route_key;
 }
 static void mute_native_off(void *opaque,uint32_t offset,uint32_t route_key,uint32_t channel,uint32_t note){
- uint32_t *e=opaque;require(e[0]==0x6cb6db0&&e[1]==ptr(mute_clock)&&e[2]==ptr(mute_time)+0x20&&e[3]==ptr(drum_sink),"actual native constructor and five-argument ARM off ABI");
+#ifdef MODEL_FIRMWARE_311012
+ const uint32_t native_vptr=0x6f49bf8u;
+#else
+ const uint32_t native_vptr=0x6cb6db0u;
+#endif
+ uint32_t *e=opaque;require(e[0]==native_vptr&&e[1]==ptr(mute_clock)&&e[2]==ptr(mute_time)+0x20&&e[3]==ptr(drum_sink),"actual native constructor and five-argument ARM off ABI");
  require(native_off_calls<32768,"finite native call fixture");native_off_offsets[native_off_calls++]=offset;
  uint32_t message[8]={0x80|channel,note,0,0,0,0,native_time+offset+stamp_mismatch,offset};
  Context c=context();c.r[0]=e[3];c.r[1]=route_key;c.r[2]=ptr(message);c.r[9]=MODEL_MIDI_SINK_ENQUEUE;call(&c,DMP_OFF_SINK);
@@ -50,19 +55,30 @@ static void mute_native_off(void *opaque,uint32_t offset,uint32_t route_key,uint
 }
 static void mute_commit_admission(void){
  unsigned seen=0;for(unsigned i=0;i<PATCH_COUNT;i++)if(hook_ids[i]==M_MUTE){
-  require(anchor[i]==0xe4d9c4&&!capture_after_pair[i],"effective mute actual generated commit hook");seen++;
+#ifdef MODEL_FIRMWARE_311012
+  require(anchor[i]==0xe702bc&&!capture_after_pair[i],"effective mute actual generated commit hook");
+#else
+  require(anchor[i]==0xe4d9c4&&!capture_after_pair[i],"effective mute actual generated commit hook");
+#endif
+  seen++;
  }
- const unsigned char *store=guarded_bytes(0xe4d9c0,4);const unsigned char expected_store[4]={0x28,0x70,0xc5,0xe5};
+ const unsigned char *store=guarded_bytes(
+#ifdef MODEL_FIRMWARE_311012
+ 0xe702b8,
+#else
+ 0xe4d9c0,
+#endif
+ 4);const unsigned char expected_store[4]={0x28,0x70,0xc5,0xe5};
  require(seen==1&&store&&!memcmp(store,expected_store,4),"native effective byte store precedes generation hook");
 }
 static void mute_native_pages(void){
- const uint32_t pages[]={MODEL_MIDI_ENQUEUER_CTOR&~4095u,MODEL_MIDI_NOTE_OFF&~4095u,MODEL_MIDI_SINK_ENQUEUE&~4095u,MODEL_MIDI_DEFAULT_ENQUEUER_VPTR&~4095u};
- for(unsigned i=0;i<4;i++)require(mmap((void*)(uintptr_t)pages[i],4096,PROT_READ|PROT_WRITE|PROT_EXEC,MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED_NOREPLACE,-1,0)==(void*)(uintptr_t)pages[i],"native helper fixture page");
+ const uint32_t pages[]={MODEL_MIDI_ENQUEUER_CTOR&~4095u,MODEL_MIDI_ENQUEUER_DTOR&~4095u,MODEL_MIDI_NOTE_OFF&~4095u,MODEL_MIDI_SINK_ENQUEUE&~4095u,MODEL_MIDI_DEFAULT_ENQUEUER_VPTR&~4095u};
+ for(unsigned i=0;i<sizeof(pages)/sizeof(pages[0]);i++){unsigned j;for(j=0;j<i;j++)if(pages[j]==pages[i])break;if(j<i)continue;require(mmap((void*)(uintptr_t)pages[i],4096,PROT_READ|PROT_WRITE|PROT_EXEC,MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED_NOREPLACE,-1,0)==(void*)(uintptr_t)pages[i],"native helper fixture page");}
  const unsigned char *ctor=guarded_bytes(MODEL_MIDI_ENQUEUER_CTOR,28),*dtor=guarded_bytes(MODEL_MIDI_ENQUEUER_DTOR,4);require(ctor&&dtor,"guarded native constructor/destructor");
  memcpy((void*)(uintptr_t)MODEL_MIDI_ENQUEUER_CTOR,ctor,28);memcpy((void*)(uintptr_t)MODEL_MIDI_ENQUEUER_DTOR,dtor,4);
  put(MODEL_MIDI_DEFAULT_ENQUEUER_VPTR+0xc,MODEL_MIDI_OFF_MAPPER);
  uint32_t *p=(uint32_t*)(uintptr_t)MODEL_MIDI_NOTE_OFF;jump(&p,ptr(mute_native_off));p=(uint32_t*)(uintptr_t)MODEL_MIDI_SINK_ENQUEUE;jump(&p,ptr(mute_wire));
- for(unsigned i=0;i<4;i++)__builtin___clear_cache((char*)(uintptr_t)pages[i],(char*)(uintptr_t)(pages[i]+4096));
+ for(unsigned i=0;i<sizeof(pages)/sizeof(pages[0]);i++)__builtin___clear_cache((char*)(uintptr_t)pages[i],(char*)(uintptr_t)(pages[i]+4096));
 }
 static void mute_hook(unsigned site){call(&drum_ctx.c,site);}
 static void mute_root_source(unsigned note,unsigned mode,uint32_t source){
@@ -126,7 +142,7 @@ static void mute_setup(void){
  uint32_t d=ptr(program_objects[0]);put(d+0x1fec,ptr(drum_pad_vector));put(d+0x1ff0,ptr(drum_pad_vector)+sizeof(drum_pad_vector));put(d+0x1ff4,ptr(drum_pad_vector)+sizeof(drum_pad_vector));
  for(unsigned n=0;n<2;n++){uint32_t i=ptr(n?peer_instrument:drum_instrument);put(i,MODEL_INSTRUMENT_VPTR);put(i+MODEL_INSTRUMENT_PARENT,d);put(i+MODEL_INSTRUMENT_SLOT,n);put(d+0x1370+(36+n*2)*4,n);pad_birth(i,d);PadOwner *o=pad_owner(i);require(o!=NULL,"Instrument owner");atomic_store(&o->complete,1);require(pad_membership_begin(d,n,0,0,0x8000),"membership entry");drum_pad_vector[n]=i;pad_membership_end(0x8000-0x58,0);}
  uint32_t r=ptr(root_object),ed=ptr(mute_editor);put(r,MODEL_MIDI_ENGINE_VPTR);put(r+MODEL_ROOT_AUDIO,ptr(mute_audio));put(r+0x110,ptr(mute_clock));put(r+0x198,ptr(drum_sink));put(r+0xfc,ptr(queue_object));put(ptr(mute_audio),MODEL_MIDI_AUDIO_VPTR);put(ptr(mute_audio)+MODEL_AUDIO_TIME,ptr(mute_time));put(ptr(mute_time),MODEL_MIDI_TIME_VPTR);drum_sink[0]=MODEL_MIDI_SINK_VPTR;drum_sink[0x24/4]=ptr(queue_object);
- put(ed,MODEL_EDITOR_VPTR);put(ed+0x230,MODEL_EDITOR_SECONDARY_VPTR);put(r-0xd0+MODEL_APP_EDITOR,ed);put(ed+0x37c,r);put(ed+0x2c8,ptr(queue_object));channel_owner_birth(ed,CO_EDITOR);atomic_store(&mirror_state->general.editor_root,r);atomic_store(&mirror_state->general.editor,ed);atomic_store(&mirror_state->general.editor_owner,channel_owner_id(ed));
+ put(ed,MODEL_EDITOR_VPTR);put(ed+0x230,MODEL_EDITOR_SECONDARY_VPTR);put(r-0xd0+MODEL_APP_EDITOR,ed);put(ed+MODEL_EDITOR_ROOT,r);put(ed+0x2c8,ptr(queue_object));channel_owner_birth(ed,CO_EDITOR);atomic_store(&mirror_state->general.editor_root,r);atomic_store(&mirror_state->general.editor,ed);atomic_store(&mirror_state->general.editor_owner,channel_owner_id(ed));
  transport_queue_component_reset();mute_native_pages();
  ((void(*)(void*,uint32_t,uint32_t,uint32_t))(uintptr_t)MODEL_MIDI_ENQUEUER_CTOR)(current_enqueuer,ptr(mute_clock),ptr(mute_time)+0x20,ptr(drum_sink));
 }

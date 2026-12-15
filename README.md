@@ -8,7 +8,7 @@ Build your image in your browser from Akai's official update. Nothing is uploade
 **[Build your image](https://mpc3ce.com/builder.html)** ·
 [Website](https://mpc3ce.com/) ·
 [Controller guide](docs/controller-programs.md) ·
-[Release notes](docs/releases/v0.4.9.md)
+[Release notes](docs/releases/v0.5.0.md)
 
 https://github.com/user-attachments/assets/d2c28bb4-6c1e-4adf-b646-ca75fded7a5c
 
@@ -60,23 +60,23 @@ restart MPC.
 
 ## Install
 
-CE **v0.4.9 uses MPC 3.10.1.12 Gen1**. The builder retains CE v0.4.5 for MPC 3.10.0. The same builder makes CE **v0.3.0 from
+CE **v0.5.0 uses MPC 3.11.0.12 Gen1**. The builder retains CE v0.4.9 for MPC 3.10.1.12 and CE v0.4.5 for MPC 3.10.0. The same builder makes CE **v0.3.0 from
 MPC 3.9.1 Gen1**. Tested on MPC Live II; other Gen1 models are untested.
 Gen2 and Force are not supported.
 
 1. Back up your projects and keep Akai's official update for recovery.
 2. Open the [image builder](https://mpc3ce.com/builder.html) and choose
-   `MPC-3.10.1-Gen1-update.img` (or the 3.9.1 update).
+   `MPC-3.11.0-Gen1-update.img` (or a supported earlier update).
 3. Copy the generated image to a USB drive with the exact filename shown.
    Connect power and use **Preferences > Info > Update > USB Drive Update**.
 
-After installing v0.4.9, Preferences > Info shows `MPC 3 CE 0.4.9`.
+After installing v0.5.0, Preferences > Info shows `MPC 3 CE 0.5.0`.
 Don't use Online Update: it replaces CE with stock firmware.
 
 For **Pd and Cardinal**, download and unzip
-[`mpc-ce-v0.4.9-sd-plugins.zip`](https://github.com/zsoltf/mpc-3-ce/releases/tag/v0.4.9).
+[`mpc-ce-v0.5.0-sd-plugins.zip`](https://github.com/zsoltf/mpc-3-ce/releases/tag/v0.5.0).
 The plugin bundle is unchanged from v0.4.5. With the MPC off, copy its `MPCLEARN` folder to the SD card root and keep the
-card inserted while using plugins. On MPC 3.10.1.12, also turn on the master
+card inserted while using plugins. On MPC 3.10.1.12 or 3.11.0.12, also turn on the master
 switch and **External Plugin Support** in **Preferences > Enhancements** before
 opening Pd or Cardinal. [Plugin installation guide](firmware/plugin-setup/README.md).
 
@@ -112,7 +112,7 @@ work without a controller.
 - X-Touch Shift+jog does not extend the Arrange loop; use MPC Shift+wheel.
 - The X-Touch does not control sd88me plugins such as Air3: its Plugin page
   does not open for them.
-- Further controller and plugin limits are in the [release notes](docs/releases/v0.4.9.md).
+- Further controller and plugin limits are in the [release notes](docs/releases/v0.5.0.md).
 
 ## More
 

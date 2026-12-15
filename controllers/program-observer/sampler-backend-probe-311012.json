@@ -1,0 +1,149 @@
+{
+  "scope": "Exact MPC 3.11.0.12 sampler coordinates for the existing command owner; native device and audio qualification is separate.",
+  "constants": {
+    "SAMPLER_BACKEND_TRIAL": 1,
+    "SAMPLER_BACKEND_ENABLE": 32912764
+  },
+  "functions": [
+    {
+      "start": "0x1f60454",
+      "length": 924,
+      "sha256": "b9a0ff03371b79d4286f21b7d829cf5829abb10283be027b89ce1169a7ba1c74"
+    },
+    {
+      "start": "0x1f6357c",
+      "length": 876,
+      "sha256": "c8bd0bda47e06bd4f21e0ff1ee90ec713dd23dc33b329a06115cea85b25bb5cc"
+    },
+    {
+      "start": "0x1f5f578",
+      "length": 2484,
+      "sha256": "e6a50ca385478f1ca931f2fedc92019987f21949f856d14a6e81b18b0bea8516"
+    },
+    {
+      "start": "0x1f5d288",
+      "length": 804,
+      "sha256": "14a7af79b98f0d971d0654614d281b1cc2fd9f26056d658f92b0f5c9010032ba"
+    },
+    {
+      "start": "0x1f5ff2c",
+      "length": 1248,
+      "sha256": "8223e86c2fe96789ca32119a517845800da5187ba7beb502daf281eafda5384c"
+    },
+    {
+      "start": "0x1f61898",
+      "length": 112,
+      "sha256": "02eb55d9df6f06e258c000dc5003b64f4b276f0770442cd8923aa29a5df1be1b"
+    },
+    {
+      "start": "0x11f920c",
+      "length": 284,
+      "sha256": "a1e8f8e2b95ed7b53ea7be91d7062c6022b59d1bafe90fbe3c60cad511842dda"
+    },
+    {
+      "start": "0x11fbbb4",
+      "length": 608,
+      "sha256": "bdf469a079f44104eb97f01398e544f833a62690d38e3407ffb94ebdf89285ce"
+    },
+    {
+      "start": "0x11fbe14",
+      "length": 424,
+      "sha256": "b0342f6881279c570a5d29346565f375714229f41301e4285c690a0efe7edb0c"
+    },
+    {
+      "start": "0x11f6a80",
+      "length": 196,
+      "sha256": "98c407ded6a802d96cc6408493ad7920cb57eb044722002b8d3883bac3d33e25"
+    },
+    {
+      "start": "0x11efcd8",
+      "length": 216,
+      "sha256": "82bc1c47c0ea0af7dae5f85e41861c67939ed05bc9acf25c10b2dc5b16f23c0c"
+    },
+    {
+      "start": "0x1aed1d8",
+      "length": 2516,
+      "sha256": "943a02d5691b819624c3c0f293283e70a7e896c9521ea2ac304aa3a87007f3d4"
+    },
+    {
+      "start": "0x1aeccc8",
+      "length": 564,
+      "sha256": "357265c2faf4e82d1846e2f9888cb771136242edc1192075cce582142d6b258a"
+    },
+    {
+      "start": "0x2e12248",
+      "length": 908,
+      "sha256": "115fc1b3f52f31457b97df461b4bed12a6336ce0df0f7613e81e360f1f2b5794"
+    },
+    {
+      "start": "0x2e12858",
+      "length": 840,
+      "sha256": "d59f637bd9d27c10a7b556cf0a3e814eb6c4c03555f44556dd57452483d0ec10"
+    },
+    {
+      "start": "0x2e11908",
+      "length": 1088,
+      "sha256": "542b66ea4fc62c5ec4ec1d73e48fbfc8d7d2b89285bf75adbcfbc37119423291"
+    },
+    {
+      "start": "0x2e1209c",
+      "length": 244,
+      "sha256": "dfbf840a8d6f08055b2ecf41466df415f6de8b4c79d302d2ea4e7b13b5f0975c"
+    },
+    {
+      "start": "0x2e0f998",
+      "length": 104,
+      "sha256": "1cad45976923c211c956ece07583f46a74e96e4db86c1ee8d00353463738f5e4"
+    },
+    {
+      "start": "0x1ab9c78",
+      "length": 224,
+      "sha256": "f4f584aed84643a37471e5312f618ae450316a501aa9e3097b87ca78a4a49f30"
+    },
+    {
+      "start": "0x1ab9fc4",
+      "length": 596,
+      "sha256": "7e7e7319cabb3f27a28653a836e18ea65b09da389453cbbf55e0e585537029c8"
+    },
+    {
+      "start": "0x159b498",
+      "length": 1476,
+      "sha256": "e554b7d607fb37b3753840be2d6239ac19c77baa66c015858b9133e7c29ae6f5"
+    },
+    {
+      "start": "0x2e1432c",
+      "length": 352,
+      "sha256": "6c4fb119684dd76de839647b546fe974fb63432d5732e513cb9b2b15b92694e4"
+    },
+    {
+      "start": "0x2e13664",
+      "length": 1172,
+      "sha256": "04e09e69df2472c370693f9c828b45e6edfb59eae21233f3b825b9cea9c8faf2"
+    },
+    {
+      "start": "0x2e14308",
+      "length": 36,
+      "sha256": "73163077eed95ffb29ffae6b94253c8eb080f683968b420c422126a8ba488692"
+    }
+  ],
+  "words": [
+    {
+      "address": "0x6f3884c",
+      "bytes": "dc9fab011ca0ab01509dab01d49fab01dc9eab01cc9fab01c49fab01"
+    },
+    {
+      "address": "0x6f4c44c",
+      "bytes": "000fe1023c0fe10298f9e00200fae0021c05e10258fae00260fae002"
+    },
+    {
+      "address": "0x6f348a4",
+      "bytes": "60b55901a0b55901ccb45901"
+    },
+    {
+      "address": "0x6f4c4b0",
+      "bytes": "5030e1023836e102f83be102"
+    }
+  ],
+  "stock_sha256": "d12a66a2f25c52c423c21eb73b71b6ff0054ea54cf1e24e6be3948f16d7f9864",
+  "provenance": "Exact MPC 3.11.0.12 Gen1 paired native owners, callers, callbacks, fields and hook phases. Full range guards and explicit stock/CE pins; device/audio/rendering qualification is separate."
+}

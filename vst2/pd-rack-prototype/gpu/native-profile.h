@@ -1,7 +1,30 @@
 #pragma once
 // Selected by the same admitted model profile as the native track host.
 // Coordinates are admitted by prepare-gpu.py before presenter installation.
-#if defined(MODEL_FIRMWARE_310112)
+#if defined(MODEL_FIRMWARE_311012)
+#define GPU_RENDERER_VPTR 0x6f25764u
+#define GPU_RENDERER_READBACK 0xb07fa4u
+#define GPU_CLIP_VPTR 0x6f2557cu
+#define GPU_IMAGE_VPTR 0x6f65774u
+#define GPU_ROOT_SPAN 0x8a4u
+#define GPU_ROOT_VPTR 0x6f78dd8u
+#define GPU_ROOT_TMI 0x8a0u
+#define GPU_TMI_SPAN 0x38f0u
+#define GPU_TMI_VPTR 0x7046b98u
+#define GPU_CONTAINER_VPTR 0x706ac4cu
+#define GPU_CONTAINER_COMPONENT_VPTR 0x706acf4u
+#define GPU_TMI_PANEL 0x38e8u
+#define GPU_PANEL_VPTR 0x7047ef8u
+#define GPU_TMI_SHORTCUT 0x38ecu
+#define GPU_SHORTCUT_VPTR 0x7073c94u
+#define GPU_MANAGER_SLOT 0x71ce33cu
+#define GPU_SCREEN_VPTR 0x6f28118u
+#define GPU_FLIPPER_VPTR 0x6f28158u
+#define GPU_MODAL_SLOT 0x71ce348u
+#define GPU_MODAL_VPTR 0x6f283b4u
+#define GPU_MODAL_SECONDARY_VPTR 0x6f283c8u
+#define GPU_MODAL_ITEM_VPTR 0x6f25884u
+#elif defined(MODEL_FIRMWARE_310112)
 #define GPU_RENDERER_VPTR 0x6de2854u
 #define GPU_RENDERER_READBACK 0xaf0e3cu
 #define GPU_CLIP_VPTR 0x6de266cu

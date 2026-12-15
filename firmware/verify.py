@@ -6,9 +6,11 @@ mpc_310 = '--mpc-3.10' in sys.argv
 if mpc_310: sys.argv.remove('--mpc-3.10')
 mpc_310112 = '--mpc-3.10.1.12' in sys.argv
 if mpc_310112: sys.argv.remove('--mpc-3.10.1.12')
-if mpc_310 and mpc_310112:
+mpc_311012 = '--mpc-3.11.0.12' in sys.argv
+if mpc_311012: sys.argv.remove('--mpc-3.11.0.12')
+if sum((mpc_310, mpc_310112, mpc_311012)) > 1:
     raise SystemExit('select exactly one firmware profile')
-profile = '3.10.1.12' if mpc_310112 else '3.10' if mpc_310 else None
+profile = '3.11.0.12' if mpc_311012 else '3.10.1.12' if mpc_310112 else '3.10' if mpc_310 else None
 prerelease = '--prerelease' in sys.argv
 if prerelease: sys.argv.remove('--prerelease')
 
@@ -59,7 +61,7 @@ STOCK_310 = {'/usr/bin/az01-launch-MPC':'b0827fe316795c2eb2dc522f1e3120b85c54802
              '/usr/lib/systemd/system/acvs.service':'df9051335e570be0cf44c1fa679b1bffca3642a68771f2f2231ff1f7461a8203'}
 STOCK_310112 = dict(STOCK_310, **{'/usr/lib/systemd/system/acvs.service':'878c66bc28e06d5ba42412caae65f799ed64177d3c6684d346e2936bf0522b66'})
 if profile:
-    for name, digest in (STOCK_310112 if mpc_310112 else STOCK_310).items():
+    for name, digest in (STOCK_310112 if mpc_310112 or mpc_311012 else STOCK_310).items():
         assert dict(x.split(':',1) for x in new[name].split())['sha256'] == digest, ('stock 3.10 launcher or acvs unit differs from the pin', name)
     assert '/usr/bin/systemd-inhibit' not in new and not any(n.startswith('/etc/systemd/system/acvs.service.d') for n in new), 'unexpected acvs launch override in the stock root'
 for name, mode in modes.items():

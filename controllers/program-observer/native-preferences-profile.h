@@ -1,7 +1,7 @@
 #ifndef MPCLEARN_NATIVE_PREFERENCES_PROFILE_H
 #define MPCLEARN_NATIVE_PREFERENCES_PROFILE_H
 /* Native Preferences overlay and constructor-frame layout. */
-#ifdef MODEL_FIRMWARE_310112
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
 #define NP_PREFERENCES_VECTOR 0x1bcu
 #define NP_PREFERENCES_SCROLL 0x1a8u
 #define NP_PREFERENCES_PARENT 0x1acu

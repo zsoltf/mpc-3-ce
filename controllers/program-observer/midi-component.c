@@ -4,7 +4,9 @@
 #include "command-component.c"
 #undef main
 #include "channel-wire.h"
-#ifdef MODEL_FIRMWARE_310112
+#ifdef MODEL_FIRMWARE_311012
+static const uint32_t midi_event_constructor=0x27a5d68u,midi_event_enqueue_call=0x2a979e0u;
+#elif defined(MODEL_FIRMWARE_310112)
 static const uint32_t midi_event_constructor=0x27252dcu,midi_event_enqueue_call=0x2a07cc0u;
 #else
 static const uint32_t midi_event_constructor=INPUT_IMAGE(0x240274cu,0x26e6aacu),

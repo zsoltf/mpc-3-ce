@@ -74,8 +74,8 @@ edit(host + 'native-preferences-prepare.py', "'#define NATIVE_PREFERENCES_SITE_C
      "'#define NATIVE_PREFERENCES_SITE_COUNT 14u'")
 # 3.10 uses the same preparation/admission owner and hook order. Never
 # remap old RVAs at runtime or silently omit the presenter for this firmware.
-if os.environ.get('MPCLEARN_FIRMWARE', '3.9.1') in ('3.10', '3.10.1.12'):
-    suffix = '310112' if os.environ['MPCLEARN_FIRMWARE'] == '3.10.1.12' else '310'
+if os.environ.get('MPCLEARN_FIRMWARE', '3.9.1') in ('3.10', '3.10.1.12', '3.11.0.12'):
+    suffix = '311012' if os.environ['MPCLEARN_FIRMWARE'] == '3.11.0.12' else '310112' if os.environ['MPCLEARN_FIRMWARE'] == '3.10.1.12' else '310'
     shutil.copyfile(kit / f'gpu-{suffix}-coordinates.json', stage / host / f'gpu-{suffix}-coordinates.json')
     edit(host + 'native-preferences-310.py',
          "    for item in ranges:",

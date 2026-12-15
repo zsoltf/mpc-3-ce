@@ -1,29 +1,29 @@
 {
-  "firmware": "3.10.1.12 Gen1",
+  "firmware": "3.11.0.12 Gen1",
   "runtime_format": "CMD3201/MMV24",
   "runtime_location": "/usr/share/mpclearn/mcu",
-  "release": "v0.4.9",
-  "image_revision": "v0_4_9",
-  "native_info_label": "MPC 3 CE 0.4.9",
-  "status": "release-candidate",
-  "qualified_hardware": "MPC Live II with X-Touch on the development runtime. Automatic empty startup and playback checked. The v0.4.9 images were verified offline.",
+  "release": "v0.5.0",
+  "image_revision": "v0_5_0_mpc311012",
+  "native_info_label": "MPC 3 CE 0.5.0",
+  "status": "release-preparation",
+  "qualified_hardware": "Live II controller and playback qualification pending",
   "image_flash_tested": false,
   "debug_image_flash_tested": false,
-  "release_artifacts_current_for_source": true,
-  "product_candidate": "32a6b7fc9be60e10dbd301c6578e684002cc0c00",
-  "development_source_base": "32a6b7fc9be60e10dbd301c6578e684002cc0c00",
-  "recipe_source_commit": "32a6b7fc9be60e10dbd301c6578e684002cc0c00",
-  "runtime_checksums": "firmware/v0.4.9-runtime.sha256",
-  "payload_checksums": "firmware/v0.4.9-payload.sha256",
+  "release_artifacts_current_for_source": false,
+  "product_candidate": "7075b3af418ab0484b41056a9c4d90cc13bc0b65",
+  "development_source_base": "7075b3af418ab0484b41056a9c4d90cc13bc0b65",
+  "recipe_source_commit": "7075b3af418ab0484b41056a9c4d90cc13bc0b65",
+  "runtime_checksums": "firmware/v0.5.0-runtime.sha256",
+  "payload_checksums": "firmware/v0.5.0-payload.sha256",
   "build_metadata": "BUILD.json records the original composition and packaging. The qualification record describes the Live II development trial.",
   "diagnostics_status": "Native Debug flash unqualified",
-  "payload_checksums_sha256": "c0b783f8602ec4cec1f490de8b891f307fe04ccefec59f476b7f3c13dd59ba14",
+  "payload_checksums_sha256": "518e287eb779d1bd6fb31db27cc79f44243800832f2b284ef8dd2ad2520aae2d",
   "prepared_image": {
-    "image_sha256": "b7408bec0ff932dede0ac110b8296ac10154a5e3450916c376a04d0fa0f221c0",
-    "image_bytes": 168680144,
-    "rootfs_sha256": "57e72a8fca23aac0d9f9c3d2e5123dfd3ed12c079dacb81f68349b2510d3a774",
-    "rootfs_bytes": 453051392,
-    "compressed_bytes": 168679788,
+    "image_sha256": "d54f967425f615539608f6de377cf430bfe5380cdd6bb92b3cb50bed601b2b3b",
+    "image_bytes": 169482088,
+    "rootfs_sha256": "1e645d58b21479ab6228fed5166ac75fb32ea32971e2bc8f55abd6a39ad1b6e6",
+    "rootfs_bytes": 455141376,
+    "compressed_bytes": 169481728,
     "compatible": [
       "inmusic,acv5",
       "inmusic,acv8",
@@ -37,77 +37,19 @@
   },
   "recipes": {
     "ssh": {
-      "manifest_sha256": "ad822e5415a35589a734400b4248a359e8554c26831a321223b0759ea8034703",
-      "patch_sha256": "64c87708d0cd826d85f181665e94c0f0bcd377a4bd55b010adde1c2dd1775811",
-      "root_sha256": "a010f1fe0c132e6baddf335471cb56e5669fd4c672f7f3451465e0a6d1801d9f"
+      "manifest_sha256": "3b8a98a8e3e146a3460f5610ce9e17883a87e7cc033f658825083763f90daf90",
+      "patch_sha256": "e1d7e7e519012fd71bbd981587cc7dece7f0e35b6224d3704f164801d657c48d",
+      "root_sha256": "7c8923bed9ebfa823d14450504f9c6cb0ebc091261dfbe8e4657a90f5f342403"
     },
     "no-ssh": {
-      "manifest_sha256": "6fafa8b7b7f0cee7ad6647f64639fa58bbd05a9ebc06eb7c2d278eeefb4f0a48",
-      "patch_sha256": "6a755b4b9bde0672ae5efdb17c1aefca4b7446686a952baf44167909512dc7ed",
-      "root_sha256": "46f667354df89b384caf355f94f9087bd455f2e3aa371f42a2eeb06c7b8c8949"
+      "manifest_sha256": "35ce84491724d4a41aa3b7246efdcdedd561a3bb387db89f96f6478050fd6bcb",
+      "patch_sha256": "0285781d330118fc2a1c6d833861a3276d30025a99473d50fbdb82e0bad5fba7",
+      "root_sha256": "5d61a18b0cba8a51a2d98c0fef824199d9dcb55525aa178e35dc531cf73933d2"
     },
     "diagnostics": {
-      "manifest_sha256": "f64b3d7062e86a1b5f30755b1ccbbb3e785f240a37ccccc527a0eb33460cc482",
-      "patch_sha256": "e4c28ec6c773b599202431d853527e0499fc78c9d719edda40e9a6744e853501",
-      "root_sha256": "cb3c596f1ecc99b6c5576cd48d46065827edd37b571d500002e791215fd3975b"
+      "manifest_sha256": "bd5fa12cc04f5fc9914902179349e54cd4b9c6a7fb77cb3f3f8fd834fe40d087",
+      "patch_sha256": "53c4dcb3ca71c30dfcf19f6b510dbbfc863b7276bc81f11036bea45acfeaccbb",
+      "root_sha256": "a12935581031f456041f4311971894956c8a771817bb8a6f024d82212742f92d"
     }
-  },
-  "public_reproduction": {
-    "source_commit": "c2ba382e446abc21e0937f4d04924c2e0dd40183",
-    "source_repository": "https://github.com/zsoltf/mpc-3-ce",
-    "source_inputs": "release/v0.4.9-source-inputs.json",
-    "source_inputs_sha256": "c5f8b5f691618407ab272e57f1a5f3ba9289645601a45464cb429b2f42a536ab",
-    "payload_checksums_sha256": "c0b783f8602ec4cec1f490de8b891f307fe04ccefec59f476b7f3c13dd59ba14",
-    "recomposed_mpc": {
-      "sha256": "05e3df42829f3bea4dd0fec9c7660bd3da5b10bafdf169ad4a1265a73c0d46fb",
-      "bytes": 117887164
-    },
-    "scope": "The ten host files and CE executable were recomposed byte for byte from the public source commit. The nine files in payload_files_reproduced also match the archive; the host session manifest is regenerated during packaging. Other packaged files are identified by payload_checksums, not claimed as outputs of this composition.",
-    "original_build_inventory": {
-      "source_inputs_sha256": "7a514410c928b3f0463820c7d99b8ebb6181949763a4961dbcd6b353e9aa2059",
-      "scope": "Broader private staging inventory recorded by immutable BUILD.json; public reproduction uses the separate allowlisted inventory above."
-    },
-    "recomposed_host_files": {
-      "command-client": "9793ebbdf829ff993b690d9985d6dbddda504e80de558934b9c7445de4538239",
-      "command-observer.so": "822f06b7590fd68649f87efba41974f530028598c3e7c857178d89c63b33877e",
-      "config.h": "c736504873120d0db5dc390405b0da20f2260c6ffbfd4306ad045c42c40e9980",
-      "main-button": "f958fc7d0e1c6efd84526cf14efff86e2073fff49d1416daa059402799b65646",
-      "mcu": "722874162eb616e761731a07134097dfb79827cc75e6983e550ff6d1c792cf0e",
-      "mcu-session.sh": "9bf2ef1d858c0f4f2fbddd583dc1be247867ed153169760efa2554307bf0efef",
-      "mirror-input": "f28628de82ee3f4493e57d7359296bbab4809b90c2b2cd137447376ee4f170dc",
-      "mirror-read": "bac488931a392f63dadedb35f4c6184789cf116a484c2fed9762aea07ff4d6a4",
-      "mpclearn-controls": "fe1ec6f7e4527d45434b5f0d4b7d092989bf57f7eb2986fe76d04fd2f980b110",
-      "session-package.sha256": "78a146eb5b2fd134c70fc863a91a5a2cd0c9a5396fb623396dd0f35888fae27d"
-    },
-    "payload_files_reproduced": [
-      "command-client",
-      "command-observer.so",
-      "config.h",
-      "main-button",
-      "mcu",
-      "mcu-session.sh",
-      "mirror-input",
-      "mirror-read",
-      "mpclearn-controls"
-    ],
-    "packaging_manifest": {
-      "path": "session-package.sha256",
-      "host_sha256": "78a146eb5b2fd134c70fc863a91a5a2cd0c9a5396fb623396dd0f35888fae27d",
-      "payload_sha256": "4b10b0545131f70168c5b91581fe39b8cd6094ed28b450887f6c0e1e0a550cf7",
-      "scope": "Packaging regenerates the session manifest after adding plugin-setup and plugin-bundle.json."
-    }
-  },
-  "blank_project_qualification": {
-    "date": "2026-12-15",
-    "hardware": "MPC Live II with full X-Touch over USB",
-    "source_commit": "f30acffe9b3d3bd91be371f3a40597371013c657",
-    "evidence_commit": "13ceed6b3aadc6769837e099532eaddb7ba3038d",
-    "runtime_location": "/data/mpclearn/dev",
-    "installed_executable_sha256": "2e89a323b7dc2241bb381011019652d57c28a238b6279133bb631c25e9f7bacd",
-    "observer_sha256": "5577d2964a3a5471f42573494c3a485497e0202005082216aeda3ce920f6e05d",
-    "bridge_sha256": "47fd8b8b947a54064e8350962c7dc4f6cc3362e2e0dc366c79c17ac4a557480b",
-    "observations": "With the new project dialog off, CE v0.4.8 remained in awaiting_project. The trial reached ready on automatic empty startup with the X-Touch connected at startup and when attached later. With USB already attached, all eight strips were available and the bridge sent 354 of 354 messages including eight strip motor commands. The owner confirmed saved and blank project operation and clean playback on the existing headroom test project. The previous runtime and chooser were restored.",
-    "limits": "One hot-plug run sent 152 of 155 output messages. The listening session settled 135 of 137 commands and refused two, with none pending. The logs do not identify the missing messages or refused commands. Motor counts reflect MIDI submissions. Physical motion was not measured. The v0.4.9 images were checked offline only.",
-    "release_comparison": "The trial used the installed CE v0.4.8 executable. Runtime differences are the installation path and alignment, three string address literals, executable admission, build IDs and manifests. The release executable differs only in the version digit."
   }
 }

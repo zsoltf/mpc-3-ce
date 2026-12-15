@@ -6,8 +6,8 @@ mkdir -p "$out"
 out=$(CDPATH= cd -- "$out" && pwd -P)
 profile=${MPCLEARN_FIRMWARE:-3.9.1}
 case "$profile" in
- 3.9.1) [ "$#" -le 1 ] || { echo 'A root filesystem requires explicit MPCLEARN_FIRMWARE=3.10 or 3.10.1.12' >&2; exit 2; } ;;
- 3.10|3.10.1.12)
+ 3.9.1) [ "$#" -le 1 ] || { echo 'A root filesystem requires explicit MPCLEARN_FIRMWARE=3.10, 3.10.1.12 or 3.11.0.12' >&2; exit 2; } ;;
+ 3.10|3.10.1.12|3.11.0.12)
   base=${2:?The selected collector requires its exact no-SSH root filesystem}
   base=$(cd "$(dirname "$base")" && pwd -P)/$(basename "$base")
   docker run --rm --network none -v "$repo:/src:ro" -v "$out:/out" -v "$base:/base.ext:ro" -e MPCLEARN_FIRMWARE="$profile" mpclearn-build:local sh -ec '

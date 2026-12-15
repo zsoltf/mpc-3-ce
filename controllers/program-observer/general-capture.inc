@@ -74,7 +74,7 @@ static void global_point(Context *c,unsigned site,unsigned lane){
  GeneralState *s=&mirror_state->general;
  if(site==GL_EDITOR_PUBLISH){
   uint32_t editor=c->r[5],e=c->r[4]+0xd0;
-  if(token()!=command_owner||!typed(e,MODEL_ROOT_VPTR)||!typed(editor,MODEL_EDITOR_VPTR)||!typed(editor+0x230,MODEL_EDITOR_SECONDARY_VPTR)||word(editor+0x37c)!=e)return;
+  if(token()!=command_owner||!typed(e,MODEL_ROOT_VPTR)||!typed(editor,MODEL_EDITOR_VPTR)||!typed(editor+0x230,MODEL_EDITOR_SECONDARY_VPTR)||word(editor+MODEL_EDITOR_ROOT)!=e)return;
   channel_owner_birth(editor,CO_EDITOR);atomic_store(&s->editor_root,e);atomic_store(&s->editor,editor);atomic_store_explicit(&s->editor_owner,channel_owner_id(editor),memory_order_release);sampler_native_changed();return;
  }
  if(site==GL_EDITOR_DEATH){channel_owner_death(c->r[0]);if(c->r[0]==atomic_load(&s->editor)){atomic_store(&s->editor_owner,0);atomic_store(&s->editor,0);}return;}
@@ -142,9 +142,9 @@ static int transport_active(const TransportJob *job);
 #include "sampler-probe.inc"
 static unsigned transport_current(const CommandRequest *r,uint32_t *target,uint32_t *function,uint32_t *holder,uint32_t *editor_out){
  GeneralState *s=&mirror_state->general;uint32_t editor=atomic_load_explicit(&s->editor,memory_order_acquire);
- if(!ready||loading||depth||reset_pending||root<0xd0||!project||!command_queues||root>UINT32_MAX-MODEL_ROOT_CONTROLS||editor>UINT32_MAX-0x380)return C_NOT_READY;
+ if(!ready||loading||depth||reset_pending||root<0xd0||!project||!command_queues||root>UINT32_MAX-MODEL_ROOT_CONTROLS||editor>UINT32_MAX-(MODEL_EDITOR_ROOT+4u))return C_NOT_READY;
  if(r->epoch!=epoch||r->project_owner!=channel_owner_id(project)||atomic_load(&s->editor_root)!=root||r->global_owner!=atomic_load(&s->editor_owner)||channel_owner_id(editor)!=r->global_owner)return C_IDENTITY;
- if(word(root+MODEL_ROOT_PROJECT)!=project||word(root+MODEL_ROOT_QUEUES)!=command_queues||word(root-0xd0+MODEL_APP_EDITOR)!=editor||!typed(editor,MODEL_EDITOR_VPTR)||!typed(editor+0x230,MODEL_EDITOR_SECONDARY_VPTR)||word(editor+0x37c)!=root)return C_NATIVE_MEMBERSHIP;
+ if(word(root+MODEL_ROOT_PROJECT)!=project||word(root+MODEL_ROOT_QUEUES)!=command_queues||word(root-0xd0+MODEL_APP_EDITOR)!=editor||!typed(editor,MODEL_EDITOR_VPTR)||!typed(editor+0x230,MODEL_EDITOR_SECONDARY_VPTR)||word(editor+MODEL_EDITOR_ROOT)!=root)return C_NATIVE_MEMBERSHIP;
  uint32_t controls=word(root+MODEL_ROOT_CONTROLS),audio=word(root+MODEL_ROOT_AUDIO),h=editor+0x2c8;
  if(!pointer(controls)||controls>UINT32_MAX-(MODEL_CONTROLS_TRANSPORT+4)||!pointer(audio)||audio>UINT32_MAX-0x400||word(h)!=command_queues)return C_NATIVE_MEMBERSHIP;
  if(command_sampler(r->reserved)){
@@ -178,7 +178,7 @@ static unsigned global_resolve(Context *c,const CommandRequest *r,uint32_t *targ
  }else if((r->reserved==GLOBAL_TRACK_NEW||r->reserved==GLOBAL_TRACK_TYPE||command_audio_global(r->reserved)||command_history(r->reserved)||r->reserved==GLOBAL_SAVE||command_page(r->reserved)||command_key(r->reserved)||command_sequence_duplicate(r->reserved))){
   if(r->reserved==GLOBAL_TRACK_TYPE&&!type_open_selected(r))return C_IDENTITY;
   GeneralState *s=&mirror_state->general;uint32_t editor=atomic_load(&s->editor);
-  if(atomic_load(&s->editor_root)!=root||r->global_owner!=atomic_load(&s->editor_owner)||channel_owner_id(editor)!=r->global_owner||root<0xd0||word(root-0xd0+MODEL_APP_EDITOR)!=editor||!typed(editor,MODEL_EDITOR_VPTR)||!typed(editor+0x230,MODEL_EDITOR_SECONDARY_VPTR)||word(editor+0x37c)!=root)return C_IDENTITY;
+  if(atomic_load(&s->editor_root)!=root||r->global_owner!=atomic_load(&s->editor_owner)||channel_owner_id(editor)!=r->global_owner||root<0xd0||word(root-0xd0+MODEL_APP_EDITOR)!=editor||!typed(editor,MODEL_EDITOR_VPTR)||!typed(editor+0x230,MODEL_EDITOR_SECONDARY_VPTR)||word(editor+MODEL_EDITOR_ROOT)!=root)return C_IDENTITY;
   if(command_audio_global(r->reserved)){
    uint32_t holder,checked_editor;return transport_current(r,target,function,&holder,&checked_editor);
   /* Duplicate Sequence names the application's own CopySequence Confirm, the

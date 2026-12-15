@@ -107,6 +107,65 @@ and External Plugin Support before loading Pd/Cardinal. The native external
 plugin setting is required even when the SD bundle is mounted and the plugin
 catalog records are present. Keep unrelated enhancement choices unchanged.
 
+## Exact MPC 3.11.0.12 Gen1 input preparation
+
+The local 3.11 preparation profile accepts only the official Gen1 image with
+SHA-256 `f9297e37fe2e29cf067073cf6ffe360010c96adc889afdbf8896a7132e34e685`.
+Place it at `inputs/MPC-3.11.0-Gen1-update.img`, then run:
+
+```sh
+mkdir -p build/mpc311
+docker run --pull never --rm --network none -v "$PWD:/work" -w /work mpclearn-build:local sh -ec '
+python3 scripts/image_format.py inputs/MPC-3.11.0-Gen1-update.img build/mpc311/rootfs.original.ext --mpc-3.11.0.12
+debugfs -R "dump /usr/bin/MPC /work/build/mpc311/MPC" build/mpc311/rootfs.original.ext
+'
+python3 firmware/mpc-311-slot-check.py build/mpc310112/MPC build/mpc311/MPC
+python3 firmware/patch-mpc-ce.py --mpc-3.11.0.12 build/mpc311/MPC build/mpc311/ce-MPC
+python3 firmware/mpc-311-preparation-test.py build/mpc310112/MPC build/mpc311/MPC inputs/MPC-3.11.0-Gen1-update.img
+```
+
+The paired slot check requires pristine 3.10.1.12 from the preceding section.
+Stock MPC SHA-256 is
+`d12a66a2f25c52c423c21eb73b71b6ff0054ea54cf1e24e6be3948f16d7f9864`;
+the CE 0.5.0 executable is
+`95688b2ac2c9a4a0aaad695eaf6e361bee5df3ef21bf4b3d6a52e53e033e209b`.
+The preparation commands above change only the CE label and Az01 EHCI CPU
+data slots. To compose the complete local runtime and image candidate, use
+the explicit profile through the existing build path:
+
+```sh
+python3 firmware/mpc-311-native-test.py build/mpc311/MPC build/mpc311/ce-MPC build/mpc310112/MPC
+MPCLEARN_FIRMWARE=3.11.0.12 ./vst2/pd-rack-prototype/compose.sh /usr/share/mpclearn/mcu
+MPCLEARN_FIRMWARE=3.11.0.12 ./firmware/build-310-candidate.sh \
+  HOST_STAGE FROZEN_PLUGIN_SQUASHFS NEW_OUTPUT_DIRECTORY COMMITTED_SOURCE_SHA
+```
+
+Use the emitted `PD_RACK_HOST_STAGE` and the same frozen plugin bundle as the
+3.10.1.12 candidate. Image packaging requires a Git checkout and the full source
+commit matching the composed stage; an unpacked source ZIP can compose the
+runtime but cannot supply that Git provenance check. The candidate uses CE 0.5.0
+with provision revision `v0_5_0_mpc311012`, so an existing 0.4.9 installation
+rechecks its payload.
+
+Generate the three browser recipes with
+`MPCLEARN_FIRMWARE=3.11.0.12 ./firmware/build-310-recipes.sh OUTPUT_DIRECTORY`,
+where `OUTPUT_DIRECTORY` is the candidate directory produced above. Recipes are
+written only to `builder/resources/311012`; earlier recipes remain unchanged.
+See [packaging prerequisites](../firmware/README.md#image-packaging-prerequisites)
+for the upstream image tool and local placeholder key.
+
+The [stock profile](../firmware/mpc-3.11.0.12.json) and
+[CE patch manifest](../firmware/mpc-ce-3.11.0.12.json) pin the input and output.
+The [slot check](../firmware/mpc-311-slot-check.py) verifies the native consumers
+of the two patched fields. The
+[preparation test](../firmware/mpc-311-preparation-test.py) checks image decoding,
+exact patch bytes and wrong-input refusals; the
+[native admission test](../firmware/mpc-311-native-test.py) exercises command and
+Native Preferences preparation against the selected executable. The
+[command preparer](../controllers/program-observer/model-310.py) owns native
+profile admission. These checks do not establish device startup, rendering,
+physical MIDI, effective affinity or playback acceptance.
+
 ## MPC 3.9.1 runtime and historical v0.3.0 build
 
 Use Docker, Python 3, Clang with ARM cross-target support, and an official MPC

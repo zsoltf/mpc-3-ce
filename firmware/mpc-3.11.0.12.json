@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "firmware_version": "3.11.0.12",
+  "generation": 1,
+  "purpose": "Exact stock inputs for explicit 3.11.0.12 preparation; not runtime admission or a CE patch manifest",
+  "source_url": "https://cdn.inmusicbrands.com/Software/SM11PD26AMB/MPC-3.11.0-Gen1-update.img",
+  "image": {
+    "size": 168862696,
+    "sha256": "f9297e37fe2e29cf067073cf6ffe360010c96adc889afdbf8896a7132e34e685"
+  },
+  "rootfs": {
+    "size": 455141376,
+    "sha256": "cb56bc7b4b7663dcfa94e008e3af35755c26a625ecc441734bb14cc21ac71b85"
+  },
+  "executable": {
+    "path": "/usr/bin/MPC",
+    "size": 119218644,
+    "sha256": "d12a66a2f25c52c423c21eb73b71b6ff0054ea54cf1e24e6be3948f16d7f9864"
+  }
+}

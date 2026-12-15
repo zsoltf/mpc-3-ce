@@ -1,0 +1,193 @@
+{
+  "constants": {
+    "SAMPLER_PHYSICAL": 1,
+    "SAMPLER_HARDWARE_VPTR": 117207932,
+    "SAMPLER_BANNER_VPTR": 117899940,
+    "SAMPLER_BANNER_SHOW": 60768268,
+    "SAMPLER_BANNER_IMAGE_CTOR": 11110920,
+    "SAMPLER_BANNER_IMAGE_DTOR": 11111708,
+    "SAMPLER_BANNER_TRACKING_DTOR": 60774532
+  },
+  "functions": [
+    {
+      "start": "0x36fb6d0",
+      "length": 25428,
+      "sha256": "843fb1882b5dd3db233a33647a0d1a073b624826239d374878dc6389cb53cece"
+    },
+    {
+      "start": "0x3701a24",
+      "length": 2608,
+      "sha256": "0a6b8cae5c61f6810c1f71b2746aead0c18d9ba18d0dbd92b88edd9c8ac2cf92"
+    },
+    {
+      "start": "0x39f54b4",
+      "length": 956,
+      "sha256": "ca08055741e1daeac97f52c2afa22a964303b26c74da4d7bd77c922803b86f14"
+    },
+    {
+      "start": "0x39f37ac",
+      "length": 488,
+      "sha256": "c6389bbbdf4450862ca8da6d99c033d3e8102685a283573cb98a60433843aa63"
+    },
+    {
+      "start": "0x39f400c",
+      "length": 536,
+      "sha256": "5be0aca69e20e041dfc94bf89eb5179f2de2eca9927ad970e8559126d9d01a86"
+    },
+    {
+      "start": "0x39f270c",
+      "length": 556,
+      "sha256": "c31494ee877304b016a0eea05870f258c3fa780622eb41a9e101aa29dd825c0a"
+    },
+    {
+      "start": "0x39f20bc",
+      "length": 320,
+      "sha256": "faecb62b847a7298ecbc6382ed7481f42fbdf5c8ff0e2d82d02d7730a0227bf1"
+    },
+    {
+      "start": "0x39f0984",
+      "length": 88,
+      "sha256": "6d9aee4c454d88550aa413bbba51cbcc8dc899b70b644d3cb5615d4ed4a46008"
+    },
+    {
+      "start": "0x39f3a58",
+      "length": 528,
+      "sha256": "c7b6cee4dbe7063c7362c79a4a5c99ed94841822093ace078ac5ed481cc955f1"
+    },
+    {
+      "start": "0x39f3c68",
+      "length": 436,
+      "sha256": "a883fbb8e16442953714809460fccb3ab0756aacbb9ba81f5ab25275dfb56c84"
+    },
+    {
+      "start": "0x39f3eec",
+      "length": 288,
+      "sha256": "32a912de742135cf3c5e6bd3a3d94c99bc0190f71157cf46e4f1888fce8fa2d3"
+    },
+    {
+      "start": "0x36e982c",
+      "length": 564,
+      "sha256": "feb472519bf36651e73c7dec52e5df50bfdf609dbe736ff6dcfb577adc57593e"
+    },
+    {
+      "start": "0x39f5870",
+      "length": 48956,
+      "sha256": "a633693e00d556019aff5df824477e73234a1570dcb7f396a0228d36d649ce73"
+    },
+    {
+      "start": "0xa98a08",
+      "length": 32,
+      "sha256": "139894ad73dd259ff9de070afc7e1613eea232320979c2b9d28fed7191c12c41"
+    },
+    {
+      "start": "0xa98bfc",
+      "length": 640,
+      "sha256": "860b52213ea7ecb28c8c88f4678cd5c7dd3331d7fd8145c072c2270c418bcba1"
+    },
+    {
+      "start": "0x9a6e54",
+      "length": 580,
+      "sha256": "6bf504405a1a8f990467cabc0318e9e3d875e3bee8f1b7408d505549b2fb5253"
+    },
+    {
+      "start": "0x957c78",
+      "length": 624,
+      "sha256": "5b624e3da0dbc797d96d11907bc87a63d5f06087fa01c3ba97a5e35aa0ff0ebe"
+    },
+    {
+      "start": "0x39f2e50",
+      "length": 448,
+      "sha256": "9117dbaafc68c5445add41eeaffac8a5dbda150e2c81d7bc53b5675567a0ed80"
+    },
+    {
+      "start": "0x106f4d4",
+      "length": 816,
+      "sha256": "23ce5cc12efcc2b02f9eec34f7d84d5803174799dbbab4f98d57e8f579e56636"
+    },
+    {
+      "start": "0x106fa14",
+      "length": 3104,
+      "sha256": "fe53c85da0b97ebb9bb9a36c5691373a9a7ca9fdd7252fc37c66a752e2f1a302"
+    },
+    {
+      "start": "0x108deac",
+      "length": 13196,
+      "sha256": "d28b75719269fa81eeb1b533e9b3d1291a9e03251a8e93baea9b0b8f6d07d996"
+    },
+    {
+      "start": "0xe95104",
+      "length": 584,
+      "sha256": "c7faca02c3baa87c9ecb9683ad8d057d94862ec31cd21edb0eae856129dada5e"
+    },
+    {
+      "start": "0x106d008",
+      "length": 188,
+      "sha256": "a9f3b797cf00b054cd9da9abee99c5d1a5800b7b86651f2e540a7fa57ac20f19"
+    },
+    {
+      "start": "0x2afec20",
+      "length": 36,
+      "sha256": "9d968d8fe0fc9a710c6a1af1e44837bf7d1935dbcbfaf4f043909d973222d322"
+    },
+    {
+      "start": "0x2afe6a0",
+      "length": 1408,
+      "sha256": "1df80b3c7ca74f3c7d50677476e93828c52b5365b1d81e7c82326b8ed1ea8c59"
+    },
+    {
+      "start": "0x22fd7f4",
+      "length": 80,
+      "sha256": "c7d41d02e643e736357766ec565d0d106539b98e2464ea5816aeb972a39c057c"
+    },
+    {
+      "start": "0x2327d84",
+      "length": 6284,
+      "sha256": "de1517015f22f0dfecebaad0471b7bd749e3dc3b73e30a4ca82ed0fbd3df60ae"
+    },
+    {
+      "start": "0x232a72c",
+      "length": 1660,
+      "sha256": "1c26abfd124d3daf9d55af67dd3afaec2c64e3246afc450b13045952348f7a75"
+    },
+    {
+      "start": "0x1070f44",
+      "length": 1112,
+      "sha256": "ecacb21ab5259efa656fd6330d89b9eca133a2e84bd2ca6e66a33b71179b3b67"
+    }
+  ],
+  "words": [
+    {
+      "address": "0x6fc737c",
+      "bytes": "18503302e45c3302"
+    },
+    {
+      "address": "0x70702a4",
+      "bytes": "ac379f03a4399f03"
+    },
+    {
+      "address": "0x6f50a70",
+      "bytes": "84589f03e4589f0398589f03"
+    },
+    {
+      "address": "0x6f402e0",
+      "bytes": "34bdf304470100001c08f406b485f5043cbaf204b485f504000000000200000003000000002c000000000000030000000b000000000000000c000000030000000000000000000800e3c0050040000000"
+    }
+  ],
+  "sites": [
+    {
+      "id": 370,
+      "old": "0x22879dc",
+      "address": "0x2327d84",
+      "bytes": "c0c790e55bf07ff5",
+      "unwind": [
+        "0x2327d84",
+        "0x2329610"
+      ],
+      "after": true,
+      "name": "Acvx physical semantic input before property update"
+    }
+  ],
+  "stock_sha256": "d12a66a2f25c52c423c21eb73b71b6ff0054ea54cf1e24e6be3948f16d7f9864",
+  "scope": "Exact MPC 3.11.0.12 sampler coordinates for the existing command owner; native device and audio qualification is separate.",
+  "provenance": "Exact MPC 3.11.0.12 Gen1 paired native owners, callers, callbacks, fields and hook phases. Full range guards and explicit stock/CE pins; device/audio/rendering qualification is separate."
+}

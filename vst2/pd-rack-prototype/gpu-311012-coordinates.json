@@ -1,0 +1,263 @@
+{
+  "stock_sha256": "d12a66a2f25c52c423c21eb73b71b6ff0054ea54cf1e24e6be3948f16d7f9864",
+  "provenance": "Research candidate from paired 3.10.1.12/3.11.0.12 local stock ELF disassembly; see /tmp/mpclearn-m56-editor-research/report.md. No native execution.",
+  "ranges": [
+    {
+      "address": "0x36fb6d0",
+      "length": 25428,
+      "sha256": "843fb1882b5dd3db233a33647a0d1a073b624826239d374878dc6389cb53cece",
+      "name": "TMI constructor member ownership",
+      "old_address": "0x332b5b4",
+      "baseline_310112": "0x3643dbc"
+    },
+    {
+      "address": "0x3701a24",
+      "length": 2876,
+      "sha256": "38ca31690c7e8ab38841b96c4f17c9252465c9f9fc8c43ee523f08a23ff0d6ff",
+      "name": "TMI child destruction and destructor thunks",
+      "old_address": "0x33316f8",
+      "baseline_310112": "0x364a0c4"
+    },
+    {
+      "address": "0x3985e90",
+      "length": 228,
+      "sha256": "26df7842f5437030cca69b8b69a06f638ad317e8b262e7df6c6911d63efd710c",
+      "name": "Akai overlay container constructor",
+      "old_address": "0x35b4e28",
+      "baseline_310112": "0x38ce370"
+    },
+    {
+      "address": "0x2e4b6b0",
+      "length": 2076,
+      "sha256": "cb0c49c14225901a44c52deb0955cf1c80318375a2aa0ad994b6362ee26d5b04",
+      "name": "Akai overlay stack show hide",
+      "old_address": "0x35d88a0",
+      "baseline_310112": "0x2da61c8"
+    },
+    {
+      "address": "0x3a4aab4",
+      "length": 3492,
+      "sha256": "f59fe7251ac1b2ee12a9d8824f48d8efc0a9d3777fba520c355f70f6a3b38890",
+      "name": "Function panel bounds and animation",
+      "old_address": "0x3678414",
+      "baseline_310112": "0x3992f0c"
+    },
+    {
+      "address": "0x3a49624",
+      "length": 5264,
+      "sha256": "0322085414a2c98fe4756fb40eb270fc47cbd129927bb67ab88b7383cfd551c2",
+      "name": "Function panel drag",
+      "old_address": "0x3676f84",
+      "baseline_310112": "0x3991a7c"
+    },
+    {
+      "address": "0x39a90e8",
+      "length": 932,
+      "sha256": "985f2ec719073b472c45bd09b8297d6d655a6bfc39bbcbac40ff047055ce546f",
+      "name": "Akai keyboard provider",
+      "old_address": "0x35d8120",
+      "baseline_310112": "0x38f15c8"
+    },
+    {
+      "address": "0xc7b498",
+      "length": 1580,
+      "sha256": "b29f14882117fe0d8ae208ef1cf82d0b1c197cac92b0f4a29c7d57120a02de9c",
+      "name": "DRM atomic submit enclosing function",
+      "old_address": "0xc356e8",
+      "baseline_310112": "0xc64330"
+    },
+    {
+      "address": "0xc6c260",
+      "length": 248,
+      "sha256": "4605f033f2af2e57f44959ecca27ac8b8ddf4e8312778e33b3a222c0ac00ae7d",
+      "name": "true DRM flip callback",
+      "old_address": "0xc264b0",
+      "baseline_310112": "0xc550f8"
+    },
+    {
+      "address": "0xca9208",
+      "length": 960,
+      "sha256": "288f3a5802dd0e1b5a95619445a0cde7f6302fde003d6ac494f13d8afe11ce7d",
+      "name": "DrmScreen association constructor",
+      "old_address": "0xc63458",
+      "baseline_310112": "0xc920a0"
+    },
+    {
+      "address": "0xb7f0a8",
+      "length": 224,
+      "sha256": "95fd13d7c1a8a236d29c2fd2b9a881310460d302b696bab3e34bc31f2d4e7ca3",
+      "name": "Modal active count and singleton",
+      "old_address": "0xb392f8",
+      "baseline_310112": "0xb67f40"
+    },
+    {
+      "address": "0xc0902c",
+      "length": 304,
+      "sha256": "63aa6d190bc5ed820d1f223ef8289d4805e1776785f722c252b3ab65146fbf68",
+      "name": "Modal item publication",
+      "old_address": "0xbc327c",
+      "baseline_310112": "0xbf1ec4"
+    },
+    {
+      "address": "0xc76d50",
+      "length": 344,
+      "sha256": "bfe7e899c0a39004fbb35935bf68954ee8f9f06e19032074edf4355bd3985f8c",
+      "name": "Modal deleted-component cancellation",
+      "old_address": "0xc30fa0",
+      "baseline_310112": "0xc5fbe8"
+    },
+    {
+      "address": "0x3a4c750",
+      "length": 508,
+      "sha256": "75902d2b75d4b397745139b8a571b79fa5afebaf6075ec9d19865c0c4c504bc0",
+      "name": "Shortcut panel constructor",
+      "old_address": "0x3679fe0",
+      "baseline_310112": "0x3994ba8"
+    },
+    {
+      "address": "0x3a4b6a8",
+      "length": 296,
+      "sha256": "e15d84fad1553e930eaa59d10f708731757d435d7bfca7d293cb0eb007cb41cb",
+      "name": "Shared panel constructor",
+      "old_address": "0x3678f3c",
+      "baseline_310112": "0x3993b00"
+    },
+    {
+      "address": "0x36ff558",
+      "length": 80,
+      "sha256": "3d7415bcdb60b786269d915e124a498d05f552176f690d86f54e9c26c52279c4",
+      "name": "TMI shortcut ownership",
+      "old_address": "0x332f2b4",
+      "baseline_310112": "0x3647bfc"
+    },
+    {
+      "address": "0x36ff8e0",
+      "length": 32,
+      "sha256": "fa94656f491b8cb079c10938e488fa66c2aa96d32c6bd9efca204bbb04ba6d11",
+      "name": "TMI shortcut parent",
+      "old_address": "0x332f628",
+      "baseline_310112": "0x3647f84"
+    },
+    {
+      "address": "0x37029e4",
+      "length": 48,
+      "sha256": "83d989c5c3cfb80226f441b65498175a51628cce3e005d8b878cdbf5d19a2fe0",
+      "name": "TMI shortcut layout ordering",
+      "old_address": "0x3332680",
+      "baseline_310112": "0x364b084"
+    },
+    {
+      "address": "0x3a47d88",
+      "length": 600,
+      "sha256": "95be702e3894691a75f568e719e42373fe41bd9cd676e191479f6c5f591bb3d1",
+      "name": "Shared panel collapsed callbacks",
+      "old_address": "0x36759c0",
+      "baseline_310112": "0x39901e0"
+    }
+  ],
+  "sites": [
+    {
+      "address": "0xc7b768",
+      "bytes": "0430a0e10a20a0e1",
+      "name": "DRM precommit",
+      "baseline_310112": "0xc64600"
+    },
+    {
+      "address": "0xc7b778",
+      "bytes": "104f6fe1a442a0e1",
+      "name": "DRM postcommit",
+      "baseline_310112": "0xc64610"
+    },
+    {
+      "address": "0xc6c278",
+      "bytes": "28409de50020a0e3",
+      "name": "DRM true event",
+      "baseline_310112": "0xc55110"
+    },
+    {
+      "address": "0x3701a2c",
+      "bytes": "0040a0e1035a80e2",
+      "name": "TMI before child retirement",
+      "baseline_310112": "0x364a0cc"
+    }
+  ],
+  "pointers": [
+    {
+      "slot": "0x6f78dd8",
+      "target": "0x1022a5c",
+      "name": "Engine root",
+      "old_slot": "0x68d7bf8",
+      "baseline_310112": "0x6e35728"
+    },
+    {
+      "slot": "0x7046b98",
+      "target": "0x3701a24",
+      "name": "TMI",
+      "old_slot": "0x699efd0",
+      "baseline_310112": "0x6f01d10"
+    },
+    {
+      "slot": "0x706ac4c",
+      "target": "0x3985590",
+      "name": "Overlay container",
+      "old_slot": "0x69c3090",
+      "baseline_310112": "0x6f25c7c"
+    },
+    {
+      "slot": "0x706acf4",
+      "target": "0x39856c8",
+      "name": "Overlay container secondary",
+      "old_slot": "0x69c3138",
+      "baseline_310112": "0x6f25d24"
+    },
+    {
+      "slot": "0x7047ef8",
+      "target": "0x371dfa8",
+      "name": "Function panel",
+      "old_slot": "0x69a03c4",
+      "baseline_310112": "0x6f03070"
+    },
+    {
+      "slot": "0x6f28118",
+      "target": "0xc72168",
+      "name": "DrmScreen complete destructor",
+      "old_slot": "0x688e7a0",
+      "baseline_310112": "0x6de5208"
+    },
+    {
+      "slot": "0x71313b0",
+      "target": "0xc6c260",
+      "name": "true page flip callback GOT",
+      "old_slot": "0x6a8a990",
+      "baseline_310112": "0x6fec7c8"
+    },
+    {
+      "slot": "0x6f283b4",
+      "target": "0xb74af4",
+      "name": "Modal manager primary vptr",
+      "old_slot": "0x688ea3c",
+      "baseline_310112": "0x6de54a4"
+    },
+    {
+      "slot": "0x6f283c8",
+      "target": "0xb74c54",
+      "name": "Modal manager second vptr",
+      "old_slot": "0x688ea50",
+      "baseline_310112": "0x6de54b8"
+    },
+    {
+      "slot": "0x6f25884",
+      "target": "0xc76ea8",
+      "name": "Modal item destructor",
+      "old_slot": "0x688bf0c",
+      "baseline_310112": "0x6de2974"
+    },
+    {
+      "slot": "0x7073c94",
+      "target": "0x3a4b8a4",
+      "name": "Shortcut panel vptr",
+      "old_slot": "0x69cc03c",
+      "baseline_310112": "0x6f2ecbc"
+    }
+  ]
+}

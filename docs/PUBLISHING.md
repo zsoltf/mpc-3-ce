@@ -24,7 +24,9 @@ same artifact. The release metadata identifies the exact runtime source, payload
 manifest and three recipes; it does not claim they were rebuilt from a later
 documentation or metadata commit. The public Git commit/tag identifies the full
 published source snapshot. Preserve the v0.3.0 metadata and checksum files for the
-retained 3.9.1 build.
+retained 3.9.1 build. Preserve the 3.10.1.12 v0.4.9 recipes and metadata
+as legacy inputs when preparing the 3.11.0.12 v0.5.0 release; generate new
+recipes only under `builder/resources/311012`.
 
 After committing the reviewed metadata, prepare a plain snapshot with:
 

@@ -15,7 +15,7 @@ shutil.copyfile(host / "qlink-order.h", stage / "ui/examples/qlink-order.h")
 # MPC 3.10 admission reads the same owners from traced coordinates; the
 # exact 3.10 Preferences preparation merges them with its own.
 profile = os.environ.get("MPCLEARN_FIRMWARE", "3.9.1")
-suffix = "310112" if profile == "3.10.1.12" else "310"
+suffix = "311012" if profile == "3.11.0.12" else "310112" if profile == "3.10.1.12" else "310"
 shutil.copyfile(kit / f"track-host-{suffix}-coordinates.json", host / f"track-host-{suffix}-coordinates.json")
 
 
@@ -191,7 +191,13 @@ text = replace(text, ' if(site>=QS_DESCRIPTOR&&site<=QS_LABELS&&site!=QJ_VALUE_F
 # Use the already qualified native page dispatcher on the same UI-drain
 # thread. No second command writer or synthetic controller input is added.
 text += '''
-#ifdef MODEL_FIRMWARE_310
+#ifdef MODEL_FIRMWARE_311012
+#define TRACK_QLINK_SCREEN_VPTR 0x6f3749cu
+#define TRACK_QLINK_FX_MODE 0x54u
+#define TRACK_QLINK_PROGRAM_MODE 0x78u
+#define TRACK_QLINK_FX_VPTR 0x6fa67e0u
+#define TRACK_QLINK_PROGRAM_VPTR 0x6fa701cu
+#elif defined(MODEL_FIRMWARE_310)
 #define TRACK_QLINK_SCREEN_VPTR 0x6ca4e90u
 #define TRACK_QLINK_FX_MODE 0x54u
 #define TRACK_QLINK_PROGRAM_MODE 0x78u
@@ -233,7 +239,7 @@ int mpclearn_track_editor_main(void) {
  uint32_t editor=atomic_load(&s->editor),owner=atomic_load(&s->editor_owner);
  if(!owner||atomic_load(&s->editor_root)!=root||channel_owner_id(editor)!=owner||
     word(root-0xd0+MODEL_APP_EDITOR)!=editor||!typed(editor,MODEL_EDITOR_VPTR)||
-    !typed(editor+0x230,MODEL_EDITOR_SECONDARY_VPTR)||word(editor+0x37c)!=root)return 0;
+    !typed(editor+0x230,MODEL_EDITOR_SECONDARY_VPTR)||word(editor+MODEL_EDITOR_ROOT)!=root)return 0;
  return ((unsigned (*)(void*,unsigned))(uintptr_t)(observer_image_bias+MODEL_EDITOR_ACTION))((void*)(uintptr_t)editor,MODEL_PAGE_ACTION_MAIN)==1;
 }
 '''

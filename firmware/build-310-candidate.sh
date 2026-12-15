@@ -13,6 +13,7 @@ firmware=${MPCLEARN_FIRMWARE:-3.10}
 case "$firmware" in
  3.10) firmware_label=3.10.0; ce_spec=firmware/mpc-ce-3.10.json; candidate_option=--candidate-310; profile_macro=MODEL_FIRMWARE_310;;
  3.10.1.12) firmware_label=3.10.1.12; ce_spec=firmware/mpc-ce-3.10.1.12.json; candidate_option=--candidate-310112; profile_macro=MODEL_FIRMWARE_310112;;
+ 3.11.0.12) firmware_label=3.11.0.12; ce_spec=firmware/mpc-ce-3.11.0.12.json; candidate_option=--candidate-311012; profile_macro=MODEL_FIRMWARE_311012;;
  *) echo 'Unsupported explicit candidate firmware profile' >&2; exit 2;;
 esac
 host=$(cd "$host" && pwd)
@@ -61,4 +62,4 @@ docker run --rm --network none -v "$repo:/work" -w /work \
 docker run --rm --network none --tmpfs /provision-root/run \
  -v "$repo:/work" -w /work mpclearn-build:local \
  python3 firmware/provision-check.py "$relative/image/rootfs.final.ext"
-printf 'MPC 3.10 candidate image: %s\nSD-card folder: %s/MPCLEARN\n' "$image" "$out"
+printf 'MPC candidate image: %s\nSD-card folder: %s/MPCLEARN\n' "$image" "$out"

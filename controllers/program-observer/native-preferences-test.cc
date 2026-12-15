@@ -137,7 +137,7 @@ static void test_graphics_draw_fitted_text(void *graphics,const void *text,int x
  require(graphics&&text&&width>0&&height>0&&((x==8&&y==0&&justification==36&&lines==1&&scale==0.0f)||(x==16&&y>=0&&justification==33&&lines>=1&&lines<=2&&scale==1.0f)),"fitted label ABI and opt-in readable rows");last_paint_text=*(const char*const*)text;require(last_paint_text,"paint label String");if(paint_font==22.0f)last_primary_text=last_paint_text;if(drawn_count<8)drawn[drawn_count++]={x,y,width,height,justification,lines,paint_font,scale,paint_colour,last_paint_text};paint_texts++;
 }
 
-#ifdef MODEL_FIRMWARE_310112
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
 static unsigned char speaker_png,speaker_pixels;
 static unsigned speaker_acquires,speaker_releases;
 static void test_image_from_memory(void **image,const void *png,int bytes){
@@ -151,7 +151,7 @@ static void test_release_image_data(void *pixels){
 #endif
 static void test_tab_ctor(void *tab,uint32_t index,void *scroll,void *parent,float,float,float,float,float,float,void *label,void *selected,void *icon){
  require(index==7&&scroll==(void*)0x11110000&&parent==(void*)0x22220008&&selected==expected_selected,"tab constructor ABI");
-#ifdef MODEL_FIRMWARE_310112
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
  require(icon&&*(void**)icon==&speaker_pixels&&speaker_acquires==speaker_releases+1,"sidebar label receives a live Image");
 #else
  require(icon==(void*)0x44440000,"stock tab icon argument");
@@ -383,7 +383,7 @@ static void capture_controller_layout(NativePreferencesState &fixture){
 struct Frame {Context context;unsigned char stack[0x240];};
 static void setup_preferences_frame(Frame &frame,unsigned char *overlay){
  memset(&frame,0,sizeof(frame));frame.context.r[11]=(uint32_t)(uintptr_t)overlay;
-#if defined(MODEL_FIRMWARE_310112)
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
  *(uint32_t*)(frame.stack+0x68)=(uint32_t)(uintptr_t)(overlay+0x164);*(uint32_t*)(frame.stack+0x4c)=0x44440004;*(uint32_t*)(frame.stack+0x58)=77;
  *(uint32_t*)(frame.stack+0x64)=(uint32_t)(uintptr_t)(overlay+0x160);*(uint32_t*)(frame.stack+0x5c)=7;
  /* The dynamic tab left its callback receiver in the previous icon's storage. */
@@ -397,9 +397,19 @@ static void setup_preferences_frame(Frame &frame,unsigned char *overlay){
 #endif
  const unsigned offsets[5]={NP_PREFERENCES_FRAME_FLOATS};for(unsigned n=0;n<5;n++){float v=0.25f+n;memcpy(frame.stack+offsets[n],&v,4);}float sixth=5.25f;memcpy(overlay+NP_PREFERENCES_HEIGHT,&sixth,4);
 }
+#ifdef MODEL_FIRMWARE_311012
+static constexpr unsigned launcher_primary_vector=0xdc;
+#else
+static constexpr unsigned launcher_primary_vector=0xc8;
+#endif
 static void setup_outer_layout(Frame &frame,void *page){
- memset(&frame,0,sizeof(frame));uint32_t begin=*(uint32_t*)((unsigned char*)page+0xc8),end=*(uint32_t*)((unsigned char*)page+0xcc);
+ memset(&frame,0,sizeof(frame));uint32_t begin=*(uint32_t*)((unsigned char*)page+launcher_primary_vector),end=*(uint32_t*)((unsigned char*)page+launcher_primary_vector+4);
+#ifdef MODEL_FIRMWARE_311012
+ if(begin==end)frame.context.r[4]=(uint32_t)(uintptr_t)page;
+ else {frame.context.r[6]=end;frame.context.r[4]=frame.context.r[5]=*(uint32_t*)((unsigned char*)page+0xec);}
+#else
  if(begin==end)frame.context.r[5]=(uint32_t)(uintptr_t)page;else frame.context.r[4]=frame.context.r[5]=end;
+#endif
 }
 
 #include "native-preferences-resolver-test.inc"
@@ -424,7 +434,7 @@ int main(){
   nullptr,nullptr,nullptr,nullptr,nullptr};
  toolkit_component_host=&host;core={test_allocate,test_delete,test_visible,test_repaint};
  preferences={test_std_string,test_tab_ctor,test_tab_dtor,test_tab_remove,tab_vtable_fixture
-#ifdef MODEL_FIRMWARE_310112
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
   ,test_image_from_memory,test_release_image_data,&speaker_png
 #endif
  };
@@ -437,7 +447,9 @@ int main(){
   test_global_child_file,test_global_exists,test_global_exists_as_file,test_global_copy_file,test_global_open_mapping,
   test_global_register_mapping,test_global_select_handler,test_global_release,test_global_chooser_open};
 
-#if defined(MODEL_FIRMWARE_310112)
+#ifdef MODEL_FIRMWARE_311012
+ for(unsigned index=0;index<6;index++)*(void**)global_files[index]=(void*)(uintptr_t)0x06f361acu;
+#elif defined(MODEL_FIRMWARE_310112)
  for(unsigned index=0;index<6;index++)*(void**)global_files[index]=(void*)(uintptr_t)0x06df31b4u;
 #elif defined(MODEL_FIRMWARE_310)
  for(unsigned index=0;index<6;index++)*(void**)global_files[index]=(void*)(uintptr_t)0x06ca3b54u;
@@ -447,7 +459,10 @@ int main(){
  for(unsigned index=0;index<global_file_count;index++){global_file_entries[index][0]=(uint32_t)(uintptr_t)global_files[index];global_file_entries[index][1]=0x70000000u+index;}
  *(uint32_t*)(global_file_handler_storage+0xa4)=(uint32_t)(uintptr_t)global_file_entries;
  *(uint32_t*)(global_file_handler_storage+0xa8)=(uint32_t)(uintptr_t)(global_file_entries+global_file_count);select_global_fixture_file(1);
-#if defined(MODEL_FIRMWARE_310112)
+#ifdef MODEL_FIRMWARE_311012
+ *(void**)(global_app_storage+0x3f8)=global_vc_storage;
+ *(void**)(global_app_storage+0x400)=global_owner_storage;
+#elif defined(MODEL_FIRMWARE_310112)
  *(void**)(global_app_storage+0x3e8)=global_vc_storage;
  *(void**)(global_app_storage+0x3f8)=global_owner_storage;
 #elif defined(MODEL_FIRMWARE_310)
@@ -476,7 +491,10 @@ int main(){
  uint32_t *old=(uint32_t*)test_allocate(4);old[0]=0x55550000;*(uint32_t*)(preferences_overlay+NP_PREFERENCES_VECTOR)=(uint32_t)(uintptr_t)old;*(uint32_t*)(preferences_overlay+NP_PREFERENCES_VECTOR+4u)=(uint32_t)(uintptr_t)(old+1);*(uint32_t*)(preferences_overlay+NP_PREFERENCES_VECTOR+8u)=(uint32_t)(uintptr_t)(old+1);
  Frame frame;memset(&frame,0,sizeof(frame));frame.context.r[4]=(uint32_t)(uintptr_t)global_app_storage;frame.context.r[5]=(uint32_t)(uintptr_t)global_vc_storage;
  frame.context.r[6]=(uint32_t)(uintptr_t)global_file_handler_storage;frame.context.r[7]=(uint32_t)(uintptr_t)global_owner_storage;native_preferences_hook(&frame.context,3);
-#if defined(MODEL_FIRMWARE_310112)
+#ifdef MODEL_FIRMWARE_311012
+ *(void**)(global_app_storage+0x810)=global_owner_storage;
+ *(void**)(global_app_storage+0x820)=global_vc_storage;
+#elif defined(MODEL_FIRMWARE_310112)
  *(void**)(global_app_storage+0x800)=global_owner_storage;
  *(void**)(global_app_storage+0x810)=global_vc_storage;
 #elif defined(MODEL_FIRMWARE_310)
@@ -487,7 +505,7 @@ int main(){
 #endif
  require(fixture.global_owner_captures==1&&fixture.last_global_owner==(uint32_t)(uintptr_t)global_owner_storage&&fixture.last_global_file==(uint32_t)(uintptr_t)global_file_handler_storage&&!fixture.failures,"startup hook captures qualified Global MIDI Learn owner and file handler");
  expected_selected=preferences_overlay+0x160;setup_preferences_frame(frame,preferences_overlay);native_preferences_hook(&frame.context,0);
-#if defined(MODEL_FIRMWARE_310112)
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
  require(*(uint32_t*)(frame.stack+0x5c)==8&&*(uint32_t*)(frame.stack+0x58)==77,"native 3.10.1.12 index advances only traced frame slot");
 #elif defined(MODEL_FIRMWARE_310)
  require(*(uint32_t*)(frame.stack+0x58)==8&&*(uint32_t*)(frame.stack+0x5c)==77,"native 3.10 index advances only traced frame slot");
@@ -495,7 +513,7 @@ int main(){
  require(*(uint32_t*)(frame.stack+0x5c)==8,"native 3.9.1 index advances traced frame slot");
 #endif
  require(fixture.tabs_created==1&&fixture.buttons_created==10&&fixture.live_tabs==1&&!fixture.failures&&colour_sets>=38&&preferences_instances[0].endpoint_count==3&&preferences_instances[0].controller_count==1,"Controllers composes collection, split endpoint lists, policy and status through canonical toolkit");
-#ifdef MODEL_FIRMWARE_310112
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
  require(speaker_acquires==1&&speaker_releases==1,"Controllers releases the temporary icon after tab construction");
 #endif
  require(tab_removes==1,"stock placeholder detached once");
@@ -680,7 +698,23 @@ int main(){
  for(unsigned i=0;i<4;i++){first_children[32+i*2]=(uint32_t)(uintptr_t)utility_cells[i];first_children[33+i*2]=(uint32_t)(uintptr_t)utility_buttons[i];set_component(utility_cells[i],first_page,(int)i*226,544,226,136);set_children(utility_cells[i],nullptr,0);set_component(utility_buttons[i],first_page,3+(int)i*226,550,220,124);uint32_t *button_children=(uint32_t*)(utility_buttons[i]+0x38);button_children[0]=1;button_children[1]=2;set_children(utility_buttons[i],button_children,2);}
  set_children(first_page,first_children,40);uint32_t second_children[41]={};second_children[14]=(uint32_t)(uintptr_t)second_cell;second_children[15]=(uint32_t)(uintptr_t)second_button;
  set_component(second_cell,second_page,678,136,226,136);set_children(second_cell,nullptr,0);set_component(second_button,second_page,681,142,220,124);uint32_t *second_button_children=(uint32_t*)(second_button+0x38);second_button_children[0]=3;second_button_children[1]=4;set_children(second_button,second_button_children,2);set_children(second_page,second_children,40);
- uint32_t launcher_children[4]={(uint32_t)(uintptr_t)child_a,0,(uint32_t)(uintptr_t)child_b,0};*(uint32_t*)(page+0xc8)=(uint32_t)(uintptr_t)launcher_children;*(uint32_t*)(page+0xcc)=(uint32_t)(uintptr_t)(launcher_children+4);*(uint32_t*)(page+0xd0)=(uint32_t)(uintptr_t)(launcher_children+4);
+#ifdef MODEL_FIRMWARE_311012
+ (void)child_a;(void)child_b;
+ uint32_t launcher_children[6]={(uint32_t)(uintptr_t)sidebar,0,(uint32_t)(uintptr_t)first_page,0,(uint32_t)(uintptr_t)second_page,0};
+ constexpr unsigned launcher_record_words=6;
+ // The new native LauncherPage is a sibling, not a replacement of primary2.
+ alignas(8) unsigned char extra_page[0x70]={};
+ uint32_t all_content[3]={(uint32_t)(uintptr_t)first_page,(uint32_t)(uintptr_t)second_page,(uint32_t)(uintptr_t)extra_page};
+ set_component(extra_page,content,1808,0,904,684);set_children(extra_page,nullptr,0);
+ set_children(content,all_content,3);set_component(content,viewport,0,0,2712,690);
+ uint32_t secondary_pages[2]={(uint32_t)(uintptr_t)extra_page,0};
+ *(uint32_t*)(page+0xe8)=(uint32_t)(uintptr_t)secondary_pages;
+ *(uint32_t*)(page+0xec)=*(uint32_t*)(page+0xf0)=(uint32_t)(uintptr_t)(secondary_pages+2);
+#else
+ uint32_t launcher_children[4]={(uint32_t)(uintptr_t)child_a,0,(uint32_t)(uintptr_t)child_b,0};
+ constexpr unsigned launcher_record_words=4;
+#endif
+*(uint32_t*)(page+launcher_primary_vector)=(uint32_t)(uintptr_t)launcher_children;*(uint32_t*)(page+launcher_primary_vector+4)=(uint32_t)(uintptr_t)(launcher_children+launcher_record_words);*(uint32_t*)(page+launcher_primary_vector+8)=(uint32_t)(uintptr_t)(launcher_children+launcher_record_words);
  int page_bounds[4]={0,0,1280,690};memcpy(unrelated_page+0x18,page_bounds,sizeof(page_bounds));
  setup_outer_layout(frame,page);native_preferences_hook(&frame.context,2);require(!fixture.launcher_overlays_created&&!fixture.failures,"layout before overlay bind ignored");
  memset(page+0x14,0,5u*sizeof(uint32_t));
@@ -692,14 +726,14 @@ int main(){
   !fixture.launcher_bind_bounds[2]&&!fixture.launcher_bind_bounds[3],"constructor phase records the actual unparented and unlaid Page");
  set_component(page+8,launcher_owner_component,0,0,1280,690);
  setup_outer_layout(frame,unrelated_page);native_preferences_hook(&frame.context,2);require(!fixture.launcher_tiles_created&&!fixture.failures,"unrelated Page ignored");
- uint32_t original_records[4]={};memcpy(original_records,launcher_children,sizeof(original_records));*(uint32_t*)(page+0xcc)=(uint32_t)(uintptr_t)launcher_children;
+ uint32_t original_records[launcher_record_words]={};memcpy(original_records,launcher_children,sizeof(original_records));*(uint32_t*)(page+launcher_primary_vector+4)=(uint32_t)(uintptr_t)launcher_children;
  setup_outer_layout(frame,page);native_preferences_hook(&frame.context,2);
  require(!fixture.launcher_tiles_created&&!fixture.failures&&!launcher_instances[0].app_host&&!memcmp(original_records,launcher_children,sizeof(original_records)),"empty vector pass records layout but waits for completed population");
  require(fixture.launcher_layout_overlay==fixture.launcher_bind_overlay&&fixture.launcher_layout_page==fixture.launcher_bind_page&&
   fixture.launcher_layout_parent==(uint32_t)(uintptr_t)launcher_owner_component&&
   !fixture.launcher_layout_bounds[0]&&!fixture.launcher_layout_bounds[1]&&fixture.launcher_layout_bounds[2]==1280&&fixture.launcher_layout_bounds[3]==690,
   "layout phase records the same Page with its concrete parent and bounds");
- *(uint32_t*)(page+0xcc)=(uint32_t)(uintptr_t)(launcher_children+4);unsigned placement_bounds_before=bounds_count;
+ *(uint32_t*)(page+launcher_primary_vector+4)=(uint32_t)(uintptr_t)(launcher_children+launcher_record_words);unsigned placement_bounds_before=bounds_count;
  setup_outer_layout(frame,page);native_preferences_hook(&frame.context,2);LauncherInstance &li=launcher_instances[0];void *launcher_button=mpc_ui_private_control_host_object(li.launcher);
  require(!memcmp(original_records,launcher_children,sizeof(original_records))&&li.app_host&&launcher_button&&fixture.launcher_tiles_created==1&&attached(second_page,launcher_button),"completed layout registers one app host and one toolkit launcher on second page");
  require(front_keeps==1&&test_always_on_top(launcher_button),"repair10 z-order retained through canonical toolkit");

@@ -119,7 +119,7 @@ static void midi_mute_service(void){
  unsigned dirty=0;for(unsigned i=0;i<PAD_OWNERS/32;i++)if(atomic_load_explicit(midi_mute_dirty+i,memory_order_acquire)){dirty=1;break;}if(!dirty)return;
  if(!ready||loading||depth||reset_pending||root<0xd0||!command_queues||atomic_load(&mirror_state->meters.closing)||atomic_load(&command_state->stop_requested)||atomic_load(&command_state->new_project_intent))return;
  GeneralState *s=&mirror_state->general;uint32_t editor=atomic_load(&s->editor),owner=atomic_load(&s->editor_owner);
- if(!owner||channel_owner_id(editor)!=owner||atomic_load(&s->editor_root)!=root||editor>UINT32_MAX-0x380||!typed(editor,MODEL_EDITOR_VPTR)||!typed(editor+0x230,MODEL_EDITOR_SECONDARY_VPTR)||word(editor+0x37c)!=root||word(root+MODEL_ROOT_PROJECT)!=project||word(root+MODEL_ROOT_QUEUES)!=command_queues||word(root-0xd0+MODEL_APP_EDITOR)!=editor||word(editor+0x2c8)!=command_queues)return;
+ if(!owner||channel_owner_id(editor)!=owner||atomic_load(&s->editor_root)!=root||editor>UINT32_MAX-(MODEL_EDITOR_ROOT+4u)||!typed(editor,MODEL_EDITOR_VPTR)||!typed(editor+0x230,MODEL_EDITOR_SECONDARY_VPTR)||word(editor+MODEL_EDITOR_ROOT)!=root||word(root+MODEL_ROOT_PROJECT)!=project||word(root+MODEL_ROOT_QUEUES)!=command_queues||word(root-0xd0+MODEL_APP_EDITOR)!=editor||word(editor+0x2c8)!=command_queues)return;
  midi_mute_job=(TransportJob){.epoch=epoch,.root=root,.project=project,.project_owner=channel_owner_id(project),.editor=editor,.editor_owner=owner,.holder=editor+0x2c8u};
  if(!midi_mute_job.project_owner)return;
  atomic_store(&midi_mute_projection()->pending,1);atomic_store_explicit(&midi_mute_flight,1,memory_order_release);

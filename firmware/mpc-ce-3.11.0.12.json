@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "input_sha256": "d12a66a2f25c52c423c21eb73b71b6ff0054ea54cf1e24e6be3948f16d7f9864",
+  "output_sha256": "95688b2ac2c9a4a0aaad695eaf6e361bee5df3ef21bf4b3d6a52e53e033e209b",
+  "size": 119218644,
+  "slots": [
+    {
+      "name": "ce-label",
+      "offset": 83658356,
+      "before_hex": "204669726d77617265000000",
+      "after_hex": "20434520302e352e30000000",
+      "unique": true
+    },
+    {
+      "name": "az01-ehci-cpu",
+      "offset": 116653256,
+      "before_hex": "02000000",
+      "after_hex": "00000000",
+      "unique": false
+    }
+  ]
+}

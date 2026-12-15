@@ -1,0 +1,596 @@
+{
+  "stock_sha256": "d12a66a2f25c52c423c21eb73b71b6ff0054ea54cf1e24e6be3948f16d7f9864",
+  "provenance": "Research candidate from paired 3.10.1.12/3.11.0.12 local stock ELF disassembly; see /tmp/mpclearn-m56-editor-research/report.md. No native execution.",
+  "ranges": [
+    {
+      "address": "0x1984f58",
+      "length": 108,
+      "sha256": "035e27f2a4da252accdeced7498b2a8dee9e28c2d9f85fe93022946dc2acc3a0",
+      "name": "Program Screen TabIndex listener registration",
+      "old_address": "0x120d6e8",
+      "baseline_310112": "0x195197c"
+    },
+    {
+      "address": "0x198434c",
+      "length": 36,
+      "sha256": "ed3c6516d346e12ba410a5e712688503d006de1b0d2a95b340c1f45f5708ae19",
+      "name": "Program Screen properties and selected Program correlation",
+      "old_address": "0x120cb3c",
+      "baseline_310112": "0x1950d70"
+    },
+    {
+      "address": "0x19810bc",
+      "length": 232,
+      "sha256": "27b6f49db77feb39a0d8adca4541c8e9351140d0eead60b35ee32738a7bb93c2",
+      "name": "Program Screen TabIndex pair and bank rebuild",
+      "old_address": "0x12098ac",
+      "baseline_310112": "0x194dae0"
+    },
+    {
+      "address": "0x3d039e8",
+      "length": 20,
+      "sha256": "b1b04a0a90084f2f675f782689fd3eb2f1f5d54946cf47d5ae35256ecd9ea776",
+      "name": "Instrument Edit same TabIndex properties",
+      "old_address": "0x3916ae0",
+      "baseline_310112": "0x3c4b938"
+    },
+    {
+      "address": "0x1942d4c",
+      "length": 148,
+      "sha256": "e261fa666302a6b980f117dcf019cfd2e61a63fdfffca784bad164395ae87425",
+      "name": "Screen descriptor job pending owner (queue ring +0x100, mutex +0x128)",
+      "old_address": "0x11cf3d8",
+      "baseline_310112": "0x190fe2c"
+    },
+    {
+      "address": "0x1945b70",
+      "length": 140,
+      "sha256": "4d12cb968389075f78bdf6b849ea75842bf73d6ae45182b440848ad42d3b9074",
+      "name": "Screen descriptor publication before pending release",
+      "old_address": "0x11d21fc",
+      "baseline_310112": "0x1912c50"
+    },
+    {
+      "address": "0x194383c",
+      "length": 168,
+      "sha256": "38c2af6f0b5a48a4a0f6a70d4d63d8ddf27e04a5781a7946467e183c1cd76925",
+      "name": "Screen nested label job pending owner",
+      "old_address": "0x11cfec8",
+      "baseline_310112": "0x191091c"
+    },
+    {
+      "address": "0x1942284",
+      "length": 244,
+      "sha256": "c96e75d3b641d3a1d69c70993860dcdc728863a6d8e092c699715ef20c71385b",
+      "name": "Screen label publication before pending release",
+      "old_address": "0x11ceda4",
+      "baseline_310112": "0x190f364"
+    },
+    {
+      "address": "0x197346c",
+      "length": 264,
+      "sha256": "7ceb0701d883a18b58d05a4df4aed9808f5bc77aa666d224bc98b75645aad901",
+      "name": "Program Screen common construction and type",
+      "old_address": "0x1207ab8",
+      "baseline_310112": "0x193fed4"
+    },
+    {
+      "address": "0x1973774",
+      "length": 4,
+      "sha256": "b7d4ed20ee63567c06aae34f831a49086e8aefdd073a28ca38533dcf0ca9b9e3",
+      "name": "Program Screen type literal",
+      "old_address": "0x1207dc4",
+      "baseline_310112": "0x19401dc"
+    },
+    {
+      "address": "0x19426d4",
+      "length": 224,
+      "sha256": "73dad612215129d149130ef96733d45762e997526e2565224b6c00dc1c67b3ec",
+      "name": "Screen common same label owner passed to base and offset 98",
+      "old_address": "0x11d379c",
+      "baseline_310112": "0x190f7b4"
+    },
+    {
+      "address": "0x192bf90",
+      "length": 424,
+      "sha256": "c0fe4a4b4d548621f71bd6926a26c3ffc275e01cfeee94d4d0d4fb5e03110495",
+      "name": "Screen base label owner at offset 48",
+      "old_address": "0x11b7220",
+      "baseline_310112": "0x18f9070"
+    },
+    {
+      "address": "0x1940ff4",
+      "length": 8,
+      "sha256": "70de060dc1afd3b8c03bbed41fc5e4017cdc0bffa5e6f37d1d1a7b0ecd7fe944",
+      "name": "FX Screen Q-Link input listener thunk",
+      "old_address": "0x11cdb14",
+      "baseline_310112": "0x190e0d4"
+    },
+    {
+      "address": "0x19410fc",
+      "length": 24,
+      "sha256": "d9fe89062bb80cff3391c5763e22e9d4e30162f3df0358860680650eff2c9793",
+      "name": "FX Screen Q-Link activity listener",
+      "old_address": "0x11cdc1c",
+      "baseline_310112": "0x190e1dc"
+    },
+    {
+      "address": "0x1973464",
+      "length": 8,
+      "sha256": "053edba42cc9f9289b9879efbed984d9a6d7e1eaff4b890235937f865e11ba6d",
+      "name": "Program Screen Q-Link input listener thunk",
+      "old_address": "0x11fc4a0",
+      "baseline_310112": "0x193fecc"
+    },
+    {
+      "address": "0x1973194",
+      "length": 8,
+      "sha256": "533cbf86f738ffc9b4ea6e22390d2a29dbe958f5a2cc5ee1864a9a495e2d3cff",
+      "name": "Program Screen Q-Link activity listener thunk",
+      "old_address": "0x11fc29c",
+      "baseline_310112": "0x193fbfc"
+    },
+    {
+      "address": "0x1662e18",
+      "length": 80,
+      "sha256": "2d8412beded9386fcc9a7aa7f9c048d193a0b717c0ce4fef53e8c26dee25d8a2",
+      "name": "Q-Link provider descriptor assignment",
+      "old_address": "0x14e0634",
+      "baseline_310112": "0x1642e08"
+    },
+    {
+      "address": "0x165fb78",
+      "length": 1476,
+      "sha256": "32d2414b13205ba00bb46a777adc4a335e198d6ef2611996e4a4f502bf08926a",
+      "name": "Q-Link descriptor complete owned callable assignment and release",
+      "old_address": "0x14dd398",
+      "baseline_310112": "0x163fb68"
+    },
+    {
+      "address": "0x1662bf8",
+      "length": 72,
+      "sha256": "af5933918b62e4511cfd6a1210d41087df613310daeeb0220849a3b9fc9bd578",
+      "name": "Q-Link provider actual value feedback after command hook",
+      "old_address": "0x14e0414",
+      "baseline_310112": "0x1642be8"
+    },
+    {
+      "address": "0x1669234",
+      "length": 80,
+      "sha256": "d26a5a8bafd99440de267de69b6024b60644a7a44dd8056d02cf9a01b68f4526",
+      "name": "Q-Link label publication",
+      "old_address": "0x14e6768",
+      "baseline_310112": "0x1649224"
+    },
+    {
+      "address": "0x9a7000",
+      "length": 80,
+      "sha256": "51a31927068d6c9dd27045992fa785447d52ef9ad275e2028128af87102d88ab",
+      "name": "native String construction",
+      "old_address": "0x961120",
+      "baseline_310112": "0x98fe98"
+    },
+    {
+      "address": "0x96bb98",
+      "length": 64,
+      "sha256": "5eef13e1a2ea9be434c06b4dfd7426b4930256fc074a8032c22addc5b1dd1c19",
+      "name": "native String retained copy",
+      "old_address": "0x925c88",
+      "baseline_310112": "0x954a30"
+    },
+    {
+      "address": "0x957d28",
+      "length": 64,
+      "sha256": "04db08e532747ce2d626b1b6781a6e3127f8604c0cd17f8ab6db826ecc6e510e",
+      "name": "native String destruction",
+      "old_address": "0x911f58",
+      "baseline_310112": "0x940bc0"
+    },
+    {
+      "address": "0xc0881c",
+      "length": 644,
+      "sha256": "88e290be93d3a46dcce597ec7c1889295b44165bd0b0fc31e40c32fdbc629121",
+      "name": "MouseEvent source construction for image contacts",
+      "old_address": "0xbc2a6c",
+      "baseline_310112": "0xbf16b4"
+    },
+    {
+      "address": "0xc153c0",
+      "length": 584,
+      "sha256": "f6d48b87d37109292a7870b34842f08aa84131aa9a6a903520e5415aa84ec34e",
+      "name": "MouseInputSource index and type for image contacts",
+      "old_address": "0xbcf610",
+      "baseline_310112": "0xbfe258"
+    },
+    {
+      "address": "0x185df54",
+      "length": 184,
+      "sha256": "834ae85b3c0f6f506cbea2ce0e25f7d9e48f3d3209478c4972e49d4c50888eac",
+      "name": "stock text session constructor",
+      "old_address": "0x1aef8e4",
+      "baseline_310112": "0x182af0c"
+    },
+    {
+      "address": "0x185e29c",
+      "length": 864,
+      "sha256": "69316c210bc23b1297649ea26998840938931199c4e4106327a34e6184547ff4",
+      "name": "stock text session copy and open",
+      "old_address": "0x1aefc2c",
+      "baseline_310112": "0x182b254"
+    },
+    {
+      "address": "0x185e604",
+      "length": 496,
+      "sha256": "2542f499cd8d7036ae2bab01681cb2368a9009fee5bf4504d88cbb86c0b19f9c",
+      "name": "stock text active-session change and close",
+      "old_address": "0x1aeff94",
+      "baseline_310112": "0x182b5bc"
+    },
+    {
+      "address": "0x39a9040",
+      "length": 168,
+      "sha256": "30b246c8842168aa3e7eafe2eeab61b52a7a628862745733ed13f1e5cde6be2f",
+      "name": "stock terminal text callbacks",
+      "old_address": "0x35d8078",
+      "baseline_310112": "0x38f1520"
+    },
+    {
+      "address": "0x96bc68",
+      "length": 176,
+      "sha256": "fb4ced61e4c352bacc17a34afef8b1a36cc08d731223f27fe4afcb1f51f4dc80",
+      "name": "stock String assignment for keyboard session",
+      "old_address": "0x925d58",
+      "baseline_310112": "0x954b00"
+    },
+    {
+      "address": "0x97943c",
+      "length": 12,
+      "sha256": "233df71df779d3345a7ab19d42b1cbe9ea7a93fc7a3d39ca6eb67d424cd03382",
+      "name": "stock String UTF-8 borrow for keyboard result",
+      "old_address": "0x93352c",
+      "baseline_310112": "0x9622d4"
+    },
+    {
+      "address": "0x3d03f78",
+      "length": 1480,
+      "sha256": "745c5b130fd521242ead0d6de1bf18c8df527228e5b40828d425d57951aa3374",
+      "name": "TouchProgramEditPage activation and selected Program",
+      "old_address": "0x3917070",
+      "baseline_310112": "0x3c4bec8"
+    },
+    {
+      "address": "0x3d01e68",
+      "length": 144,
+      "sha256": "09dd19910c6ca1827f0b80eaf5fbc4cc0b018a9d9bd57c137f619341a0460b45",
+      "name": "TouchProgramEditPage selected Program field",
+      "old_address": "0x3914f68",
+      "baseline_310112": "0x3c49db8"
+    },
+    {
+      "address": "0x3d02448",
+      "length": 484,
+      "sha256": "c9f59cf86ce1eb675c1742e0f1ada8fa2f708c05108a269e8b51631bc8dfcb8d",
+      "name": "TouchProgramEditPage destruction before children",
+      "old_address": "0x3915548",
+      "baseline_310112": "0x3c4a398"
+    },
+    {
+      "address": "0x399fdb0",
+      "length": 160,
+      "sha256": "f268b3f0cc245c714ee8af1223632aab37dd7a0cc0340fe2cb30f9eb343f171d",
+      "name": "Instrument Edit paint surrounds only the native Q-Link outline",
+      "old_address": "0x35cede8",
+      "baseline_310112": "0x38e8290"
+    },
+    {
+      "address": "0x3546b24",
+      "length": 8,
+      "sha256": "3e63fd86284d4f366713766768bffb3b9de240a29f16077d59fb8833734eb877",
+      "name": "Instrument Edit before/after paint hooks are no-ops",
+      "old_address": "0x31bb884",
+      "baseline_310112": "0x3499804"
+    },
+    {
+      "address": "0x3d8d9a0",
+      "length": 1584,
+      "sha256": "2799d1468acf2b04acf595b9f73205dc30b2b7d99aeeb414005d77a5f9006440",
+      "name": "Plugin tabset owner transition before retirement",
+      "old_address": "0x39a0e10",
+      "baseline_310112": "0x3cd55b0"
+    },
+    {
+      "address": "0x9129f0",
+      "length": 8,
+      "sha256": "3c45e210f31d85fe4b3fee33786a1bfb974392cfb3ffcdae3ea8f875e62d6287",
+      "name": "VST platform data returns exact AEffect",
+      "old_address": "0x8ca97c",
+      "baseline_310112": "0x8fb888"
+    },
+    {
+      "address": "0x3a23690",
+      "length": 1688,
+      "sha256": "b5b3952ea4edbeabcb6d91a09a233deea03ecf4bf3ccdc0888731ad1cfc552a3",
+      "name": "Insert overlay activation and current session",
+      "old_address": "0x36518e0",
+      "baseline_310112": "0x396bb20"
+    },
+    {
+      "address": "0x3a23d28",
+      "length": 1704,
+      "sha256": "7ebbd29f9f78e5aed240f9709b85b3bd405c15ff3d38a4ea3b5eb6b5dfda8a61",
+      "name": "Insert overlay destruction before children",
+      "old_address": "0x3651f78",
+      "baseline_310112": "0x396c1b8"
+    },
+    {
+      "address": "0x3a232cc",
+      "length": 964,
+      "sha256": "7e0229f3685570e2e6d7cf444b021523609f83257cce6b677dfc8f3974c76652",
+      "name": "Insert overlay session transition before retirement",
+      "old_address": "0x365151c",
+      "baseline_310112": "0x396b75c"
+    },
+    {
+      "address": "0x3a35b88",
+      "length": 908,
+      "sha256": "19736fafdbbfbe7e16014e1faf93d236d3e3d730b381f27eab137d5f7f5a4efc",
+      "name": "Insert overlay content parent and header layout",
+      "old_address": "0x3663da0",
+      "baseline_310112": "0x397dfe0"
+    },
+    {
+      "address": "0x3a1db94",
+      "length": 8,
+      "sha256": "215e5f67f277cf64032ab1e89c0c971364d760e27fe2a94e4dfe31dd22b5abe1",
+      "name": "Insert overlay stock close request",
+      "old_address": "0x364bde8",
+      "baseline_310112": "0x3966028"
+    },
+    {
+      "address": "0x3a1de48",
+      "length": 536,
+      "sha256": "06c2a7aae1352cd119d98a01d8a225845e9cb57a58a9b414778b26398d63844d",
+      "name": "Insert overlay Q-Link paint over children",
+      "old_address": "0x364c09c",
+      "baseline_310112": "0x39662dc"
+    },
+    {
+      "address": "0x3aaeee8",
+      "length": 12,
+      "sha256": "f48cfe811ce322eaad2db6a8f5d94e8772051119bc78c37e27ade9a39adfdc5a",
+      "name": "Insert overlay close signal veneer",
+      "old_address": "0x37fa614",
+      "baseline_310112": "0x3c0b3c4"
+    },
+    {
+      "address": "0xf0bbc8",
+      "length": 436,
+      "sha256": "702171b11b231a8d9d4c148cf949e0328fa26288adfe94279dc3848962fc5ab9",
+      "name": "Insert overlay close signal dispatch",
+      "old_address": "0xe977bc",
+      "baseline_310112": "0xef52c8"
+    },
+    {
+      "address": "0x1f0927c",
+      "length": 104,
+      "sha256": "1e0ed470f31c53f128cd440b313c21b2c2ee037d31ade354fcdec623cfa7634b",
+      "name": "EditEffectSession owner and selected insert",
+      "old_address": "0x1a47a70",
+      "baseline_310112": "0x1ebd1e8"
+    },
+    {
+      "address": "0x2862e1c",
+      "length": 96,
+      "sha256": "9249abeb81499e72bbf3304582c5fe991cec488be5499250cabc1985fbbc2232",
+      "name": "Insert UI and audio vectors",
+      "old_address": "0x235d10c",
+      "baseline_310112": "0x27d2814"
+    }
+  ],
+  "sites": [
+    {
+      "address": "0x3d03f80",
+      "bytes": "f0426de1f860cde1",
+      "name": "Instrument Edit activation",
+      "old_address": "0x3917078",
+      "baseline_310112": "0x3c4bed0"
+    },
+    {
+      "address": "0x3d0244c",
+      "bytes": "f0416de1385190e5",
+      "name": "Instrument Edit before destruction",
+      "old_address": "0x391554c",
+      "baseline_310112": "0x3c4a39c"
+    },
+    {
+      "address": "0x3d8d9a0",
+      "bytes": "f4426de1f860cde1",
+      "name": "Plugin tabset before owner transition",
+      "old_address": "0x39a0e10",
+      "baseline_310112": "0x3cd55b0"
+    },
+    {
+      "address": "0x3a23698",
+      "bytes": "f0426de1f860cde1",
+      "name": "Insert editor activation",
+      "old_address": "0x36518e8",
+      "baseline_310112": "0x396bb28"
+    },
+    {
+      "address": "0x3a23d2c",
+      "bytes": "f4426de10050a0e1",
+      "name": "Insert editor before destruction",
+      "old_address": "0x3651f7c",
+      "baseline_310112": "0x396c1bc"
+    },
+    {
+      "address": "0x3a232cc",
+      "bytes": "f4426de1003091e5",
+      "name": "Insert editor before session transition",
+      "old_address": "0x365151c",
+      "baseline_310112": "0x396b75c"
+    }
+  ],
+  "pointers": [
+    {
+      "slot": "0x6fa683c",
+      "target": "0x1940ff4",
+      "name": "FX Screen Q-Link input",
+      "old_slot": "0x68e6d08",
+      "typeinfo": "",
+      "baseline_310112": "0x6e62c8c"
+    },
+    {
+      "slot": "0x6fa6844",
+      "target": "0x19410fc",
+      "name": "FX Screen Q-Link activity",
+      "old_slot": "0x68e6d10",
+      "typeinfo": "",
+      "baseline_310112": "0x6e62c94"
+    },
+    {
+      "slot": "0x6fa7098",
+      "target": "0x1973464",
+      "name": "Program Screen Q-Link input",
+      "old_slot": "0x68e76c8",
+      "typeinfo": "",
+      "baseline_310112": "0x6e634e8"
+    },
+    {
+      "slot": "0x6fa70a0",
+      "target": "0x1973194",
+      "name": "Program Screen Q-Link activity",
+      "old_slot": "0x68e76d0",
+      "typeinfo": "",
+      "baseline_310112": "0x6e634f0"
+    },
+    {
+      "slot": "0x7097980",
+      "target": "0x7097aac",
+      "name": "Instrument Edit page typeinfo",
+      "old_slot": "0x69eeae0",
+      "typeinfo": "20TouchProgramEditPage",
+      "baseline_310112": "0x6f529a8"
+    },
+    {
+      "slot": "0x70979a4",
+      "target": "0x3546b24",
+      "name": "Instrument Edit before-paint no-op",
+      "old_slot": "0x69eeb04",
+      "typeinfo": "",
+      "baseline_310112": "0x6f529cc"
+    },
+    {
+      "slot": "0x70979a8",
+      "target": "0x3546b28",
+      "name": "Instrument Edit after-paint no-op",
+      "old_slot": "0x69eeb08",
+      "typeinfo": "",
+      "baseline_310112": "0x6f529d0"
+    },
+    {
+      "slot": "0x70979d0",
+      "target": "0x7097aac",
+      "name": "Instrument Edit Component typeinfo",
+      "old_slot": "0x69eeb30",
+      "typeinfo": "20TouchProgramEditPage",
+      "baseline_310112": "0x6f529f8"
+    },
+    {
+      "slot": "0x7097a3c",
+      "target": "0x399fdb0",
+      "name": "Instrument Edit Component paint",
+      "old_slot": "0x69eeb9c",
+      "typeinfo": "",
+      "baseline_310112": "0x6f52a64"
+    },
+    {
+      "slot": "0x7097a88",
+      "target": "0x7097aac",
+      "name": "Instrument Edit Component table end",
+      "old_slot": "0x69eebe8",
+      "typeinfo": "20TouchProgramEditPage",
+      "baseline_310112": "0x6f52ab0"
+    },
+    {
+      "slot": "0x6fe4998",
+      "target": "0x6fe4d5c",
+      "name": "PluginProgram typeinfo",
+      "old_slot": "0x6932a44",
+      "typeinfo": "13PluginProgram",
+      "baseline_310112": "0x6ea0484"
+    },
+    {
+      "slot": "0x6f23320",
+      "target": "0x9129f0",
+      "name": "VST platform data method",
+      "old_slot": "0x68899ac",
+      "typeinfo": "",
+      "baseline_310112": "0x6de0410"
+    },
+    {
+      "slot": "0x7071b4c",
+      "target": "0x7071d20",
+      "name": "Insert editor overlay typeinfo",
+      "old_slot": "0x69c9f20",
+      "typeinfo": "28TouchInsertEffectEditOverlay",
+      "baseline_310112": "0x6f2cb74"
+    },
+    {
+      "slot": "0x7071bc0",
+      "target": "0x7071d20",
+      "name": "Insert overlay Component typeinfo",
+      "old_slot": "0x69c9f94",
+      "typeinfo": "28TouchInsertEffectEditOverlay",
+      "baseline_310112": "0x6f2cbe8"
+    },
+    {
+      "slot": "0x7071c30",
+      "target": "0x3a1de48",
+      "name": "Insert overlay paintOverChildren",
+      "old_slot": "0x69ca004",
+      "typeinfo": "",
+      "baseline_310112": "0x6f2cc58"
+    },
+    {
+      "slot": "0x7071c78",
+      "target": "0x7071d20",
+      "name": "Insert overlay Component table end",
+      "old_slot": "0x69ca04c",
+      "typeinfo": "28TouchInsertEffectEditOverlay",
+      "baseline_310112": "0x6f2cca0"
+    },
+    {
+      "slot": "0x7072998",
+      "target": "0x707294c",
+      "name": "Insert editor content typeinfo",
+      "old_slot": "0x69cad6c",
+      "typeinfo": "N12TouchOverlay13ContentHolderE",
+      "baseline_310112": "0x6f2d9c0"
+    },
+    {
+      "slot": "0x6f3bbc4",
+      "target": "0x6fb77ec",
+      "name": "EditEffectSession typeinfo",
+      "old_slot": "0x689e670",
+      "typeinfo": "17EditEffectSession",
+      "baseline_310112": "0x6df8c44"
+    },
+    {
+      "slot": "0x6f498ec",
+      "target": "0x6fe0fb0",
+      "name": "Insert owner typeinfo",
+      "old_slot": "0x68ac36c",
+      "typeinfo": "7Inserts",
+      "baseline_310112": "0x6e06404"
+    },
+    {
+      "slot": "0x7071bac",
+      "target": "0x3a1db94",
+      "name": "Insert overlay close request method",
+      "old_slot": "0x69c9f80",
+      "typeinfo": "",
+      "baseline_310112": "0x6f2cbd4"
+    }
+  ]
+}

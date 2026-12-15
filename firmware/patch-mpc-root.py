@@ -19,9 +19,11 @@ profiles.add_argument('--mpc-3.10', dest='mpc_310', action='store_true',
                     help='explicit MPC 3.10 / CE 0.4.5 data slots; no runtime payload qualification')
 profiles.add_argument('--mpc-3.10.1.12', dest='mpc_310112', action='store_true',
                     help='exact MPC 3.10.1.12 data slots; no runtime payload qualification')
+profiles.add_argument('--mpc-3.11.0.12', dest='mpc_311012', action='store_true',
+                    help='exact MPC 3.11.0.12 data slots; no runtime payload qualification')
 args = parser.parse_args()
 rootfs, executable, expectation = args.rootfs, args.executable, args.expectation
-profile = '3.10.1.12' if args.mpc_310112 else '3.10' if args.mpc_310 else None
+profile = '3.11.0.12' if args.mpc_311012 else '3.10.1.12' if args.mpc_310112 else '3.10' if args.mpc_310 else None
 spec = json.loads((repo / 'firmware' / ('mpc-ce-' + profile + '.json' if profile else 'mpc-ce.json')).read_text())
 slots = spec["slots"]
 

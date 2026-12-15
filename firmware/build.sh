@@ -13,22 +13,26 @@ case "$firmware_version" in
  3.10.1.12) stock_image=/inputs/MPC-3.10.1-Gen1-update.img; firmware_option=--mpc-3.10.1.12
    : "${MPC_CE_EXECUTABLE:?3.10.1.12 requires its explicit composed CE executable}"
    : "${MPC_IMAGE_OUTPUT:?3.10.1.12 requires its explicit output image path}";;
+ 3.11.0.12) stock_image=/inputs/MPC-3.11.0-Gen1-update.img; firmware_option=--mpc-3.11.0.12
+   : "${MPC_CE_EXECUTABLE:?3.11.0.12 requires its explicit composed CE executable}"
+   : "${MPC_IMAGE_OUTPUT:?3.11.0.12 requires its explicit output image path}";;
  *) echo 'Unsupported firmware version' >&2; exit 2;;
 esac
 work=${MPC_IMAGE_WORK:-build}
 verification=${MPC_IMAGE_VERIFICATION:-artifacts/image-verification.json}
 profile=${MPC_IMAGE_PROFILE:-release}
 case "$profile" in release) verify_option=;; prerelease) verify_option=--prerelease;; *) exit 2;; esac
-if [ "$firmware_version" = 3.10.1.12 ]; then
- [ "$profile" = prerelease ] || { echo '3.10.1.12 requires the complete candidate payload' >&2; exit 2; }
+if [ "$firmware_version" = 3.10.1.12 ] || [ "$firmware_version" = 3.11.0.12 ]; then
+ [ "$profile" = prerelease ] || { echo "$firmware_version requires the complete candidate payload" >&2; exit 2; }
  # Check the payload before decoding or modifying any root image. Matching
  # metadata alone cannot qualify an observer built for the older executable.
- python3 - <<'PY_PROFILE'
-import json,pathlib
+ python3 - "$firmware_version" <<'PY_PROFILE'
+import json,pathlib,sys
+selected=sys.argv[1]
 payload=pathlib.Path('/payload')
-identity=json.loads(pathlib.Path('firmware/mpc-ce-3.10.1.12.json').read_text())
+identity=json.loads(pathlib.Path(f'firmware/mpc-ce-{selected}.json').read_text())
 metadata=json.loads((payload/'BUILD.json').read_text())
-assert metadata['firmware']=='3.10.1.12 Gen1', 'payload firmware differs from selected image'
+assert metadata['firmware']==selected+' Gen1', 'payload firmware differs from selected image'
 observer=(payload/'command-observer.so').read_bytes()
 assert identity['output_sha256'].encode()+b'\0' in observer, 'observer does not admit the selected CE executable'
 assert all(b'\0'+api+b'\0' in observer for api in (b'mpclearn_pd_hosted_api',b'mpclearn_cardinal_touch_api')), 'candidate observer lacks Pd/Cardinal editors'

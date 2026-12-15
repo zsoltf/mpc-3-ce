@@ -147,7 +147,7 @@ static uint32_t load_output;
 #endif
 /* Separate from epoch: native Project/pool clears advance it during creation. */
 static struct {_Atomic uint32_t token;uint32_t sp,lr,root,project,pool,project_owner,creator,selector;} creating;
-#ifdef MODEL_FIRMWARE_310112
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
 static uint32_t startup_blank_pages(uint32_t engine){
  uint32_t pages=word(engine+MODEL_ROOT_PAGES);
  if(!typed(pages,MODEL_ENGINE_MODE_VPTR))return 0;
@@ -160,7 +160,7 @@ static int create_source(Context *c,unsigned site){
  if(site==M_CREATE_READY)return atomic_load_explicit(&creating.token,memory_order_acquire)==token();
  uint32_t lr=c->lr-observer_image_bias;
  if(lr!=MODEL_CREATE_LR1&&lr!=MODEL_CREATE_LR2&&lr!=MODEL_CREATE_LR3)return 0;
-#ifdef MODEL_FIRMWARE_310112
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
  /* Automatic blank creation is a first-project source on the UI owner.
   * The native startup can also leave Select Project open. */
  if(!c->r[1])return token()==atomic_load_explicit(&mirror_state->channel.owner_token,memory_order_acquire)&&
@@ -299,7 +299,7 @@ static void topology(Context *c,unsigned site){
    word(root+MODEL_ROOT_CREATOR)==creating.creator;
   atomic_store(&creating.token,0);
   if(!same){mirror_stop(MV_LIFETIME);goto out;}
-#ifdef MODEL_FIRMWARE_310112
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
   if(!creating.selector){
    uint32_t pages=startup_blank_pages(root);
    /* r5 retains the page the native creator requested before returning. */

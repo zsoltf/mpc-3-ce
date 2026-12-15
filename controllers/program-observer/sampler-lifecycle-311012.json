@@ -1,0 +1,336 @@
+{
+  "constants": {
+    "SAMPLER_FEATURE": 1,
+    "SAMPLER_ENGINE_MODE_VPTR": 116611452,
+    "SAMPLER_ACTION_MANAGER": 18847044,
+    "SAMPLER_ACTION_INVOKER": 18862388
+  },
+  "functions": [
+    {
+      "start": "0x1011480",
+      "length": 104,
+      "sha256": "7d0e383d70e9f6a807022386e71b75171476bbabe402e7d0163b49c608606268"
+    },
+    {
+      "start": "0x1014e20",
+      "length": 49680,
+      "sha256": "635fd2ecc39ac9d1c5113be2064d8f9a65c87d7d0c6ab24251b52b25a96a25e6"
+    },
+    {
+      "start": "0x11bb51c",
+      "length": 20,
+      "sha256": "0ae170425f15aaa128dff3b2026fdb37f9634509a715101926c128271affdbc7"
+    },
+    {
+      "start": "0x11efc58",
+      "length": 64,
+      "sha256": "2a0218eedd4091fcd595797b33e062325f474473611f7a9d14dc314937060919"
+    },
+    {
+      "start": "0x11f68dc",
+      "length": 372,
+      "sha256": "836549d5e44dd62891994e1aded45242212e39d20c758f61dce94137dcf37b18"
+    },
+    {
+      "start": "0x11f6b44",
+      "length": 3936,
+      "sha256": "621d4a17df55bba8cf8f113134d06f74aa2cb520d1955ac7b534a1a08062d388"
+    },
+    {
+      "start": "0x11f7aa4",
+      "length": 12,
+      "sha256": "fc62f5343b2c40549db426c7e8d3b16f27d955fb8263a1f4340cb6207b6aee9d"
+    },
+    {
+      "start": "0x11f7ab0",
+      "length": 1296,
+      "sha256": "248bcecc9d2a02a4257638f0a42ea0dc2b7c6be7babe66cef7564627afec2167"
+    },
+    {
+      "start": "0x11f7fc0",
+      "length": 292,
+      "sha256": "c1524ebfcfb6b940bfe645a29084edbc145480eb26578e8f0862880ff9b9f6ce"
+    },
+    {
+      "start": "0x11f80e4",
+      "length": 404,
+      "sha256": "8ecf1870f0f02b5967011f1e40d3f16fcc5557e75efd28cb39e6f09004c11ce2"
+    },
+    {
+      "start": "0x11f8ab0",
+      "length": 728,
+      "sha256": "4330d0b76b3f12286b9c46bb1bf2ad6434d37bc765e63912f71dd0e7db47b53a"
+    },
+    {
+      "start": "0x11f9328",
+      "length": 144,
+      "sha256": "7d2c0c23a816f2c2740b602171421325b1ce22f07963528a2a7e5472d4105b4a"
+    },
+    {
+      "start": "0x11f9544",
+      "length": 172,
+      "sha256": "da52bed88594c4360d8100e880f58edacf71c9aa8f53acfa24a4c529ae6b9542"
+    },
+    {
+      "start": "0x11fa764",
+      "length": 1660,
+      "sha256": "fe88a7782e79c30895adbbf445d87ad31ce02d082f507bb7b70527251c795d14"
+    },
+    {
+      "start": "0x11faec8",
+      "length": 2408,
+      "sha256": "c66d128416f8e44a8b1a1f67db32b8cf8e9579f8fef0b0f13294e303cf50b5e9"
+    },
+    {
+      "start": "0x11fb830",
+      "length": 12,
+      "sha256": "a5379e3245452304d2fa78d8d18a3a5f1d54d64293c76fb06d08d4672e7eb1f2"
+    },
+    {
+      "start": "0x11fb964",
+      "length": 408,
+      "sha256": "9ee47c7e9341706c65cb9e3a4331197ad1cb206301577fa8b69ceb6ef80dd27f"
+    },
+    {
+      "start": "0x11fbafc",
+      "length": 184,
+      "sha256": "b8b46f7bc5f6668fed66850a1054957cb4cbf37bcea77bc15eae3b9136f5d53b"
+    },
+    {
+      "start": "0x11fce08",
+      "length": 812,
+      "sha256": "1689392c10febc4134300393928ce023c0f38ba4c77d9e78539ace2b4b935917"
+    },
+    {
+      "start": "0x13e03a4",
+      "length": 284,
+      "sha256": "225f45cd30fbefc20631c8ef4662385060377221734ac4be7eb519d3b2dad9e3"
+    },
+    {
+      "start": "0x168c558",
+      "length": 1252,
+      "sha256": "89841e894c4b316dbdd87b35205d8df75c00880105402d2e285e6642e758321f"
+    },
+    {
+      "start": "0x168ca3c",
+      "length": 1732,
+      "sha256": "9f99ae6249560f707c37ef289c823eb927b660fa155c64c1ac97ef56c89d0547"
+    },
+    {
+      "start": "0x185a224",
+      "length": 104,
+      "sha256": "540449034ba9d5ba47ecdc365039fa1b1acd80a87b45eca7059215c7e69007ae"
+    },
+    {
+      "start": "0x185a28c",
+      "length": 556,
+      "sha256": "396f5ac6da4dde31c3daf70e81f37d344464d9c7a46ac27075b507f56f42e7d4"
+    },
+    {
+      "start": "0x185a560",
+      "length": 176,
+      "sha256": "5341405f98340c0a483033b870c26968f494b865e96299066c5d72fa9b81bf88"
+    },
+    {
+      "start": "0x1f60bfc",
+      "length": 996,
+      "sha256": "5586f4373bacf4e3a188ce95090886f2da08b89f12c59f61bbe5a2b6baac34b0"
+    },
+    {
+      "start": "0x1f60fe0",
+      "length": 2176,
+      "sha256": "cf3d0ed4b93a4c43370ce92291638cefb0e0d9262142c591d496f18d793e38b3"
+    },
+    {
+      "start": "0x1f638e8",
+      "length": 1076,
+      "sha256": "049cd5ee6ddb712bf3b3c94c87023a94ec5f912ba1f076b6e82ac4b39b3b94ba"
+    },
+    {
+      "start": "0x1f63d1c",
+      "length": 776,
+      "sha256": "0ca9351a6ac32caf4843969f0f6d9e252952ba0f51520449f15ff3d6282f76f5"
+    },
+    {
+      "start": "0x1f64c5c",
+      "length": 560,
+      "sha256": "2e1d9688d2d78ce91fd71a25c4f6f47e173fbacacb567fe48e567db73b4ba760"
+    },
+    {
+      "start": "0x1f652d8",
+      "length": 532,
+      "sha256": "4725cbc701266a5bc0c394f97aa714e51e108c895c170b9b3402f4d5b9c7851f"
+    },
+    {
+      "start": "0x22d93ac",
+      "length": 5228,
+      "sha256": "0957365537ff874cce11f5e6fc08b29b3885d169caf5dcfe2c39cff7982f8b09"
+    },
+    {
+      "start": "0x11fd134",
+      "length": 1156,
+      "sha256": "daaf32b2feae23131323bcd0b067881be612f751105e368106858e73281b7075"
+    }
+  ],
+  "sites": [
+    {
+      "id": 340,
+      "name": "sampler-ui-enter-no-pc-alternative",
+      "old": "0x11d2274",
+      "address": "0x11fb96c",
+      "bytes": "fc416de10040a0e1",
+      "unwind": [
+        "0x11fb964",
+        "0x11fbafc"
+      ],
+      "after": false
+    },
+    {
+      "id": 341,
+      "name": "sampler-ui-exit",
+      "old": "0x11d2404",
+      "address": "0x11fbafc",
+      "bytes": "f0416de10c5080e2",
+      "unwind": [
+        "0x11fbafc",
+        "0x11fbbb4"
+      ],
+      "after": false
+    },
+    {
+      "id": 342,
+      "name": "backend-enable-callback-return",
+      "old": "0x11cfc6c",
+      "address": "0x11f9364",
+      "bytes": "00409de504d08de2",
+      "unwind": [
+        "0x11f9328",
+        "0x11f93b8"
+      ],
+      "after": false
+    },
+    {
+      "id": 343,
+      "name": "backend-disable-callback-return",
+      "old": "0x11cfcb4",
+      "address": "0x11f93ac",
+      "bytes": "00409de504d08de2",
+      "unwind": [
+        "0x11f9328",
+        "0x11f93b8"
+      ],
+      "after": false
+    },
+    {
+      "id": 344,
+      "name": "completion-publish",
+      "old": "0x1efc970",
+      "address": "0x1f60d10",
+      "bytes": "00b096e5148084e2",
+      "unwind": [
+        "0x1f60bfc",
+        "0x1f60fe0"
+      ],
+      "after": false
+    },
+    {
+      "id": 345,
+      "name": "completion-publish-result",
+      "old": "0x1efc9ec",
+      "address": "0x1f60d8c",
+      "bytes": "0040a0e10c309de5",
+      "unwind": [
+        "0x1f60bfc",
+        "0x1f60fe0"
+      ],
+      "after": false
+    },
+    {
+      "id": 346,
+      "name": "completion-ui-settled",
+      "old": "0x1eff604",
+      "address": "0x1f639cc",
+      "bytes": "20d08de2d040cde1",
+      "unwind": [
+        "0x1f638e8",
+        "0x1f63d1c"
+      ],
+      "after": false
+    },
+    {
+      "id": 347,
+      "name": "recording-state-store",
+      "old": "0x1f008f8",
+      "address": "0x1f64cd0",
+      "bytes": "287085e5fc30d5e1",
+      "unwind": [
+        "0x1f64c5c",
+        "0x1f64e8c"
+      ],
+      "after": true
+    },
+    {
+      "id": 348,
+      "name": "sampler-native-birth",
+      "old": "0xff30b4",
+      "address": "0x1018720",
+      "bytes": "205684e5185093e5",
+      "unwind": [
+        "0x1014e20",
+        "0x1021030"
+      ],
+      "after": true
+    },
+    {
+      "id": 349,
+      "name": "deferred-action-enter",
+      "old": "0x11d3718",
+      "address": "0x11fce10",
+      "bytes": "f8416de1f860cde1",
+      "unwind": [
+        "0x11fce08",
+        "0x11fd134"
+      ],
+      "after": false
+    },
+    {
+      "id": 350,
+      "name": "deferred-action-return",
+      "old": "0x11d3788",
+      "address": "0x11fce80",
+      "bytes": "0500a0e130d08de2",
+      "unwind": [
+        "0x11fce08",
+        "0x11fd134"
+      ],
+      "after": false
+    },
+    {
+      "id": 351,
+      "name": "modal-close-enter",
+      "old": "0x165b5e8",
+      "address": "0x168c558",
+      "bytes": "f0426de10050a0e1",
+      "unwind": [
+        "0x168c558",
+        "0x168ca3c"
+      ],
+      "after": false
+    },
+    {
+      "id": 352,
+      "name": "modal-close-return",
+      "old": "0x165b8b4",
+      "address": "0x168c824",
+      "bytes": "0400a0e168d08de2",
+      "unwind": [
+        "0x168c558",
+        "0x168ca3c"
+      ],
+      "after": false
+    }
+  ],
+  "stock_sha256": "d12a66a2f25c52c423c21eb73b71b6ff0054ea54cf1e24e6be3948f16d7f9864",
+  "scope": "Exact MPC 3.11.0.12 sampler coordinates for the existing command owner; native device and audio qualification is separate.",
+  "provenance": "Exact MPC 3.11.0.12 Gen1 paired native owners, callers, callbacks, fields and hook phases. Full range guards and explicit stock/CE pins; device/audio/rendering qualification is separate."
+}

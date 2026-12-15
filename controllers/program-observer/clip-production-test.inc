@@ -7,48 +7,50 @@ static unsigned clip_fixture_scene(uint32_t lanes,unsigned row){(void)lanes;retu
 static unsigned clip_fixture_emit(unsigned kind,uint32_t lanes,unsigned column,unsigned row){(void)lanes;require(clip_fixture_emits<32,"bounded fixture native calls");unsigned *v=clip_fixture_emitted[clip_fixture_emits++];v[0]=kind;v[1]=column;v[2]=row;return 1;}
 #ifdef MODEL_FIRMWARE_310
 /* Independently pinned callback expectations for each admitted firmware. */
-#ifdef MODEL_FIRMWARE_310112
-#define CLIP_TEST_RVA(mpc310,mpc310112) (mpc310112)
+#ifdef MODEL_FIRMWARE_311012
+#define CLIP_TEST_RVA(mpc310,mpc310112,mpc311012) (mpc311012)
+#elif defined(MODEL_FIRMWARE_310112)
+#define CLIP_TEST_RVA(mpc310,mpc310112,mpc311012) (mpc310112)
 #else
-#define CLIP_TEST_RVA(mpc310,mpc310112) (mpc310)
+#define CLIP_TEST_RVA(mpc310,mpc310112,mpc311012) (mpc310)
 #endif
 static uint32_t edit_objects[16][9][0x400/4],edit_present[16][9],edit_payload[16][9],edit_calls,edit_record_checks,edit_recording_column,edit_native_result,edit_audio_type;
 static ClipNativeShared edit_lookup(uint32_t lanes,unsigned column,unsigned row){(void)lanes;return (ClipNativeShared){column<16&&row<9&&edit_present[column][row]?ptr(edit_objects[column][row]):0,0};}
-static unsigned edit_audio(uint32_t address,uint32_t track){require(address==CLIP_TEST_RVA(0x29c9bdcu,0x2a08c44u)&&track==tracks[0].track,"real native audio-compatibility target and track ABI");return edit_audio_type;}
-static unsigned edit_recording(uint32_t address,uint32_t lanes,unsigned column){require(address==CLIP_TEST_RVA(0xe65e4cu,0xe7202cu)&&lanes==word(root+MODEL_ROOT_LANES),"real native recording predicate target/receiver");edit_record_checks++;return column==edit_recording_column;}
+static unsigned edit_audio(uint32_t address,uint32_t track){require(address==CLIP_TEST_RVA(0x29c9bdcu,0x2a08c44u,0x2a98964u)&&track==tracks[0].track,"real native audio-compatibility target and track ABI");return edit_audio_type;}
+static unsigned edit_recording(uint32_t address,uint32_t lanes,unsigned column){require(address==CLIP_TEST_RVA(0xe65e4cu,0xe7202cu,0xe8892cu)&&lanes==word(root+MODEL_ROOT_LANES),"real native recording predicate target/receiver");edit_record_checks++;return column==edit_recording_column;}
 static unsigned edit_call(uint32_t address,uint32_t lanes,unsigned sc,unsigned sr,unsigned dc,unsigned dr){
  require(lanes==word(root+MODEL_ROOT_LANES)&&dr>0&&dr<9,"edit facade exact native lanes and row");edit_calls++;
- if(edit_native_result){require(address==CLIP_TEST_RVA(0x101ca8cu,0x102a7f0u)&&sc==0&&dc==0&&sr==dr,"same-row request reaches exact native CopyRow target and arguments");return edit_native_result;}
- if(address==CLIP_TEST_RVA(0x1019b40u,0x10278a4u)){require(sc<16&&dc<16&&sr>0&&sr<9,"CopyClip real target and full source/destination ABI");edit_present[dc][dr]=edit_present[sc][sr];edit_payload[dc][dr]=edit_payload[sc][sr];}
- else if(address==CLIP_TEST_RVA(0x101ca8cu,0x102a7f0u)){require(sc==0&&dc==0&&sr>0&&sr<9,"CopyRow real dedicated target, row arguments");for(unsigned c=0;c<16;c++){edit_present[c][dr]=edit_present[c][sr];edit_payload[c][dr]=edit_payload[c][sr];}}
- else {require(address==CLIP_TEST_RVA(0x101ded0u,0x102bc34u)&&dc<16,"DeleteClip real native target and destination ABI");edit_present[dc][dr]=0;}
+ if(edit_native_result){require(address==CLIP_TEST_RVA(0x101ca8cu,0x102a7f0u,0x1042c20u)&&sc==0&&dc==0&&sr==dr,"same-row request reaches exact native CopyRow target and arguments");return edit_native_result;}
+ if(address==CLIP_TEST_RVA(0x1019b40u,0x10278a4u,0x103fcd4u)){require(sc<16&&dc<16&&sr>0&&sr<9,"CopyClip real target and full source/destination ABI");edit_present[dc][dr]=edit_present[sc][sr];edit_payload[dc][dr]=edit_payload[sc][sr];}
+ else if(address==CLIP_TEST_RVA(0x101ca8cu,0x102a7f0u,0x1042c20u)){require(sc==0&&dc==0&&sr>0&&sr<9,"CopyRow real dedicated target, row arguments");for(unsigned c=0;c<16;c++){edit_present[c][dr]=edit_present[c][sr];edit_payload[c][dr]=edit_payload[c][sr];}}
+ else {require(address==CLIP_TEST_RVA(0x101ded0u,0x102bc34u,0x1044064u)&&dc<16,"DeleteClip real native target and destination ABI");edit_present[dc][dr]=0;}
  return C_OK;
 }
 static void edit_delete_row(uint32_t address,uint32_t lanes,unsigned row){
- require(address==CLIP_TEST_RVA(0x1020224u,0x102df88u)&&lanes==word(root+MODEL_ROOT_LANES)&&row==2,"DeleteRow uses exact native void facade with lanes and positive model row");edit_calls++;
+ require(address==CLIP_TEST_RVA(0x1020224u,0x102df88u,0x10463b8u)&&lanes==word(root+MODEL_ROOT_LANES)&&row==2,"DeleteRow uses exact native void facade with lanes and positive model row");edit_calls++;
 }
 static unsigned edit_insert_row(uint32_t address,uint32_t lanes,unsigned row,unsigned count){
- require(lanes==word(root+MODEL_ROOT_LANES)&&row==2&&((address==CLIP_TEST_RVA(0x1019a3cu,0x10277a0u)&&count==1)||(address==CLIP_TEST_RVA(0x101a1d0u,0x1027f34u)&&!count)),"InsertRows count1 or InsertAndCapture exact native target/receiver/row ABI");edit_calls++;return edit_native_result;
+ require(lanes==word(root+MODEL_ROOT_LANES)&&row==2&&((address==CLIP_TEST_RVA(0x1019a3cu,0x10277a0u,0x103fbd0u)&&count==1)||(address==CLIP_TEST_RVA(0x101a1d0u,0x1027f34u,0x1040364u)&&!count)),"InsertRows count1 or InsertAndCapture exact native target/receiver/row ABI");edit_calls++;return edit_native_result;
 }
 static void edit_snapshot(uint32_t address,uint32_t receiver,unsigned row){
- require((address==CLIP_TEST_RVA(0x101a820u,0x1028584u)||address==CLIP_TEST_RVA(0x101a840u,0x10285a4u))&&receiver==word(root+MODEL_ROOT_LANES)+0xd0&&row==2,"Snapshot/Clear uses exact native secondary subobject and void row ABI");edit_calls++;
+ require((address==CLIP_TEST_RVA(0x101a820u,0x1028584u,0x10409b4u)||address==CLIP_TEST_RVA(0x101a840u,0x10285a4u,0x10409d4u))&&receiver==word(root+MODEL_ROOT_LANES)+0xd0&&row==2,"Snapshot/Clear uses exact native secondary subobject and void row ABI");edit_calls++;
 }
 static uint64_t edit_expected_loop;
 static unsigned edit_length(uint32_t address,uint32_t sequence,uint32_t track,unsigned row,uint32_t factory,uint32_t manager,uint32_t monitor,uint32_t track_pool,uint32_t clip_pool){
  uint32_t lanes=word(root+MODEL_ROOT_LANES);require(sequence==word(project+0xe4)&&track==tracks[0].track&&row==1&&factory==word(lanes+0x17c)&&clip_pool==word(lanes+0x1c0),"explicit clip length action uses rooted sequence, target Track/row, factory and pool");
- if(address==CLIP_TEST_RVA(0x29d89c4u,0x2a17a2cu))require(manager==word(lanes+0x180)&&monitor==word(lanes+0x1b0)&&!track_pool,"Double with events exact seven-argument native ABI");
- else if(address==CLIP_TEST_RVA(0x29d7b8cu,0x2a16bf4u))require(track_pool==word(project+0xb1c)&&!manager&&!monitor,"native /2 exact six-argument ABI");
- else require(address==CLIP_TEST_RVA(0x29d7874u,0x2a168dcu)&&!manager&&!monitor&&!track_pool,"native 2X exact five-argument ABI");
+ if(address==CLIP_TEST_RVA(0x29d89c4u,0x2a17a2cu,0x2ab42a8u))require(manager==word(lanes+0x180)&&monitor==word(lanes+0x1b0)&&!track_pool,"Double with events exact seven-argument native ABI");
+ else if(address==CLIP_TEST_RVA(0x29d7b8cu,0x2a16bf4u,0x2ab3470u))require(track_pool==word(project+0xb1c)&&!manager&&!monitor,"native /2 exact six-argument ABI");
+ else require(address==CLIP_TEST_RVA(0x29d7874u,0x2a168dcu,0x2ab3158u)&&!manager&&!monitor&&!track_pool,"native 2X exact five-argument ABI");
  edit_calls++;return edit_native_result;
 }
 static void edit_loop_shift(uint32_t address,uint32_t factory,unsigned margin,uint64_t start,uint32_t sequence,uint32_t name,unsigned row){
- require(address==CLIP_TEST_RVA(0x1ab3184u,0x1ace1a0u)&&factory==word(word(root+MODEL_ROOT_LANES)+0x17c)&&margin==2&&start==edit_expected_loop&&sequence==word(project+0xe4)&&name==tracks[0].track+0x468&&row==1,"native SetClipMargin exact64-bit ABI, target name/row and native arrow payload");edit_calls++;
+ require(address==CLIP_TEST_RVA(0x1ab3184u,0x1ace1a0u,0x1b18fc0u)&&factory==word(word(root+MODEL_ROOT_LANES)+0x17c)&&margin==2&&start==edit_expected_loop&&sequence==word(project+0xe4)&&name==tracks[0].track+0x468&&row==1,"native SetClipMargin exact64-bit ABI, target name/row and native arrow payload");edit_calls++;
 }
 static void edit_quantize_midi(uint32_t address,uint32_t program,uint32_t quantiser,uint32_t events,uint32_t manager){
- require(address==CLIP_TEST_RVA(0x1fd35c8u,0x1fef890u)&&program==word(tracks[0].track+0x648)&&quantiser==word(root+MODEL_ROOT_QUANTISER)&&events==ptr(edit_objects[0][1])+0x3b8&&manager==word(word(root+MODEL_ROOT_LANES)+0x180),"native MIDI TC Do It receives chosen clip event list and shared current Quantiser, never selected clip");edit_calls++;
+ require(address==CLIP_TEST_RVA(0x1fd35c8u,0x1fef890u,0x204fcb8u)&&program==word(tracks[0].track+0x648)&&quantiser==word(root+MODEL_ROOT_QUANTISER)&&events==ptr(edit_objects[0][1])+0x3b8&&manager==word(word(root+MODEL_ROOT_LANES)+0x180),"native MIDI TC Do It receives chosen clip event list and shared current Quantiser, never selected clip");edit_calls++;
 }
 static void edit_quantize_audio(uint32_t address,uint32_t quantiser,uint32_t track,const ClipNativeShared *clip,uint32_t tempo,uint32_t manager){
- require(address==CLIP_TEST_RVA(0x1fd3d2cu,0x1fefff4u)&&quantiser==word(root+MODEL_ROOT_QUANTISER)&&track==tracks[0].track&&clip->object==ptr(edit_objects[0][1])&&tempo==word(word(root+MODEL_ROOT_AUDIO)+MODEL_AUDIO_TIME)+0xe8&&manager==word(word(root+MODEL_ROOT_LANES)+0x180),"native audio TC Do It receives retained target Clip and rooted SequencerTempo");edit_calls++;
+ require(address==CLIP_TEST_RVA(0x1fd3d2cu,0x1fefff4u,0x205041cu)&&quantiser==word(root+MODEL_ROOT_QUANTISER)&&track==tracks[0].track&&clip->object==ptr(edit_objects[0][1])&&tempo==word(word(root+MODEL_ROOT_AUDIO)+MODEL_AUDIO_TIME)+0xe8&&manager==word(word(root+MODEL_ROOT_LANES)+0x180),"native audio TC Do It receives retained target Clip and rooted SequencerTempo");edit_calls++;
 }
 static void edit_clip_actions(ClipCopy *snapshot,unsigned now){
  static unsigned char sequence[0x400],quantiser[0x208],division[16],audio[0x400],time[0x200];static uint32_t owners[5];

@@ -99,3 +99,28 @@ func TestPatchVariantSelection(t *testing.T) {
 		})
 	}
 }
+
+// Pin the independent input contract so an accidental profile omission cannot
+// shrink the recipe-selection loop and leave the release untested.
+func TestMPC311Profile(t *testing.T) {
+	previous, previousSize := currentFirmware, rootSize
+	t.Cleanup(func() { currentFirmware, rootSize = previous, previousSize })
+	if err := selectFirmware("f9297e37fe2e29cf067073cf6ffe360010c96adc889afdbf8896a7132e34e685"); err != nil {
+		t.Fatal(err)
+	}
+	if currentFirmware.Name != "3.11.0.12" || rootSize != 455141376 || currentFirmware.Recipes != "resources/311012/" {
+		t.Fatalf("wrong 3.11 profile: %+v", currentFirmware)
+	}
+	for _, variant := range []recipeKind{recipeNoSSH, recipeSSH, recipeDiagnostics} {
+		manifest, _, _, err := loadPatch(variant)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if manifest.OriginalSHA256 != "cb56bc7b4b7663dcfa94e008e3af35755c26a625ecc441734bb14cc21ac71b85" {
+			t.Fatalf("%s recipe does not target exact stock 3.11 root", variant)
+		}
+	}
+	if err := selectFirmware("unknown"); err == nil {
+		t.Fatal("unknown firmware accepted")
+	}
+}

@@ -1,0 +1,326 @@
+{
+  "scope": "Exact 3.11.0.12 Gen1 CE drum-midi-probe native profile; existing hook phases, packet and callback ABI, native note semantics and object ownership retained.",
+  "constants": {},
+  "sites": [
+    {
+      "id": 309,
+      "name": "ROOT",
+      "old": "0x1fe3b48",
+      "address": "0x206029c",
+      "bytes": "0610a0e10400a0e1",
+      "unwind": [
+        "0x205ffc4",
+        "0x20605f8"
+      ],
+      "after": 1
+    },
+    {
+      "id": 310,
+      "name": "ROOT_END",
+      "old": "0x1fe3b54",
+      "address": "0x20602a8",
+      "bytes": "4830dde570b0dde5",
+      "unwind": [
+        "0x205ffc4",
+        "0x20605f8"
+      ],
+      "after": 0
+    },
+    {
+      "id": 311,
+      "name": "MAP",
+      "old": "0x29d2198",
+      "address": "0x2aa0f20",
+      "bytes": "0400a0e1583193e5",
+      "unwind": [
+        "0x2aa0b98",
+        "0x2aa14ec"
+      ],
+      "after": 1
+    },
+    {
+      "id": 312,
+      "name": "MAP_END",
+      "old": "0x29d21a4",
+      "address": "0x2aa0f2c",
+      "bytes": "f030dde5000053e3",
+      "unwind": [
+        "0x2aa0b98",
+        "0x2aa14ec"
+      ],
+      "after": 0
+    },
+    {
+      "id": 313,
+      "name": "SEND",
+      "old": "0x29d2290",
+      "address": "0x2aa1018",
+      "bytes": "0610a0e10c0080e2",
+      "unwind": [
+        "0x2aa0b98",
+        "0x2aa14ec"
+      ],
+      "after": 1
+    },
+    {
+      "id": 314,
+      "name": "SEND_END",
+      "old": "0x29d229c",
+      "address": "0x2aa1024",
+      "bytes": "f030dde5000053e3",
+      "unwind": [
+        "0x2aa0b98",
+        "0x2aa14ec"
+      ],
+      "after": 0
+    },
+    {
+      "id": 315,
+      "name": "ON_BYTES",
+      "old": "0x28ad3e0",
+      "address": "0x297b900",
+      "bytes": "017acded0430dde5",
+      "unwind": [
+        "0x297b870",
+        "0x297ba48"
+      ],
+      "after": 1
+    },
+    {
+      "id": 316,
+      "name": "ON_SINK",
+      "old": "0x28ad448",
+      "address": "0x297b968",
+      "bytes": "128a8ded4c608de5",
+      "unwind": [
+        "0x297b870",
+        "0x297ba48"
+      ],
+      "after": 1
+    },
+    {
+      "id": 317,
+      "name": "OFF_BYTES",
+      "old": "0x28ad59c",
+      "address": "0x297babc",
+      "bytes": "7010efe60700a0e1",
+      "unwind": [
+        "0x297ba48",
+        "0x297bc04"
+      ],
+      "after": 1
+    },
+    {
+      "id": 318,
+      "name": "OFF_SINK",
+      "old": "0x28ad604",
+      "address": "0x297bb24",
+      "bytes": "108a8ded44508de5",
+      "unwind": [
+        "0x297ba48",
+        "0x297bc04"
+      ],
+      "after": 1
+    },
+    {
+      "id": 319,
+      "name": "PENDING",
+      "old": "0x1fe3d80",
+      "address": "0x20604d4",
+      "bytes": "0a10a0e1e60f85e2",
+      "unwind": [
+        "0x205ffc4",
+        "0x20605f8"
+      ],
+      "after": 1
+    },
+    {
+      "id": 320,
+      "name": "DUE",
+      "old": "0x1fe2a18",
+      "address": "0x205f16c",
+      "bytes": "0110a0e34030d0e5",
+      "unwind": [
+        "0x205f068",
+        "0x205f704"
+      ],
+      "after": 0
+    },
+    {
+      "id": 321,
+      "name": "DUE_END",
+      "old": "0x1fe2a4c",
+      "address": "0x205f1a0",
+      "bytes": "987398e59c4398e5",
+      "unwind": [
+        "0x205f068",
+        "0x205f704"
+      ],
+      "after": 0
+    },
+    {
+      "id": 322,
+      "name": "OFF_ROOT",
+      "old": "0x1fe1d9c",
+      "address": "0x205e48c",
+      "bytes": "0520a0e10400a0e1",
+      "unwind": [
+        "0x205e3f4",
+        "0x205e53c"
+      ],
+      "after": 1
+    },
+    {
+      "id": 323,
+      "name": "OFF_END",
+      "old": "0x1fe1da8",
+      "address": "0x205e498",
+      "bytes": "483694e5cc1494e5",
+      "unwind": [
+        "0x205e3f4",
+        "0x205e53c"
+      ],
+      "after": 0
+    },
+    {
+      "id": 325,
+      "name": "DRAIN",
+      "old": "0x1fe30d4",
+      "address": "0x205f828",
+      "bytes": "504093e5481093e5",
+      "unwind": [
+        "0x205f70c",
+        "0x205ffc4"
+      ],
+      "after": 0
+    },
+    {
+      "id": 326,
+      "name": "DRAIN_END",
+      "old": "0x1fe317c",
+      "address": "0x205f8d0",
+      "bytes": "98639ae59c439ae5",
+      "unwind": [
+        "0x205f70c",
+        "0x205ffc4"
+      ],
+      "after": 0
+    },
+    {
+      "id": 327,
+      "name": "CLEANUP",
+      "old": "0x29d2e8c",
+      "address": "0x2aa1c14",
+      "bytes": "41ce80e20cc08ce2",
+      "unwind": [
+        "0x2aa1bd8",
+        "0x2aa204c"
+      ],
+      "after": 1
+    },
+    {
+      "id": 328,
+      "name": "CLEANUP_END",
+      "old": "0x29d3118",
+      "address": "0x2aa1ea0",
+      "bytes": "84d08de2d040cde1",
+      "unwind": [
+        "0x2aa1bd8",
+        "0x2aa204c"
+      ],
+      "after": 0
+    }
+  ],
+  "functions": [
+    {
+      "start": "0x205ffc4",
+      "length": 1588,
+      "sha256": "0f5be366231bf7bc8e37a5bf0e09e51792c921dc6106f01ff8113f04697d446d"
+    },
+    {
+      "start": "0x2aa0b98",
+      "length": 2388,
+      "sha256": "f4130ab0f1b724bf23681a50f75df335ecdf7b44dbd11d4d49fb861a5f65571d"
+    },
+    {
+      "start": "0x297b870",
+      "length": 472,
+      "sha256": "8774a10b640b86d634cc619612e6b323fbf78e8104b6cdd68f898be01a5e1499"
+    },
+    {
+      "start": "0x297ba48",
+      "length": 444,
+      "sha256": "4910547023cf67747a7be2f0cd286c68e351bac3df7beb3b7be750cf15e49df0"
+    },
+    {
+      "start": "0x205f068",
+      "length": 1692,
+      "sha256": "fea4c1d68743f429a2dfcd7028a232262d6abf0debadb13e6f17162778903d51"
+    },
+    {
+      "start": "0x205e3f4",
+      "length": 328,
+      "sha256": "29041dc3791a9b40d99b5f2715f878ecda80bbcaf733f3438f3f20e73b315e31"
+    },
+    {
+      "start": "0x292f24c",
+      "length": 708,
+      "sha256": "a711f83b1ef814cf88717d9e8e42d025a2dc7b5614172a8cb56a69b4a9ae6cf8"
+    },
+    {
+      "start": "0x2936488",
+      "length": 1192,
+      "sha256": "2ad3bd24bcb000503ac25098f303b455fb2091f7948bdb846b2a78561af9eca2"
+    },
+    {
+      "start": "0xe70240",
+      "length": 496,
+      "sha256": "c73a78696930b866d4dca4dced517d8d89db319f18b212f9329a71a7445a7f2f"
+    },
+    {
+      "start": "0x2aa14ec",
+      "length": 8,
+      "sha256": "f4e2e21dc38e30435ce63448b4fbd255cc3d01d1377b7be51ef01cb893a38e6b"
+    },
+    {
+      "start": "0x2aa2254",
+      "length": 356,
+      "sha256": "5bf75c58296e2790071f96ccf836db55d2aa66bf803673ae191f03788314044d"
+    },
+    {
+      "start": "0x297c460",
+      "length": 72,
+      "sha256": "750f40504ab5ef05e6d3421bf1b579545159e789d5b8c8e3ea253cbea0c8836a"
+    },
+    {
+      "start": "0x205f70c",
+      "length": 2232,
+      "sha256": "1f198db90f47ca893ae3b612c0b0ce5a9d601593e8d8fe343d57be53908e0dc1"
+    },
+    {
+      "start": "0x2aa1bd8",
+      "length": 1140,
+      "sha256": "935226eb100767bfdabe33e2d6f551ac8e3c8dc42a39becd86ed2d473688c6cc"
+    }
+  ],
+  "words": [
+    {
+      "address": "0x6fe6ddc",
+      "bytes": "2cc2a9023cd1a9020c2907024c20aa02"
+    },
+    {
+      "address": "0x6fe2b5c",
+      "bytes": "1c6d9202b46d9202806eaf01606e9202"
+    },
+    {
+      "address": "0x6fe4284",
+      "bytes": "e0c0970220c59702806eaf013ce29702"
+    },
+    {
+      "address": "0x6fe18dc",
+      "bytes": "9c7d8c02d0888c02b8dd8c02d4518b02"
+    }
+  ],
+  "stock_sha256": "d12a66a2f25c52c423c21eb73b71b6ff0054ea54cf1e24e6be3948f16d7f9864",
+  "provenance": "Exact MPC 3.11.0.12 Gen1 paired native owners, callers, callbacks, fields and hook phases. Full range guards and explicit stock/CE pins; device/audio/rendering qualification is separate."
+}

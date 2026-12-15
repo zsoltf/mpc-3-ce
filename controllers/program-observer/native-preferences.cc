@@ -112,7 +112,7 @@ struct CoreHost { HostAllocate allocate;HostSizedDelete sized_delete;HostSetVisi
 struct PreferencesHost {
  StdStringCtor std_string_ctor;NotImplementedCtor tab_ctor;HostCompleteDestructor tab_dtor;
  TabChild tab_remove;const unsigned char *tab_vtable;
-#ifdef MODEL_FIRMWARE_310112
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
  void (*image_from_memory)(void **,const void *,int);
  void (*release_image_data)(void *);
  const void *speaker_png;
@@ -259,9 +259,27 @@ static void *launcher_second_page(LauncherInstance &instance,int *launcher_bound
  if(*(void**)((unsigned char*)outer+0x0c)!=overlay_parent||!component_bounds_are(outer,0,0,1280,690))return nullptr;
  void *grid=unique_component_child(outer,228,0,1052,690,5);if(!grid)return nullptr;
  void *viewport=unique_component_child(grid,74,0,904,690,1);if(!viewport)return nullptr;
+#ifdef MODEL_FIRMWARE_311012
+ // Native primary index zero belongs to the outer Grid. Index two remains
+ // our second paging page; extra LauncherPages share its content parent.
+ uint32_t *pages=(uint32_t*)((unsigned char*)instance.page+0xdc);
+ if(!pages[0]||pages[1]<pages[0]||pages[1]-pages[0]<24)return nullptr;
+ void *first=*(void**)(uintptr_t)(pages[0]+8),*second=*(void**)(uintptr_t)(pages[0]+16);
+ if(!first||!second)return nullptr;
+ void *content=*(void**)((unsigned char*)second+0x0c);
+ if(!content||*(void**)((unsigned char*)content+0x0c)!=viewport||
+    *(void**)((unsigned char*)first+0x0c)!=content)return nullptr;
+ int content_bounds[4]={};memcpy(content_bounds,(unsigned char*)content+0x10,sizeof(content_bounds));
+ uint32_t children=0;int count=0;
+ if(!component_children(content,&children,&count)||count<2||
+    content_bounds[0]||content_bounds[1]||content_bounds[2]!=904*count||content_bounds[3]!=690||
+    unique_component_child(content,0,0,904,684,40)!=first||
+    unique_component_child(content,904,0,904,684,40)!=second)return nullptr;
+#else
  void *content=unique_component_child(viewport,0,0,1808,690,2);if(!content)return nullptr;
  void *first=unique_component_child(content,0,0,904,684,40);if(!first)return nullptr;
  void *second=unique_component_child(content,904,0,904,684,40);if(!second)return nullptr;
+#endif
  if(!unique_component_child(second,678,136,226,136,0)||!unique_component_child(second,681,142,220,124,2))return nullptr;
  launcher_bounds[0]=681;launcher_bounds[1]=142;launcher_bounds[2]=220;launcher_bounds[3]=124;
  (void)first;return second;
@@ -536,7 +554,7 @@ static void configure_host(uint32_t bias) {
  preferences.tab_dtor=(HostCompleteDestructor)(uintptr_t)(bias+NP_RVA_PREFERENCES_TAB_DTOR);
  preferences.tab_remove=(TabChild)(uintptr_t)(bias+NP_RVA_PREFERENCES_TAB_REMOVE);
  preferences.tab_vtable=(const unsigned char*)(uintptr_t)(bias+NP_RVA_PREFERENCES_TAB_VTABLE);
-#ifdef MODEL_FIRMWARE_310112
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
  preferences.image_from_memory=(decltype(preferences.image_from_memory))(uintptr_t)(bias+NP_RVA_PREFERENCES_IMAGE_FROM_MEMORY);
  preferences.release_image_data=(decltype(preferences.release_image_data))(uintptr_t)(bias+MPC_UI_RVA_IMAGE_RELEASE);
  preferences.speaker_png=(const void*)(uintptr_t)(bias+NP_RVA_PREFERENCES_SPEAKER_PNG);
@@ -607,7 +625,7 @@ static int insert_tab(Context *c) {
   if(!scroll||!stock_parent||stock_parent>0xffffffffu-8u)throw NP_BAD_CONTEXT;
   uint32_t index=frame_word(c,NP_PREFERENCES_FRAME_INDEX);
   const uint32_t frame_floats[]={NP_PREFERENCES_FRAME_FLOATS};
-#ifdef MODEL_FIRMWARE_310112
+#if defined(MODEL_FIRMWARE_310112) || defined(MODEL_FIRMWARE_311012)
   /* The dynamic tab reuses stock's previous Image storage for a callback.
    * Acquire the speaker glyph directly. Both sidebar labels retain copies. */
   struct SidebarImage {
@@ -1595,12 +1613,25 @@ static void launcher_intent(void *owner,uint32_t intent) noexcept {
 static int attach_launcher_entry(Context *c) {
  LauncherInstance *instance=nullptr;uint32_t begin=0,end=0,cap=0;
  for(auto &candidate:launcher_instances)if(candidate.page&&candidate.overlay){
+#ifdef MODEL_FIRMWARE_311012
+  uint32_t *records=(uint32_t*)((unsigned char*)candidate.page+0xdc);
+#else
   uint32_t *records=(uint32_t*)((unsigned char*)candidate.page+0xc8);
+#endif
   uint32_t candidate_begin=records[0],candidate_end=records[1],candidate_cap=records[2];
   if((!candidate_begin&&(candidate_end||candidate_cap))||candidate_begin>candidate_end||candidate_end>candidate_cap||
    ((candidate_begin|candidate_end|candidate_cap)&3)||(candidate_begin&&(((candidate_end-candidate_begin)&7)||((candidate_cap-candidate_begin)&7)||(candidate_end-candidate_begin)/8>64))){failure(NP_LAUNCHER_CONTEXT);return 0;}
+#ifdef MODEL_FIRMWARE_311012
+  uint32_t *secondary=(uint32_t*)((unsigned char*)candidate.page+0xe8);
+  uint32_t sb=secondary[0],se=secondary[1],sc=secondary[2];
+  if((!sb&&(se||sc))||sb>se||se>sc||((sb|se|sc)&3)||
+     (sb&&(((se-sb)&7)||((sc-sb)&7)||(se-sb)/8>64))){failure(NP_LAUNCHER_CONTEXT);return 0;}
+  bool direct_empty=candidate_begin==candidate_end&&c->r[4]==(uint32_t)(uintptr_t)candidate.page;
+  bool completed_populated=candidate_begin!=candidate_end&&c->r[6]==candidate_end&&c->r[4]==se&&c->r[5]==se;
+#else
   bool direct_empty=candidate_begin==candidate_end&&c->r[5]==(uint32_t)(uintptr_t)candidate.page;
   bool completed_populated=candidate_begin!=candidate_end&&c->r[4]==candidate_end&&c->r[5]==candidate_end;
+#endif
   if(!direct_empty&&!completed_populated)continue;
   if(instance){failure(NP_LAUNCHER_CONTEXT);return 0;}
   instance=&candidate;begin=candidate_begin;end=candidate_end;cap=candidate_cap;

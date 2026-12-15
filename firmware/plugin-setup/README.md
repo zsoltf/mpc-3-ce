@@ -4,7 +4,7 @@ Adds Pd Sketch Synth and Cardinal Synth as instruments, and Pd Sketch FX and
 Cardinal FX as insert effects. Cardinal supports GPU panning. Existing
 controller support and Global MIDI Learn remain available.
 
-CE on MPC 3.10.0 and 3.10.1.12 uses the same SD plugin bundle. Keep your
+CE on MPC 3.10.0, 3.10.1.12 and 3.11.0.12 uses the same SD plugin bundle. Keep your
 existing card or use the SD plugin ZIP supplied with your CE release.
 For CE v0.3.0 on MPC 3.9.1,
 use its [matching release](https://github.com/zsoltf/mpc-3-ce/releases/tag/v0.3.0).
@@ -16,7 +16,7 @@ use its [matching release](https://github.com/zsoltf/mpc-3-ce/releases/tag/v0.3.
    Preferences > Info > Update. The plugin ZIP contains no firmware image.
 3. Insert the SD card before starting the MPC and leave it inserted while using
    Pd or Cardinal. Turn the MPC off before replacing the plugin bundle.
-4. On MPC 3.10.1.12, open **Preferences > Enhancements**, turn on the master
+4. On MPC 3.10.1.12 or 3.11.0.12, open **Preferences > Enhancements**, turn on the master
    switch and enable **External Plugin Support**. Then choose Pd Sketch or
    Cardinal in the MPC plugin browser.
 

@@ -4,11 +4,11 @@ import hashlib, json, lzma, pathlib, struct, sys
 OFFICIAL_SHA = '4c0f7797a006313fad206f9513eca8b3823e834c9e0941a6b5f088386cb835d6'
 ROOT_SIZE = 441279488
 
-def decode(path, output=None, reference=None, *, mpc_310=False, mpc_310112=False):
+def decode(path, output=None, reference=None, *, mpc_310=False, mpc_310112=False, mpc_311012=False):
     b = pathlib.Path(path).read_bytes()
-    if mpc_310 and mpc_310112:
+    if sum((mpc_310, mpc_310112, mpc_311012)) > 1:
         raise ValueError('select exactly one firmware profile')
-    profile = '3.10.1.12' if mpc_310112 else '3.10' if mpc_310 else None
+    profile = '3.11.0.12' if mpc_311012 else '3.10.1.12' if mpc_310112 else '3.10' if mpc_310 else None
     pin = json.loads((pathlib.Path(__file__).resolve().parents[1] / ('firmware/mpc-' + profile + '.json')).read_text()) if profile else None
     root_size = pin['rootfs']['size'] if pin else ROOT_SIZE
     # A composed image must name its exact stock reference. Without one this
@@ -70,5 +70,6 @@ if __name__ == '__main__':
     profiles = parser.add_mutually_exclusive_group()
     profiles.add_argument('--mpc-3.10', dest='mpc_310', action='store_true')
     profiles.add_argument('--mpc-3.10.1.12', dest='mpc_310112', action='store_true')
+    profiles.add_argument('--mpc-3.11.0.12', dest='mpc_311012', action='store_true')
     args = parser.parse_args()
-    print(json.dumps(decode(args.image, args.output, args.reference, mpc_310=args.mpc_310, mpc_310112=args.mpc_310112), indent=2))
+    print(json.dumps(decode(args.image, args.output, args.reference, mpc_310=args.mpc_310, mpc_310112=args.mpc_310112, mpc_311012=args.mpc_311012), indent=2))

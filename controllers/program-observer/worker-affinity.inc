@@ -4,7 +4,16 @@
 #include <sched.h>
 /* Az01 vtable, worker-init slot and its thunk, preceding slot, RTTI,
  * and the end of GNU_RELRO for each MPC profile. */
-#if defined(MODEL_FIRMWARE_310112)
+#if defined(MODEL_FIRMWARE_311012)
+#define WORKER_VTABLE 0x06fc7b1cu
+#define WORKER_SLOT 0x06fc7b48u
+#define WORKER_METHOD 0x0236d680u
+#define WORKER_TYPEINFO 0x06fc7b08u
+#define WORKER_NAME 0x05386798u
+#define WORKER_PEER 0x0236d678u
+#define WORKER_BRANCH 0xea00d418u
+#define WORKER_RELRO_END 0x07151000u
+#elif defined(MODEL_FIRMWARE_310112)
 #define WORKER_VTABLE 0x06e837b8u
 #define WORKER_SLOT 0x06e837e4u
 #define WORKER_METHOD 0x022ee7b8u

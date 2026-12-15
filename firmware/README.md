@@ -1,6 +1,7 @@
 # MPC 3 CE firmware
 
-CE v0.4.9 uses MPC 3.10.1.12 Gen1. The browser builder retains CE v0.4.5
+CE v0.5.0 uses MPC 3.11.0.12 Gen1. The browser builder retains CE v0.4.9
+for MPC 3.10.1.12, CE v0.4.5
 for MPC 3.10.0 and CE v0.3.0 for MPC 3.9.1 Gen1. MPC Live II is the tested
 model; other Gen1 models are untested. Gen2 and Force are not supported.
 
@@ -14,12 +15,12 @@ containing Akai's software are not distributed by this repository.
 The CE image adds the controller runtime, Controllers preferences, Global MIDI
 Learn editor, mouse and wheel editing, and integration for the optional Pd and
 Cardinal plugins. The runtime runs from `/usr/share/mpclearn/mcu` and starts
-automatically. See the [release notes](../docs/releases/v0.4.9.md) for features
+automatically. See the [release notes](../docs/releases/v0.5.0.md) for features
 and known limits.
 
 Pd Sketch Synth, Pd Sketch FX, Cardinal Synth and Cardinal FX also need the
 [SD plugin bundle](plugin-setup/README.md). The same v0.4.0 bundle works with
-CE v0.4.5 through v0.4.9. Keep its SD card inserted while using the plugins.
+CE v0.4.5 through v0.5.0. Keep its SD card inserted while using the plugins.
 
 SSH is disabled by default. Selecting your own Ed25519 public key in the
 builder enables root login with that key. Private keys are never needed by
@@ -28,16 +29,15 @@ login is disabled. Do not share a personalized firmware image.
 
 ## Build from source
 
-Follow [Build from source](../docs/BUILDING.md#exact-mpc-310112-input-preparation) for
-MPC 3.10.1.12 extraction, runtime composition and image packaging. That workflow
+Follow [Build from source](../docs/BUILDING.md#exact-mpc-311012-gen1-input-preparation) for
+MPC 3.11.0.12 extraction, runtime composition and image packaging. That workflow
 includes the Pd/Cardinal editors and GPU presenter. Building the
 [browser site](../builder/README.md) uses the checked-in patch recipes and does
 not require rebuilding the runtime.
 
 [release/public-source.json](../release/public-source.json) identifies the
-v0.4.9 runtime, payload checksums and SSH, no-SSH and Debug recipes. Its image
-revision is `v0_4_9`, runtime format is CMD3201/MMV24, and installed Info label is
-`MPC 3 CE 0.4.9`. The runtime's `BUILD.json` records its original build; later
+current runtime, payload checksums and SSH, no-SSH and Debug recipes, together
+with the image revision, protocol format and installed Info label. The runtime's `BUILD.json` records its original build; later
 documentation updates do not change those release bytes. The metadata's
 `public_reproduction` section names the public source commit and inventory
 for reproducing the native host, separately from the original staging record.
@@ -66,7 +66,7 @@ git clone https://github.com/TheKikGen/MPC-LiveXplore.git ../MPC-LiveXplore
 sh firmware/prepare-upstream.sh ../MPC-LiveXplore
 ```
 
-For MPC 3.10.1.12, select `MPCLEARN_FIRMWARE=3.10.1.12` for both
+For MPC 3.11.0.12, select `MPCLEARN_FIRMWARE=3.11.0.12` for both
 `build-310-candidate.sh` and `build-310-recipes.sh`. The default remains 3.10.0.
 The recipe generator also needs a disposable, comment-free Ed25519 public key
 at `inputs/placeholder.pub`: exactly one 81-byte line including its newline.
