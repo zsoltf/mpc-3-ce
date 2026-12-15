@@ -51,5 +51,50 @@
       "patch_sha256": "e4c28ec6c773b599202431d853527e0499fc78c9d719edda40e9a6744e853501",
       "root_sha256": "cb3c596f1ecc99b6c5576cd48d46065827edd37b571d500002e791215fd3975b"
     }
+  },
+  "public_reproduction": {
+    "source_commit": "c2ba382e446abc21e0937f4d04924c2e0dd40183",
+    "source_repository": "https://github.com/zsoltf/mpc-3-ce",
+    "source_inputs": "release/v0.4.9-source-inputs.json",
+    "source_inputs_sha256": "c5f8b5f691618407ab272e57f1a5f3ba9289645601a45464cb429b2f42a536ab",
+    "payload_checksums_sha256": "c0b783f8602ec4cec1f490de8b891f307fe04ccefec59f476b7f3c13dd59ba14",
+    "recomposed_mpc": {
+      "sha256": "05e3df42829f3bea4dd0fec9c7660bd3da5b10bafdf169ad4a1265a73c0d46fb",
+      "bytes": 117887164
+    },
+    "scope": "The ten host files and CE executable were recomposed byte for byte from the public source commit. The nine files in payload_files_reproduced also match the archive; the host session manifest is regenerated during packaging. Other packaged files are identified by payload_checksums, not claimed as outputs of this composition.",
+    "original_build_inventory": {
+      "source_inputs_sha256": "7a514410c928b3f0463820c7d99b8ebb6181949763a4961dbcd6b353e9aa2059",
+      "scope": "Broader private staging inventory recorded by immutable BUILD.json; public reproduction uses the separate allowlisted inventory above."
+    },
+    "recomposed_host_files": {
+      "command-client": "9793ebbdf829ff993b690d9985d6dbddda504e80de558934b9c7445de4538239",
+      "command-observer.so": "822f06b7590fd68649f87efba41974f530028598c3e7c857178d89c63b33877e",
+      "config.h": "c736504873120d0db5dc390405b0da20f2260c6ffbfd4306ad045c42c40e9980",
+      "main-button": "f958fc7d0e1c6efd84526cf14efff86e2073fff49d1416daa059402799b65646",
+      "mcu": "722874162eb616e761731a07134097dfb79827cc75e6983e550ff6d1c792cf0e",
+      "mcu-session.sh": "9bf2ef1d858c0f4f2fbddd583dc1be247867ed153169760efa2554307bf0efef",
+      "mirror-input": "f28628de82ee3f4493e57d7359296bbab4809b90c2b2cd137447376ee4f170dc",
+      "mirror-read": "bac488931a392f63dadedb35f4c6184789cf116a484c2fed9762aea07ff4d6a4",
+      "mpclearn-controls": "fe1ec6f7e4527d45434b5f0d4b7d092989bf57f7eb2986fe76d04fd2f980b110",
+      "session-package.sha256": "78a146eb5b2fd134c70fc863a91a5a2cd0c9a5396fb623396dd0f35888fae27d"
+    },
+    "payload_files_reproduced": [
+      "command-client",
+      "command-observer.so",
+      "config.h",
+      "main-button",
+      "mcu",
+      "mcu-session.sh",
+      "mirror-input",
+      "mirror-read",
+      "mpclearn-controls"
+    ],
+    "packaging_manifest": {
+      "path": "session-package.sha256",
+      "host_sha256": "78a146eb5b2fd134c70fc863a91a5a2cd0c9a5396fb623396dd0f35888fae27d",
+      "payload_sha256": "4b10b0545131f70168c5b91581fe39b8cd6094ed28b450887f6c0e1e0a550cf7",
+      "scope": "Packaging regenerates the session manifest after adding plugin-setup and plugin-bundle.json."
+    }
   }
 }

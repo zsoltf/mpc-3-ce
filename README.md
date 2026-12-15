@@ -47,11 +47,16 @@ https://github.com/user-attachments/assets/d2c28bb4-6c1e-4adf-b646-ca75fded7a5c
   outgoing MIDI notes, including stopping held notes when muted. Unmuting does
   not replay them.
 
-## New in v0.4.4
+## Starting with an empty project
 
-Switching between Standalone and Controller Mode no longer hangs. After
-switching back, CE controls and Pd/Cardinal return without another restart.
-Tools that stop or start MPC, such as plugin installers, now work.
+If you set **New Project Dialog** to **Off**, the X-Touch now connects
+when MPC starts with an empty project. You can leave your template unset.
+
+## Controller Mode
+
+When you switch back to Standalone, CE controls and Pd/Cardinal return
+without another restart. Tools such as plugin installers can stop and
+restart MPC.
 
 ## Install
 

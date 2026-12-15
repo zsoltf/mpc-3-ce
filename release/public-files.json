@@ -533,5 +533,6 @@
   "firmware/v0.4.8-payload.sha256": "firmware/v0.4.8-payload.sha256",
   "release/v0.4.8-source-inputs.json": "release/v0.4.8-source-inputs.json",
   "firmware/v0.4.9-runtime.sha256": "firmware/v0.4.9-runtime.sha256",
-  "firmware/v0.4.9-payload.sha256": "firmware/v0.4.9-payload.sha256"
+  "firmware/v0.4.9-payload.sha256": "firmware/v0.4.9-payload.sha256",
+  "release/v0.4.9-source-inputs.json": "release/v0.4.9-source-inputs.json"
 }
