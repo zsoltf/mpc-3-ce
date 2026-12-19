@@ -6,7 +6,7 @@
   "image_revision": "v0_5_0_mpc311012",
   "native_info_label": "MPC 3 CE 0.5.0",
   "status": "release-candidate",
-  "qualified_hardware": "MPC Live II, standard v0.5.0 browser image with SSH. Boot, installed runtime, Info, X-Touch connection and saved project load checked. New Project, physical transport and listening were checked on the development runtime.",
+  "qualified_hardware": "MPC Live II, standard v0.5.0 browser image with SSH. Boot, installed runtime, Info, saved project load and playback, Menu > New Project, X-Touch transport and fader, Shift+wheel Grid note selection, and USB mouse Grid editing checked.",
   "image_flash_tested": true,
   "debug_image_flash_tested": false,
   "release_artifacts_current_for_source": true,
