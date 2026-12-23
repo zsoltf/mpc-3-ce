@@ -10,6 +10,9 @@ Build your image in your browser from Akai's official update. Nothing is uploade
 [Controller guide](docs/controller-programs.md) ·
 [Release notes](docs/releases/v0.5.0.md)
 
+> [!NOTE]
+> **Using MPC Live III (Gen2) or MPC 3 Desktop?** If you just need Mackie Control (MCU) motorized faders, scribble strips, sends, and transport on stock MPC 3.11 without flashing firmware, check out **[MPC MCU Bridge](https://github.com/zsoltf/mpc-mcu-bridge)**.
+
 https://github.com/user-attachments/assets/d2c28bb4-6c1e-4adf-b646-ca75fded7a5c
 
 ## What it adds
@@ -62,7 +65,7 @@ restart MPC.
 
 CE **v0.5.0 uses MPC 3.11.0.12 Gen1**. The builder retains CE v0.4.9 for MPC 3.10.1.12 and CE v0.4.5 for MPC 3.10.0. The same builder makes CE **v0.3.0 from
 MPC 3.9.1 Gen1**. Tested on MPC Live II; other Gen1 models are untested.
-Gen2 and Force are not supported.
+Gen2 and Force are not supported by CE firmware (for stock MPC 3.11 Mackie Control mixing on Gen2 or macOS Desktop, see [MPC MCU Bridge](https://github.com/zsoltf/mpc-mcu-bridge)).
 
 1. Back up your projects and keep Akai's official update for recovery.
 2. Open the [image builder](https://mpc3ce.com/builder.html) and choose
